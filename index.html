@@ -228,6 +228,11 @@ button.daynote{width:calc(100%);border:0;text-align:left;font-family:inherit}
 .gw{border:1px solid var(--line);border-radius:10px;margin:6px 0;background:var(--surface)}
 .gw-h{width:100%;display:flex;gap:9px;align-items:flex-start;text-align:left;border:0;background:none;padding:10px 12px;color:inherit;font:inherit;cursor:pointer}
 .gw-h .sr{flex:none;width:15px;color:#c8901a;font-size:14px;line-height:1.35}
+.gw-h .sr.m,.gw-h .sr.l{width:auto;min-width:15px;text-align:center;font-size:10.5px;font-weight:600;color:var(--ink-3);border:1px solid var(--line);border-radius:4px;padding:0 2px;line-height:1.5;margin-top:2px}
+.gw-h .sr.l{opacity:.7}
+.gd-bar .lbl{font-size:12.5px;font-weight:600;color:var(--ink-2);margin-right:2px}
+.chip.lv[aria-pressed="false"]{color:var(--ink-3);text-decoration:line-through;background:var(--surface-2)}
+.chip.lv small{font-weight:400;opacity:.75;margin-left:3px}
 .gw-h .tt{flex:1;min-width:0}
 .gw-h .tt b{display:block;font-size:15px;line-height:1.35}
 .gw-h .tt span{font-size:12.5px;color:var(--ink-2)}
@@ -469,7 +474,7 @@ dialog::backdrop{background:rgba(10,16,22,.45)}
     </div>
     <div class="sect">현지 가이드</div>
     <div class="menu-list">
-      <button type="button" id="m-guide">우피치 작품 가이드<small>주요 작품 33점을 전시실 순서로 · 음성으로 듣기 · 인터넷 없이도 열려요</small></button>
+      <button type="button" id="m-guide">우피치 작품 가이드<small>작품 56점을 전시실 순서로 · 중요도 상·중·하로 골라 보기 · 음성으로 듣기 · 인터넷 없이도 열려요</small></button>
     </div>
     <div class="sect">구글어스 · 마이맵스</div>
     <div class="menu-list">
@@ -495,6 +500,7 @@ dialog::backdrop{background:rgba(10,16,22,.45)}
   <div class="gd">
     <div class="gd-head">
       <div class="gd-top"><h3 id="gd-title">작품 가이드</h3><span class="gd-prog" id="gd-prog"></span><button type="button" class="btn" id="gd-close">닫기</button></div>
+      <div class="gd-bar" id="gd-lv" role="group" aria-label="중요도"></div>
       <div class="gd-bar" id="gd-chips"></div>
       <div class="gd-voice" id="gd-voice" hidden>
         <div class="vr"><label for="gv-mode">방식</label><select id="gv-mode"><option value="rec">녹음 음성 (자연스러움)</option><option value="dev">폰 음성</option></select></div>
@@ -559,7 +565,7 @@ dialog::backdrop{background:rgba(10,16,22,.45)}
 <script>
 (function(){
 'use strict';
-const APP_VER='2026.12.01c';
+const APP_VER='2026.12.01d';
 const BIN_KEY='italy-trip-bin', BIN_MAX=80, RX_KEY='italy-trip-rx';
 const GUIDES={uffizi:'guides/uffizi.json'};   // 장소 id → 작품 가이드 파일
 const KEY='italy-trip-2026', TILE_KEY='italy-trip-tiles', THEME_KEY='italy-trip-theme', UI_KEY='italy-trip-ui', META_KEY='italy-trip-meta', SYNC_KEY='italy-trip-sync';
@@ -1016,9 +1022,13 @@ $('#item-del').onclick=()=>{ if(!editItem) return; const rec=S.items.find(i=>i.i
 /* ---------- 작품 가이드 (봤어요 표시는 이 기기에만 저장) ---------- */
 const GKEY='italy-trip-guide';
 let gst={seen:{},f:'all'}; try{ gst=Object.assign(gst,JSON.parse(lsGet(GKEY)||'{}')); }catch(e){}
+const LVS=['상','중','하'];
+if(gst.f==='star'){ gst.f='all'; gst.lv={상:1,중:0,하:0}; }    // 예전 '★ 꼭 볼 것' 필터 → 중요도 '상'만
+gst.lv=Object.assign({상:1,중:1,하:1},gst.lv||{});
+const lvOf=w=>LVS.includes(w.lv)?w.lv:'중';
 const GD={cache:{},cur:null,open:{},q:''};
 const tts=('speechSynthesis' in window&&'SpeechSynthesisUtterance' in window)?window.speechSynthesis:null; let ttsId=null;
-const GF=[['all','전체'],['star','★ 꼭 볼 것'],['todo','안 본 것'],['2','2층'],['1','1층']];
+const GF=[['all','전체'],['todo','안 본 것'],['2','2층'],['1','1층']];
 function saveG(){ lsSet(GKEY,JSON.stringify(gst)); }
 async function openGuide(id){
   const file=GUIDES[id]; if(!file) return;
@@ -1030,15 +1040,14 @@ async function openGuide(id){
 }
 function gWorks(){
   const g=GD.cur, q=GD.q.trim().toLowerCase(), f=gst.f;
-  return g.works.filter(w=>(f==='all'||(f==='star'&&w.star)||(f==='todo'&&!gst.seen[w.id])||f===w.floor)&&
+  return g.works.filter(w=>(q||gst.lv[lvOf(w)])&&(f==='all'||(f==='todo'&&!gst.seen[w.id])||f===w.floor)&&      // 검색할 때는 꺼 둔 중요도도 찾아 줌
     (!q||[w.title,w.orig,w.artist,w.room,w.roomName,w.year].join(' ').toLowerCase().includes(q)));
 }
-function gProg(){ const g=GD.cur; const n=g.works.filter(w=>gst.seen[w.id]).length, st=g.works.filter(w=>w.star), ns=st.filter(w=>gst.seen[w.id]).length;
-  $('#gd-prog').textContent=`봤어요 ${n}/${g.works.length} · ★ ${ns}/${st.length}`; }
+function gProg(){ const on=GD.cur.works.filter(w=>gst.lv[lvOf(w)]); $('#gd-prog').textContent=`봤어요 ${on.filter(w=>gst.seen[w.id]).length}/${on.length}`; }
 function gCard(w){
   const op=!!GD.open[w.id], sn=!!gst.seen[w.id];
   return `<div class="gw ${op?'open':''} ${sn?'seen':''}" data-gw="${w.id}">
-    <button type="button" class="gw-h" data-gw-tog="${w.id}" aria-expanded="${op}"><span class="sr" aria-label="${w.star?'꼭 볼 작품':''}">${w.star?'★':''}</span>
+    <button type="button" class="gw-h" data-gw-tog="${w.id}" aria-expanded="${op}"><span class="sr ${{상:'h',중:'m',하:'l'}[lvOf(w)]}" title="중요도 ${lvOf(w)}" aria-label="중요도 ${lvOf(w)}">${lvOf(w)==='상'?'★':lvOf(w)}</span>
       <span class="tt"><b>${esc(w.title)}</b><span>${esc(w.artist)} · ${esc(w.year)}</span></span><span class="ck">${sn?'봤어요':esc(w.room)}</span></button>
     <div class="gw-b">
       <div class="orig">${esc(w.orig)} · ${esc(w.tech)} · 전시실 ${esc(w.room)}</div>
@@ -1052,6 +1061,7 @@ function gCard(w){
 }
 function renderGuide(){
   const g=GD.cur; if(!g) return;
+  $('#gd-lv').innerHTML='<span class="lbl">중요도</span>'+LVS.map(k=>`<button type="button" class="chip lv" data-glv="${k}" aria-pressed="${!!gst.lv[k]}">${gst.lv[k]?'✓ ':''}${k==='상'?'★ 상':k}<small>${g.works.filter(w=>lvOf(w)===k).length}</small></button>`).join('');
   $('#gd-chips').innerHTML=GF.map(([k,l])=>`<button type="button" class="chip" data-gf="${k}" aria-pressed="${gst.f===k}">${l}</button>`).join('')+`<span class="gap" style="flex:1"></span><button type="button" class="chip" data-gvoice aria-expanded="${!$('#gd-voice').hidden}">음성 설정</button>`;
   const list=gWorks(); let html='';
   const an=GA.man?Object.keys(GA.man.files).length:0;
@@ -1063,7 +1073,7 @@ function renderGuide(){
     let room=null;
     for(const w of ws){ if(w.room!==room){ room=w.room; html+=`<div class="gd-room"><b>${esc(w.room)}</b>${esc(w.roomName)}</div>`; } html+=gCard(w); }
   }
-  if(!list.length) html+=`<p class="empty">${gst.f==='todo'&&!GD.q?'모두 봤어요!':'맞는 작품이 없어요.'}</p>`;
+  if(!list.length) html+=`<p class="empty">${!GD.q&&!LVS.some(k=>gst.lv[k])?'중요도를 하나 이상 켜 주세요.':gst.f==='todo'&&!GD.q?'고른 범위는 모두 봤어요!':'맞는 작품이 없어요.'}</p>`;
   $('#gd-body').innerHTML=html; gProg();
 }
 /* 읽어 주기: 기기에 설치된 음성 중 품질 좋은 한국어 음성을 고르고, 문장 단위로 끊어 읽는다 */
@@ -1090,7 +1100,7 @@ function renderVoice(){
 function ttsClean(t){ return String(t).replace(/[A-Z][A-Z ]{11,}/g,' ').replace(/\s*[(（][^)）]*[)）](?=[가-힣])/g,'').replace(/\s*~\s*/g,'에서 ').replace(/\s*[·→]\s*/g,', ').replace(/\s*[(（]\s*/g,', ').replace(/\s*[)）]\s*/g,', ').replace(/:\s*/g,', ').replace(/['"‘’“”]/g,'').replace(/(,\s*)+/g,', ').replace(/,\s*([.?!])/g,'$1').replace(/\s+/g,' ').replace(/^[,\s]+|[,\s]+$/g,''); }
 function ttsParts(w){
   const sents=t=>(ttsClean(t).match(/[^.?!]+[.?!]+|[^.?!]+$/g)||[]).map(x=>x.trim()).filter(Boolean);
-  return [ttsClean(w.title)+'.', ttsClean(`${w.artist}, ${w.year}`)+'.', `전시실 ${w.room.replace(/^([A-Z])(\d+)$/,'$1 $2')}.`,
+  return [ttsClean(w.title)+'.', ttsClean(`${w.artist}, ${w.year}`)+'.', `전시실 ${ttsClean(w.room.replace(/^([A-Z])(\d+)$/,'$1 $2'))}.`,
     ...(w.note?sents(w.note):[]), ...sents(w.say), ...((w.look||[]).length?['볼 포인트.',...w.look.map(l=>ttsClean(l).replace(/[.]*$/,'.'))]:[])];
 }
 function ttsBtns(){ document.querySelectorAll('[data-gtts]').forEach(b=>b.textContent=b.dataset.gtts===ttsId?'■ 멈추기':'▶ 듣기'); const t=$('#gv-test'); if(t) t.textContent=ttsId==='__test'?'■ 멈추기':'들어 보기'; }
@@ -1161,6 +1171,7 @@ let gqT=0; $('#gd-q').addEventListener('input',e=>{ clearTimeout(gqT); gqT=setTi
 $('#dlg-guide').addEventListener('toggle',e=>{ if(e.target.matches&&e.target.matches('.gd-intro')&&!e.target.open&&!gst.introSeen){ gst.introSeen=1; saveG(); } },true);
 $('#dlg-guide').addEventListener('click',e=>{
   if(e.target.closest('[data-gdl]')){ dlAudio(); return }
+  const lv=e.target.closest('[data-glv]'); if(lv){ const k=lv.dataset.glv; gst.lv[k]=gst.lv[k]?0:1; saveG(); renderGuide(); return }
   const vs=e.target.closest('[data-gvoice]'); if(vs){ const pn=$('#gd-voice'); pn.hidden=!pn.hidden; vs.setAttribute('aria-expanded',!pn.hidden); if(!pn.hidden){ loadVoices(); renderVoice(); } else if(ttsId==='__test') ttsStop(); return }
   const f=e.target.closest('[data-gf]'); if(f){ gst.f=f.dataset.gf; saveG(); renderGuide(); $('#gd-body').scrollTop=0; return }
   const t=e.target.closest('[data-gw-tog]'); if(t){ const id=t.dataset.gwTog, c=t.closest('.gw'); GD.open[id]=!GD.open[id]; c.classList.toggle('open',GD.open[id]); t.setAttribute('aria-expanded',GD.open[id]); return }

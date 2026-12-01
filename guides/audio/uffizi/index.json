@@ -23,6 +23,14 @@
    "h": "3351be84f2",
    "bytes": 237888
   },
+  "masaccio": {
+   "h": "4167b55f86",
+   "bytes": 271008
+  },
+  "angelico": {
+   "h": "a769ce8471",
+   "bytes": 253728
+  },
   "uccello": {
    "h": "ddffa71a71",
    "bytes": 273456
@@ -31,9 +39,17 @@
    "h": "79f423b84d",
    "bytes": 322272
   },
+  "fortitude": {
+   "h": "3e713ea207",
+   "bytes": 248400
+  },
   "primavera": {
    "h": "711bf80fa3",
    "bytes": 330336
+  },
+  "pallas": {
+   "h": "aa005ca1bf",
+   "bytes": 243792
   },
   "lama": {
    "h": "6946705821",
@@ -42,6 +58,14 @@
   "venus": {
    "h": "00adfdac2e",
    "bytes": 295200
+  },
+  "magnificat": {
+   "h": "05dfb6ecf0",
+   "bytes": 219312
+  },
+  "pomegranate": {
+   "h": "0030a3d548",
+   "bytes": 229392
   },
   "calumny": {
    "h": "435d739af3",
@@ -55,13 +79,45 @@
    "h": "f1ce7461ce",
    "bytes": 307584
   },
+  "wrestlers": {
+   "h": "8df5ca07b0",
+   "bytes": 201168
+  },
+  "arrotino": {
+   "h": "170b466d4d",
+   "bytes": 186624
+  },
+  "cranach": {
+   "h": "1a605f2410",
+   "bytes": 272592
+  },
   "durer": {
    "h": "595f1941f3",
    "bytes": 227376
   },
+  "laocoon": {
+   "h": "ddcd62dee6",
+   "bytes": 213840
+  },
+  "veneziano": {
+   "h": "a3729b59e0",
+   "bytes": 224784
+  },
   "piero": {
    "h": "d57ae08c66",
    "bytes": 305856
+  },
+  "perugino": {
+   "h": "9503e4fe09",
+   "bytes": 230400
+  },
+  "filippino": {
+   "h": "6bf44af537",
+   "bytes": 232128
+  },
+  "perseus": {
+   "h": "f4b922f409",
+   "bytes": 328896
   },
   "baptism": {
    "h": "a7899ffa3e",
@@ -72,8 +128,8 @@
    "bytes": 251136
   },
   "leoadoration": {
-   "h": "0b64d67af8",
-   "bytes": 291456
+   "h": "15af6a73f0",
+   "bytes": 293328
   },
   "doni": {
    "h": "e653e41641",
@@ -95,25 +151,45 @@
    "h": "41efec5094",
    "bytes": 219312
   },
+  "correggio": {
+   "h": "76b3fbf26b",
+   "bytes": 197280
+  },
   "rosso": {
    "h": "3e23bcb1e9",
    "bytes": 172512
   },
+  "pontormo": {
+   "h": "fd284447a0",
+   "bytes": 229248
+  },
   "eleonora": {
    "h": "dcc715216a",
    "bytes": 245664
+  },
+  "bia": {
+   "h": "d73a64a4fc",
+   "bytes": 226656
+  },
+  "bellini": {
+   "h": "0229ab6d1e",
+   "bytes": 237312
+  },
+  "mantegna": {
+   "h": "163c328206",
+   "bytes": 208800
   },
   "flora": {
    "h": "c27444abb2",
    "bytes": 173664
   },
   "urbino": {
-   "h": "ffce962611",
-   "bytes": 263664
+   "h": "ccba226f86",
+   "bytes": 320544
   },
-  "bacchus": {
-   "h": "0eece62142",
-   "bytes": 247968
+  "veronese": {
+   "h": "7f6f7aa77c",
+   "bytes": 196272
   },
   "medusa": {
    "h": "6c33a34e2b",
@@ -127,13 +203,29 @@
    "h": "91f47a02c9",
    "bytes": 265536
   },
+  "bacchus": {
+   "h": "edfdde61d0",
+   "bytes": 322560
+  },
+  "honthorst": {
+   "h": "d212cc4f26",
+   "bytes": 240912
+  },
   "rembrandt": {
-   "h": "7a47359729",
-   "bytes": 169200
+   "h": "8364e0d0b3",
+   "bytes": 235152
+  },
+  "galileo": {
+   "h": "cd95e4e35a",
+   "bytes": 221904
   },
   "raphaelself": {
    "h": "5ced56f07a",
    "bytes": 190368
+  },
+  "bernini": {
+   "h": "cdb82ef18c",
+   "bytes": 326880
   }
  }
 }

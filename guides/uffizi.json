@@ -5,8 +5,8 @@
  "intro": [
   "예약한 표는 1번 문(Door 1)으로 들어가요. 표에 이름이 있어서 여권을 같이 보여 줘야 해요.",
   "여기서 말하는 2층·1층은 현지 표기(Secondo piano·Primo piano) 그대로예요. 한국식으로 세면 3층·2층이에요.",
-  "2층(A 전시실)부터 시대순으로 보고, 계단을 내려가 1층(C·D·E 전시실)으로 가는 게 기본 동선이에요.",
-  "★ 표시한 11점만 보면 2시간 안팎이에요. 전부 보면 3~4시간 걸려요.",
+  "2층(A 전시실)부터 시대순으로 보고, 계단을 내려가 1층(D·E 전시실)으로 가는 게 기본 동선이에요.",
+  "중요도 '상' 11점만 보면 2시간 안팎, '상·중' 38점은 3시간쯤, 전부(56점) 보면 4시간 넘게 걸려요. 위의 상·중·하 버튼으로 볼 범위를 고르세요.",
   "전시실 번호는 2026년 12월 1일 공식 작품 페이지 기준이에요. 공사로 닫히거나 작품이 옮겨질 수 있으니 현장 표지판을 먼저 따르세요.",
   "2층 위 로지아 테라스에 카페가 있어요. 화장실은 2층에서 란치 계단(Scalone dei Lanzi)으로 내려가는 중간층에 있어요."
  ],
@@ -18,8 +18,8 @@
   },
   {
    "id": "1",
-   "name": "1층 · C·D·E 전시실",
-   "sub": "16세기 매너리즘 · 베네치아 · 카라바조와 17세기"
+   "name": "1층 · D·E·C·B 전시실",
+   "sub": "16세기 매너리즘 · 베네치아 · 카라바조와 17세기 · 자화상 · 콘티니 보나코시"
   }
  ],
  "works": [
@@ -39,7 +39,8 @@
     "옥좌를 받쳐 든 천사 여덟 명의 알록달록한 날개",
     "옥좌 아래 아치 속 예언자 네 명(예레미야, 아브라함, 다윗, 이사야)"
    ],
-   "url": "https://www.uffizi.it/en/artworks/virgin-and-child-enthroned-and-prophets-santa-trinita-maesta"
+   "url": "https://www.uffizi.it/en/artworks/virgin-and-child-enthroned-and-prophets-santa-trinita-maesta",
+   "lv": "중"
   },
   {
    "id": "duccio",
@@ -57,14 +58,14 @@
     "금빛 옷 테두리 선과 부드럽게 늘어지는 천 주름",
     "세 그림 중 가장 큰 작품이에요"
    ],
-   "url": "https://www.uffizi.it/en/artworks/virgin-and-child-enthroned-surrounded-by-angels-known-as-the-rucellai-madonna"
+   "url": "https://www.uffizi.it/en/artworks/virgin-and-child-enthroned-surrounded-by-angels-known-as-the-rucellai-madonna",
+   "lv": "중"
   },
   {
    "id": "giotto",
    "floor": "2",
    "room": "A4",
    "roomName": "조토 · 치마부에",
-   "star": true,
    "title": "오니산티의 마에스타",
    "orig": "Maestà di Ognissanti",
    "artist": "조토",
@@ -76,7 +77,8 @@
     "고딕식 뾰족 지붕 옥좌가 만드는 실제 공간감",
     "천사들이 바치는 장미, 백합, 왕관"
    ],
-   "url": "https://www.uffizi.it/en/artworks/virgin-and-child-enthroned-surrounded-by-angels-and-saints-ognissanti-maesta"
+   "url": "https://www.uffizi.it/en/artworks/virgin-and-child-enthroned-surrounded-by-angels-and-saints-ognissanti-maesta",
+   "lv": "상"
   },
   {
    "id": "martini",
@@ -94,7 +96,8 @@
     "놀라 몸을 움츠리는 마리아의 자세",
     "가운데 꽃병의 백합(순결의 상징)과 천사가 든 올리브 가지"
    ],
-   "url": "https://www.uffizi.it/en/artworks/annunciation-with-st-margaret-and-st-ansanus"
+   "url": "https://www.uffizi.it/en/artworks/annunciation-with-st-margaret-and-st-ansanus",
+   "lv": "중"
   },
   {
    "id": "gentile",
@@ -113,7 +116,47 @@
     "원숭이, 표범, 낙타 같은 이국 동물: 먼 동방에서 왔다는 표시",
     "아래 작은 그림(프레델라)에는 금 배경 대신 파란 하늘이 나와요"
    ],
-   "url": "https://www.uffizi.it/en/artworks/adoration-of-the-magi"
+   "url": "https://www.uffizi.it/en/artworks/adoration-of-the-magi",
+   "lv": "중"
+  },
+  {
+   "id": "masaccio",
+   "floor": "2",
+   "room": "A8",
+   "roomName": "마사초 · 프라 안젤리코 · 파올로 우첼로",
+   "lv": "중",
+   "title": "성 안나와 성모자",
+   "orig": "Sant'Anna Metterza",
+   "artist": "마사초 · 마솔리노",
+   "year": "1424~1425년경",
+   "tech": "목판 템페라 · 175×103cm",
+   "say": "르네상스 회화의 문을 연 마사초와 선배 화가 마솔리노가 함께 그렸어요. 뒤의 성 안나는 마솔리노가, 앞의 성모와 아기는 마사초가 그렸다고 봐요. '메테르차'는 옛 토스카나 말로 '세 번째에 있다'는 뜻으로, 예수의 할머니 안나를 가리켜요.",
+   "look": [
+    "단단한 덩어리처럼 부피가 느껴지는 성모와 아기: 마사초의 솜씨예요",
+    "뒤쪽 안나는 더 평면적이고 부드러워요. 두 화가의 차이를 비교해 보세요",
+    "아기 머리 위로 뻗은 안나의 손"
+   ],
+   "url": "https://www.uffizi.it/en/artworks/saint-anne-masaccio"
+  },
+  {
+   "id": "angelico",
+   "floor": "2",
+   "room": "A8",
+   "roomName": "마사초 · 프라 안젤리코 · 파올로 우첼로",
+   "lv": "하",
+   "title": "성모 대관",
+   "orig": "Incoronazione della Vergine",
+   "artist": "프라 안젤리코",
+   "year": "1430년대",
+   "tech": "목판 템페라, 금박",
+   "note": "공식 페이지에 방 번호가 없어요. 2025년 공식 지도 기준으로 프라 안젤리코 작품은 A8에 있어요.",
+   "say": "수도사 화가 프라 안젤리코가 피렌체 산테지디오 성당을 위해 그린 제단화예요. 2차 대전 때 흩어졌던 아래쪽 작은 그림(프레델라)이 2024년에 다시 합쳐졌어요.",
+   "look": [
+    "가운데에서 사방으로 퍼지는 금빛 광선",
+    "빽빽하게 둘러선 성인과 천사들의 맑은 색 옷",
+    "아래 작은 그림: 성모의 결혼과 장례 장면"
+   ],
+   "url": "https://www.uffizi.it/en/news/the-glorification-of-the-virgin-by-fra-angelico"
   },
   {
    "id": "uccello",
@@ -131,7 +174,8 @@
     "앞으로 기운 피렌체 쪽 창과 뒤로 젖혀진 적의 창: 승패를 암시해요",
     "바닥에 흩어진 창과 짧게 줄여 그린 쓰러진 병사(단축법)"
    ],
-   "url": "https://www.uffizi.it/en/artworks/battle-of-san-romano"
+   "url": "https://www.uffizi.it/en/artworks/battle-of-san-romano",
+   "lv": "중"
   },
   {
    "id": "lippi",
@@ -150,14 +194,33 @@
     "창밖으로 펼쳐지는 바다와 넓은 풍경",
     "투명한 베일과 진주 머리 장식: 뒤에 볼 보티첼리 여인들과 닮았어요"
    ],
-   "url": "https://www.uffizi.it/en/artworks/lippi-madonna-and-child-with-two-angels"
+   "url": "https://www.uffizi.it/en/artworks/lippi-madonna-and-child-with-two-angels",
+   "lv": "중"
+  },
+  {
+   "id": "fortitude",
+   "floor": "2",
+   "room": "A10",
+   "roomName": "폴라이올로 · 보티첼리",
+   "lv": "하",
+   "title": "용기",
+   "orig": "Fortezza",
+   "artist": "산드로 보티첼리",
+   "year": "1470년",
+   "tech": "목판 템페라 · 167×87cm",
+   "say": "기록으로 확인되는 보티첼리의 첫 작품이에요. 상인 재판소를 장식할 '일곱 덕목' 연작은 원래 피에로 델 폴라이올로가 맡았는데, 스물다섯 살 무렵의 보티첼리가 이 한 점을 따냈어요. 폴라이올로가 항의해서 더는 그리지 못했어요.",
+   "look": [
+    "갑옷 위에 옷을 걸치고 지휘봉을 쥔 젊은 여인",
+    "힘의 상징인데도 어딘가 지치고 생각에 잠긴 얼굴",
+    "같은 방에 걸린 폴라이올로의 다른 덕목들과 비교해 보세요"
+   ],
+   "url": "https://www.uffizi.it/en/artworks/fortitude"
   },
   {
    "id": "primavera",
    "floor": "2",
    "room": "A11",
    "roomName": "보티첼리 · 봄",
-   "star": true,
    "title": "봄 (프리마베라)",
    "orig": "La Primavera",
    "artist": "산드로 보티첼리",
@@ -170,7 +233,27 @@
     "왼쪽: 원을 그리며 춤추는 삼미신과, 지팡이로 구름을 건드리는 메르쿠리우스",
     "바닥의 꽃과 풀: 공식 해설에 따르면 40종이 넘는 식물이 확인됐어요"
    ],
-   "url": "https://www.uffizi.it/en/artworks/botticelli-spring"
+   "url": "https://www.uffizi.it/en/artworks/botticelli-spring",
+   "lv": "상"
+  },
+  {
+   "id": "pallas",
+   "floor": "2",
+   "room": "A11",
+   "roomName": "보티첼리 · 봄",
+   "lv": "중",
+   "title": "팔라스와 켄타우로스",
+   "orig": "Pallade e il Centauro",
+   "artist": "산드로 보티첼리",
+   "year": "1480~1485년경",
+   "tech": "캔버스 템페라 · 207×148cm",
+   "say": "무장한 여인이 반은 사람, 반은 말인 켄타우로스의 머리채를 잡고 있어요. 지혜의 여신 팔라스 아테나로 보는데, 여전사 카밀라라는 해석도 있어요. 거친 본능을 덕과 이성이 다스린다는 우의로 읽어요.",
+   "look": [
+    "머리채를 잡힌 켄타우로스의 풀 죽은 표정",
+    "여인의 옷에 수놓인 맞물린 반지 무늬: 메디치 가문의 문장이에요",
+    "몸을 감은 올리브 가지와 커다란 미늘창"
+   ],
+   "url": "https://www.uffizi.it/en/artworks/pallas-and-the-centaur"
   },
   {
    "id": "lama",
@@ -189,14 +272,14 @@
     "맨 오른쪽 끝에서 관람객을 똑바로 보는 노란 망토의 금발 청년: 보티첼리 자화상으로 봐요",
     "오른쪽에서 우리를 보며 자기 가슴을 가리키는 흰머리 노인: 주문자 델 라마"
    ],
-   "url": "https://www.uffizi.it/en/artworks/boticelli-adoration-lami"
+   "url": "https://www.uffizi.it/en/artworks/boticelli-adoration-lami",
+   "lv": "중"
   },
   {
    "id": "venus",
    "floor": "2",
    "room": "A12",
    "roomName": "보티첼리 · 비너스",
-   "star": true,
    "title": "비너스의 탄생",
    "orig": "Nascita di Venere",
    "artist": "산드로 보티첼리",
@@ -209,7 +292,46 @@
     "오른쪽: 꽃무늬 망토를 펼쳐 맞이하는 봄의 여신 호라(삼미신 중 하나로 보기도 해요)",
     "비너스의 긴 목과 기울어진 어깨: 해부학보다 아름다운 선을 택했어요"
    ],
-   "url": "https://www.uffizi.it/en/artworks/birth-of-venus"
+   "url": "https://www.uffizi.it/en/artworks/birth-of-venus",
+   "lv": "상"
+  },
+  {
+   "id": "magnificat",
+   "floor": "2",
+   "room": "A12",
+   "roomName": "보티첼리 · 비너스",
+   "lv": "중",
+   "title": "마니피캇의 성모",
+   "orig": "Madonna del Magnificat",
+   "artist": "산드로 보티첼리",
+   "year": "1483년경",
+   "tech": "목판 템페라 · 지름 118cm",
+   "say": "성모가 '내 영혼이 주님을 찬양하며'로 시작하는 찬가 마니피캇을 책에 적고 있어요. '비너스의 탄생' 옆에 걸려 있어요. 둥근 그림(톤도)은 당시 피렌체 가정에서 인기 있던 형식이에요.",
+   "look": [
+    "성모 머리 위로 왕관을 받쳐 든 두 천사",
+    "아기 예수가 쥔 석류: 훗날의 희생을 뜻해요",
+    "날개 없이 당시 피렌체 부잣집 아이들처럼 차려입은 천사들"
+   ],
+   "url": "https://www.uffizi.it/en/artworks/botticelli-madonna-of-the-magnificat"
+  },
+  {
+   "id": "pomegranate",
+   "floor": "2",
+   "room": "A12",
+   "roomName": "보티첼리 · 비너스",
+   "lv": "하",
+   "title": "석류의 성모",
+   "orig": "Madonna della Melagrana",
+   "artist": "산드로 보티첼리",
+   "year": "1487년경",
+   "tech": "목판 템페라 · 지름 143.5cm",
+   "say": "마니피캇의 성모와 짝을 이루듯 '비너스의 탄생' 반대편에 걸린 둥근 그림이에요. 더 엄숙하고 좌우가 대칭이에요. 그릴 때 만든 액자가 그대로 남아 있는 드문 경우예요.",
+   "look": [
+    "파란 바탕에 금빛 백합을 새긴 원래 액자",
+    "성모와 아기가 함께 쥔 석류: 붉은 씨앗이 그리스도의 피를 뜻해요",
+    "백합과 장미를 든 양쪽 천사, 조금 슬퍼 보이는 성모의 얼굴"
+   ],
+   "url": "https://www.uffizi.it/en/artworks/pomegrante_madonna_botticelli"
   },
   {
    "id": "calumny",
@@ -227,7 +349,8 @@
     "횃불을 들고 희생자의 머리채를 끄는 '중상', 그 머리를 땋아 주는 '사기'와 '기만', 앞장선 누더기 차림의 '원한'",
     "검은 옷의 '후회'가 돌아보는 맨 왼쪽의 벌거벗은 '진실': 손가락으로 하늘을 가리켜요"
    ],
-   "url": "https://www.uffizi.it/en/artworks/calumny-botticelli"
+   "url": "https://www.uffizi.it/en/artworks/calumny-botticelli",
+   "lv": "중"
   },
   {
    "id": "portinari",
@@ -245,14 +368,14 @@
     "앞쪽 꽃병: 흰 붓꽃과 붉은 백합(순결과 그리스도의 피), 보라 매발톱꽃(성모의 슬픔), 카네이션(삼위일체)",
     "양쪽 날개에 플랑드르식 옷차림의 포르티나리 가족"
    ],
-   "url": "https://www.uffizi.it/en/artworks/adoration-of-the-shepherds-with-angels-and-saints-recto-annunciation-verso"
+   "url": "https://www.uffizi.it/en/artworks/adoration-of-the-shepherds-with-angels-and-saints-recto-annunciation-verso",
+   "lv": "중"
   },
   {
    "id": "medicivenus",
    "floor": "2",
    "room": "A16",
    "roomName": "트리부나",
-   "star": true,
    "title": "메디치의 비너스",
    "orig": "Venere de' Medici",
    "artist": "헬레니즘 조각",
@@ -264,7 +387,64 @@
     "발치의 돌고래: 바다에서 태어난 여신이라는 표시",
     "2012년 복원 때 입술의 붉은 안료와 돌고래 밑 파도의 푸른 안료가 확인됐어요. 원래는 색을 칠한 조각이었고, 18세기 기록에는 머리에 금박이 있었다고 나와요"
    ],
-   "url": "https://www.uffizi.it/en/artworks/medici-venus"
+   "url": "https://www.uffizi.it/en/artworks/medici-venus",
+   "lv": "상"
+  },
+  {
+   "id": "wrestlers",
+   "floor": "2",
+   "room": "A16",
+   "roomName": "트리부나",
+   "lv": "하",
+   "title": "레슬링하는 사람들",
+   "orig": "Lottatori",
+   "artist": "고대 로마 조각",
+   "year": "기원후 1세기 (원작은 기원전 3세기 청동)",
+   "tech": "파로스 대리석",
+   "say": "뒤엉킨 두 선수의 몸을 조각한 작품으로, 사라진 그리스 청동상을 로마 시대에 대리석으로 옮긴 거예요. 1583년 로마에서 니오베 조각들과 함께 발견됐고, 다른 복제본은 알려져 있지 않아요.",
+   "look": [
+    "서로 꼬인 팔다리와 팽팽한 근육",
+    "두 사람의 머리는 발견 뒤에 새로 만들어 붙인 거예요"
+   ],
+   "url": "https://www.uffizi.it/en/artworks/wrestlers"
+  },
+  {
+   "id": "arrotino",
+   "floor": "2",
+   "room": "A16",
+   "roomName": "트리부나",
+   "lv": "하",
+   "title": "칼 가는 사람",
+   "orig": "Arrotino",
+   "artist": "고대 로마 조각",
+   "year": "기원후 2세기 (원작은 기원전 3세기)",
+   "tech": "대리석",
+   "say": "쪼그려 앉아 칼을 갈다 위를 올려다보는 남자예요. 신 아폴론에게 도전했다가 산 채로 가죽이 벗겨지는 마르시아스 이야기의 한 부분으로, 형벌에 쓸 칼을 가는 노예로 봐요.",
+   "look": [
+    "칼을 갈다 말고 치켜든 얼굴과 긴장한 눈빛",
+    "웅크린 자세의 등과 팔 근육"
+   ],
+   "url": "https://www.uffizi.it/en/artworks/knife-grinder-tribune"
+  },
+  {
+   "id": "cranach",
+   "floor": "2",
+   "room": "A17~20",
+   "roomName": "알프스 너머의 르네상스",
+   "lv": "중",
+   "title": "아담과 이브",
+   "orig": "Adam und Eva",
+   "artist": "루카스 크라나흐",
+   "year": "1528년",
+   "tech": "목판 유화 두 폭",
+   "note": "공식 페이지에는 2층 '플랑드르 대가들의 방'이라고만 나와요. 뒤러가 있는 A20 근처 방(A17~A20)에서 찾아보세요.",
+   "say": "독일 화가 크라나흐의 대표적인 누드화예요. 따로 떨어진 두 폭이라 선악과나무가 반으로 잘려 있었는데, 2025년 3월 하나의 액자에 다시 합쳐 나무와 두 사람의 눈길이 이어지게 했어요.",
+   "look": [
+    "사과를 건네는 이브와 머리를 긁적이는 아담",
+    "이탈리아 그림과 다른 길고 가느다란 몸, 검은 배경",
+    "두 폭에 걸쳐 이어지는 나무"
+   ],
+   "url": "https://www.uffizi.it/en/news/uffizi-riuniti-in-una-sola-cornice-i-capolavori-di-cranach-adamo-ed-eva"
   },
   {
    "id": "durer",
@@ -282,14 +462,51 @@
     "보석, 옷감, 풀 한 포기까지 세밀하게 그린 북유럽식 묘사",
     "앞쪽의 강한 빨강, 초록, 파랑이 뒤쪽 밝은 풍경으로 이어지는 색 흐름"
    ],
-   "url": "https://www.uffizi.it/en/artworks/adoration-of-the-magi-durer"
+   "url": "https://www.uffizi.it/en/artworks/adoration-of-the-magi-durer",
+   "lv": "하"
+  },
+  {
+   "id": "laocoon",
+   "floor": "2",
+   "room": "A24",
+   "roomName": "서쪽 회랑 (제3회랑)",
+   "lv": "중",
+   "title": "라오콘",
+   "orig": "Laocoonte",
+   "artist": "바초 반디넬리",
+   "year": "1520~1525년",
+   "tech": "루니 대리석",
+   "say": "바티칸 박물관에 있는 고대 조각 '라오콘 군상'을 그대로 옮긴 작품이에요. 바티칸 투어에서 본 원작과 비교해 보세요. 프랑스 왕에게 보낼 선물로 만들었는데, 교황 클레멘스 7세가 피렌체에 두기로 했어요.",
+   "look": [
+    "뱀에 휘감긴 트로이 사제 라오콘과 두 아들",
+    "발견 당시 원작에 없던 오른팔을 반디넬리가 채워 넣었어요"
+   ],
+   "url": "https://www.uffizi.it/en/artworks/laocoon-bandinelli"
+  },
+  {
+   "id": "veneziano",
+   "floor": "2",
+   "room": "A25",
+   "roomName": "도메니코 베네치아노 · 피에로 델라 프란체스카",
+   "lv": "하",
+   "title": "산타 루치아 데이 마뇰리 제단화",
+   "orig": "Pala di Santa Lucia dei Magnoli",
+   "artist": "도메니코 베네치아노",
+   "year": "1445년경",
+   "tech": "목판 템페라 · 209×213cm",
+   "say": "맑은 아침 햇살 같은 빛으로 유명한 그림이에요. 피에로 델라 프란체스카가 젊을 때 이 화가와 함께 일했어요. 최근 복원으로 색이 더 밝아졌어요.",
+   "look": [
+    "오른쪽 위에서 들어와 바닥에 그림자를 만드는 빛",
+    "분홍과 연두의 파스텔 색 건축과 정확한 원근법",
+    "맑은 얼굴의 성모와 성녀 루치아, 그을린 얼굴의 다른 세 성인"
+   ],
+   "url": "https://www.uffizi.it/en/artworks/veneziano-madonna-and-child-enthroned"
   },
   {
    "id": "piero",
    "floor": "2",
    "room": "A25",
    "roomName": "도메니코 베네치아노 · 피에로 델라 프란체스카",
-   "star": true,
    "title": "우르비노 공작 부부의 초상",
    "orig": "Doppio ritratto dei duchi di Urbino",
    "artist": "피에로 델라 프란체스카",
@@ -302,7 +519,65 @@
     "두 사람 뒤로 이어지는 하나의 넓은 풍경",
     "뒷면: 고대식 수레를 탄 부부와 덕을 칭송하는 라틴어 글귀"
    ],
-   "url": "https://www.uffizi.it/en/artworks/the-duke-and-duchess-of-urbino-federico-da-montefeltro-and-battista-sforza"
+   "url": "https://www.uffizi.it/en/artworks/the-duke-and-duchess-of-urbino-federico-da-montefeltro-and-battista-sforza",
+   "lv": "상"
+  },
+  {
+   "id": "perugino",
+   "floor": "2",
+   "room": "A27",
+   "roomName": "피에트로 페루지노",
+   "lv": "하",
+   "title": "피에타",
+   "orig": "Pietà",
+   "artist": "피에트로 페루지노",
+   "year": "1493~1496년경",
+   "tech": "목판 유화 · 168×176cm",
+   "say": "라파엘로의 스승 페루지노가 그린 피에타예요. 죽은 그리스도를 무릎에 안은 성모와 슬퍼하는 사람들을 조용한 회랑 아래에 두었어요. 격한 슬픔 대신 고요함을 택한 것이 이 화가의 특징이에요.",
+   "look": [
+    "뒤로 이어지는 아치와 그 너머 맑은 하늘",
+    "인물들의 차분한 표정과 살짝 기울인 고개",
+    "뒤에 볼 라파엘로 '방울새의 성모'의 부드러움과 닮았어요"
+   ],
+   "url": "https://www.uffizi.it/en/artworks/pieta-perugino-uffizi-en"
+  },
+  {
+   "id": "filippino",
+   "floor": "2",
+   "room": "A28",
+   "roomName": "필리피노 리피 · 피에로 디 코시모",
+   "lv": "하",
+   "title": "동방박사의 경배",
+   "orig": "Adorazione dei Magi",
+   "artist": "필리피노 리피",
+   "year": "1496년",
+   "tech": "목판 템페라 · 258×243cm",
+   "say": "레오나르도가 밀라노로 떠나며 미완성으로 남긴 제단화를 대신해 수도원이 새로 주문한 그림이에요. 화가는 필리포 리피의 아들이자 보티첼리의 제자예요. 뒤에 A35에서 볼 레오나르도의 미완성작과 구도를 비교해 보세요.",
+   "look": [
+    "성모자를 둥글게 둘러싼 구도: 레오나르도의 밑그림을 참고했어요",
+    "왼쪽에서 천문 기구(아스트롤라베)를 든 노란 옷의 인물: 메디치 가문 사람으로 봐요"
+   ],
+   "url": "https://www.uffizi.it/en/artworks/adoration-of-the-magi-filippino-lippi"
+  },
+  {
+   "id": "perseus",
+   "floor": "2",
+   "room": "A30",
+   "roomName": "피에로 디 코시모",
+   "lv": "중",
+   "title": "안드로메다를 구하는 페르세우스",
+   "orig": "Perseo libera Andromeda",
+   "artist": "피에로 디 코시모",
+   "year": "1510~1515년경",
+   "tech": "목판 유화 · 70×123cm",
+   "note": "공식 페이지에 방 번호가 없어요. 2025년 공식 지도 기준으로 피에로 디 코시모 작품은 A28과 A30에 있어요.",
+   "say": "괴짜로 알려진 화가가 그린 동화 같은 신화 그림이에요. 바다 괴물에게 바쳐진 공주 안드로메다를 영웅 페르세우스가 구하는 이야기로, 한 화면에 여러 장면이 함께 나와요. 피렌체 귀족 필리포 스트로치의 신혼 방에 걸렸던 그림이에요.",
+   "look": [
+    "오른쪽 위 하늘을 나는 페르세우스와, 가운데 괴물 등에 올라타 칼을 든 페르세우스",
+    "엄니가 난 우스꽝스러운 바다 괴물",
+    "오른쪽 아래 구출을 축하하는 사람들과 이상한 악기"
+   ],
+   "url": "https://www.uffizi.it/en/online-exhibitions/the-scenic-virtuality-of-a-painting-perseus-freeing-andromeda-by-piero-di-cosimo"
   },
   {
    "id": "baptism",
@@ -320,14 +595,14 @@
     "옆 천사와 얼굴을 비교해 보세요",
     "뒤쪽 강가 풍경과 황금빛 공기"
    ],
-   "url": "https://www.uffizi.it/en/artworks/verrocchio-leonardo-baptism-of-christ"
+   "url": "https://www.uffizi.it/en/artworks/verrocchio-leonardo-baptism-of-christ",
+   "lv": "중"
   },
   {
    "id": "annunciation",
    "floor": "2",
    "room": "A35",
    "roomName": "레오나르도 다 빈치",
-   "star": true,
    "title": "수태고지",
    "orig": "Annunciazione",
    "artist": "레오나르도 다 빈치",
@@ -339,7 +614,8 @@
     "풀밭에 진 천사의 그림자와 맹금류를 보고 그린 날개",
     "마리아 앞 독서대: 스승 베로키오가 산 로렌초 성당에 만든 무덤 장식을 본뜬 거예요"
    ],
-   "url": "https://www.uffizi.it/en/artworks/annunciation"
+   "url": "https://www.uffizi.it/en/artworks/annunciation",
+   "lv": "상"
   },
   {
    "id": "leoadoration",
@@ -355,16 +631,16 @@
    "look": [
     "가운데 성모자를 소용돌이처럼 둘러싼 수십 명의 얼굴과 몸짓",
     "뒤쪽 무너진 건물 계단과 뒷발로 선 말들",
-    "같은 방(또는 근처)에 걸린 필리피노 리피의 1496년 '동방박사의 경배': 레오나르도 대신 완성한 그림이에요"
+    "앞서 A28에서 본 필리피노 리피의 1496년 '동방박사의 경배'가 이 그림 대신 완성된 제단화예요"
    ],
-   "url": "https://www.uffizi.it/en/events/leonardo-s-magic-cosmos-the-adoration-of-the-magi-restored"
+   "url": "https://www.uffizi.it/en/events/leonardo-s-magic-cosmos-the-adoration-of-the-magi-restored",
+   "lv": "중"
   },
   {
    "id": "doni",
    "floor": "2",
    "room": "A38",
    "roomName": "라파엘로 · 미켈란젤로",
-   "star": true,
    "title": "성가족 (도니 톤도)",
    "orig": "Tondo Doni",
    "artist": "미켈란젤로",
@@ -376,14 +652,14 @@
     "뒤쪽 난간에 기댄 벌거벗은 청년들: 그리스도 이전의 이교 세계를 뜻한다고 봐요",
     "미켈란젤로가 디자인한 것으로 보는 화려한 액자: 예수의 얼굴과 예언자들, 왼쪽 위에 숨은 스트로치 가문의 초승달 문장"
    ],
-   "url": "https://www.uffizi.it/en/artworks/holy-family-known-as-the-doni-tondo"
+   "url": "https://www.uffizi.it/en/artworks/holy-family-known-as-the-doni-tondo",
+   "lv": "상"
   },
   {
    "id": "goldfinch",
    "floor": "2",
    "room": "A38",
    "roomName": "라파엘로 · 미켈란젤로",
-   "star": true,
    "title": "방울새의 성모",
    "orig": "Madonna del Cardellino",
    "artist": "라파엘로",
@@ -395,7 +671,8 @@
     "성모와 두 아기가 이루는 삼각형 구도: 레오나르도에게 배운 방식이에요",
     "성모가 든 작은 책과 뒤쪽의 부드러운 풍경"
    ],
-   "url": "https://www.uffizi.it/en/artworks/mary-christ-and-the-young-john-the-baptist-known-as-the-madonna-of-the-goldfinch"
+   "url": "https://www.uffizi.it/en/artworks/mary-christ-and-the-young-john-the-baptist-known-as-the-madonna-of-the-goldfinch",
+   "lv": "상"
   },
   {
    "id": "niobe",
@@ -413,7 +690,8 @@
     "벽을 따라 늘어선, 화살을 피해 달아나거나 쓰러지는 아이들",
     "흰 벽과 금빛 장식의 웅장한 홀 자체"
    ],
-   "url": "https://www.uffizi.it/en/artworks/niobe-room"
+   "url": "https://www.uffizi.it/en/artworks/niobe-room",
+   "lv": "하"
   },
   {
    "id": "harpies",
@@ -431,7 +709,8 @@
     "오른쪽에서 예언을 적는 사도 요한",
     "왼쪽 성 프란치스코와 부드러운 안개 같은 색감"
    ],
-   "url": "https://www.uffizi.it/en/artworks/andrea-del-sarto-harpies"
+   "url": "https://www.uffizi.it/en/artworks/andrea-del-sarto-harpies",
+   "lv": "하"
   },
   {
    "id": "parmigianino",
@@ -450,7 +729,27 @@
     "잠든 아기(죽음의 예고)와 천사가 든 항아리",
     "오른쪽 아래 성 프란치스코는 발 하나만 그려진 채 남았어요"
    ],
-   "url": "https://www.uffizi.it/en/artworks/parmigianino-madonna-long-neck"
+   "url": "https://www.uffizi.it/en/artworks/parmigianino-madonna-long-neck",
+   "lv": "중"
+  },
+  {
+   "id": "correggio",
+   "floor": "1",
+   "room": "D4",
+   "roomName": "코레조 · 파르미자니노",
+   "lv": "하",
+   "title": "아기 예수를 경배하는 성모",
+   "orig": "Adorazione del Bambino",
+   "artist": "코레조",
+   "year": "1518~1520년",
+   "tech": "캔버스 유화 · 81×77cm",
+   "say": "갓 태어난 아기 앞에 무릎 꿇은 성모를 그린 다정한 그림이에요. 만토바 공작이 메디치 대공에게 선물했고, 1848년까지 트리부나에 걸려 있던 인기작이에요.",
+   "look": [
+    "아기에게서 퍼져 나와 성모 얼굴을 밝히는 빛",
+    "어머니 옷자락을 향해 손을 뻗는 아기",
+    "부드럽게 번지는 윤곽선"
+   ],
+   "url": "https://www.uffizi.it/en/artworks/correggio-virgin-adoring-child"
   },
   {
    "id": "rosso",
@@ -467,7 +766,27 @@
     "류트를 감싸 안은 작은 손과 헝클어진 금발",
     "어두운 배경: 적외선 조사에서 그 아래 건물 일부와 이름, 연도가 확인됐어요"
    ],
-   "url": "https://www.uffizi.it/en/artworks/angel-playing-the-lute"
+   "url": "https://www.uffizi.it/en/artworks/angel-playing-the-lute",
+   "lv": "중"
+  },
+  {
+   "id": "pontormo",
+   "floor": "1",
+   "room": "D12",
+   "roomName": "폰토르모 · 로소 피오렌티노",
+   "lv": "중",
+   "title": "엠마오의 저녁 식사",
+   "orig": "Cena in Emmaus",
+   "artist": "폰토르모",
+   "year": "1525년",
+   "tech": "캔버스 유화 · 230×173cm",
+   "say": "부활한 예수가 빵을 떼는 순간 제자들이 그를 알아보는 장면이에요. 피렌체 근교 갈루초 수도원의 손님방을 위해 그렸고, 뒤에 선 수도사들은 실제 그곳 수도사들의 초상이에요. 구도는 뒤러의 판화에서 가져왔어요.",
+   "look": [
+    "예수 머리 위 삼각형 속의 눈: 나중에 덧그린 것으로 알려져 있어요",
+    "뒤쪽 수도사들의 사실적인 얼굴",
+    "식탁 위 유리잔과 빵, 식탁 아래 동물들"
+   ],
+   "url": "https://www.uffizi.it/en/artworks/pontormo-supper-emmaus"
   },
   {
    "id": "eleonora",
@@ -485,7 +804,64 @@
     "옷의 석류와 솔방울 무늬: 부활과 풍요를 뜻해요",
     "도자기처럼 매끈하고 감정을 드러내지 않는 얼굴"
    ],
-   "url": "https://www.uffizi.it/en/artworks/eleonora-di-toledo"
+   "url": "https://www.uffizi.it/en/artworks/eleonora-di-toledo",
+   "lv": "중"
+  },
+  {
+   "id": "bia",
+   "floor": "1",
+   "room": "D15",
+   "roomName": "왕조의 방",
+   "lv": "중",
+   "title": "비아 데 메디치의 초상",
+   "orig": "Ritratto di Bia de' Medici",
+   "artist": "아뇰로 브론치노",
+   "year": "1542~1545년",
+   "tech": "목판 유화 · 63.3×48cm",
+   "say": "코시모 1세가 결혼 전에 얻은 딸 비아의 초상이에요. 다섯 살 무렵 세상을 떠났고, 죽은 뒤 데스마스크를 바탕으로 그렸을 수 있다고 해요. 옆에 걸린 엘레오노라의 초상과 같은 화가의 작품이에요.",
+   "look": [
+    "목걸이 메달에 새겨진 아버지 코시모의 옆얼굴",
+    "이름(비앙카, 흰색)과 순수함을 뜻하는 흰 드레스",
+    "금방이라도 일어설 듯한 자세와 또렷한 눈"
+   ],
+   "url": "https://www.uffizi.it/en/artworks/portrait-of-bia-de-medici"
+  },
+  {
+   "id": "bellini",
+   "floor": "1",
+   "room": "D20",
+   "roomName": "베네치아 소예배당 · 성스러운 우의",
+   "lv": "중",
+   "title": "성스러운 우의",
+   "orig": "Allegoria sacra",
+   "artist": "조반니 벨리니",
+   "year": "1490~1500년경",
+   "tech": "목판 유화 · 73×119cm",
+   "say": "무엇을 그린 것인지 지금도 풀리지 않은 수수께끼 그림이에요. 물가의 대리석 테라스에 성모와 성인들, 놀고 있는 아이들이 꿈처럼 조용히 모여 있어요. 실제 같은 배경 풍경은 베네치아 풍경화의 출발점으로 꼽혀요.",
+   "look": [
+    "왼쪽 옥좌의 성모와 가운데 방석 위의 아이",
+    "테라스 바닥의 대리석 무늬와 잔잔한 물에 비친 풍경",
+    "뒤쪽 바위산과 마을, 동물과 은수자"
+   ],
+   "url": "https://www.uffizi.it/en/artworks/holy-allegory"
+  },
+  {
+   "id": "mantegna",
+   "floor": "1",
+   "room": "D20",
+   "roomName": "베네치아 소예배당 · 성스러운 우의",
+   "lv": "하",
+   "title": "세 폭 제단화",
+   "orig": "Trittico degli Uffizi",
+   "artist": "안드레아 만테냐",
+   "year": "1460~1465년",
+   "tech": "목판 템페라",
+   "say": "만토바의 곤차가 가문 예배당을 위해 그린 것으로 보이는 세 그림이에요. 그리스도의 승천, 동방박사의 경배, 성전 봉헌 장면이고, 지금의 액자는 19세기에 세 점을 하나로 묶으면서 만든 거예요.",
+   "look": [
+    "세밀화처럼 정교한 바위와 옷 주름, 금빛 선",
+    "가운데 그림의 박사들 행렬과 낙타"
+   ],
+   "url": "https://www.uffizi.it/en/artworks/three-panels-mantegna"
   },
   {
    "id": "flora",
@@ -503,14 +879,14 @@
     "흘러내리는 흰 옷과 살결의 대비",
     "손에 든 장미와 봄꽃"
    ],
-   "url": "https://www.uffizi.it/en/artworks/titian-flora"
+   "url": "https://www.uffizi.it/en/artworks/titian-flora",
+   "lv": "하"
   },
   {
    "id": "urbino",
    "floor": "1",
    "room": "D22",
    "roomName": "티치아노 · 우르비노의 비너스",
-   "star": true,
    "title": "우르비노의 비너스",
    "orig": "Venere di Urbino",
    "artist": "티치아노",
@@ -523,32 +899,34 @@
     "뒤쪽 혼수 상자 앞에서 옷을 꺼내는 하녀 두 명",
     "그림 가운데를 반으로 나누는 짙은 커튼과 벽선"
    ],
-   "url": "https://www.uffizi.it/en/artworks/venus-urbino-titian"
+   "url": "https://www.uffizi.it/en/artworks/venus-urbino-titian",
+   "lv": "상",
+   "note": "공식 작품 페이지는 D22, 2025년 공식 지도는 D23으로 적고 있어요. 두 방은 바로 붙어 있어요."
   },
   {
-   "id": "bacchus",
+   "id": "veronese",
    "floor": "1",
-   "room": "D32",
-   "roomName": "카라바조 · 바쿠스",
-   "title": "바쿠스",
-   "orig": "Bacco",
-   "artist": "카라바조",
-   "year": "1598년경",
-   "tech": "캔버스 유화 · 95×85cm",
-   "say": "술의 신 바쿠스로 분장한 청년이 술잔을 건네는 그림이에요. 로마 시절 후원자 델 몬테 추기경이 '메두사'와 함께 메디치 대공에게 선물했어요. 오랫동안 창고에 묻혀 있다가 1913년에야 다시 발견됐어요.",
+   "room": "D26",
+   "roomName": "베로네세 회랑",
+   "lv": "하",
+   "title": "성가족과 어린 세례 요한, 성녀 카타리나",
+   "orig": "Sacra Famiglia con san Giovannino e santa Caterina",
+   "artist": "파올로 베로네세",
+   "year": "1565년경",
+   "tech": "캔버스 유화 · 86×122cm",
+   "say": "베네치아 화가 베로네세의 화사한 색을 볼 수 있는 그림이에요. 메디치 가문 왕자들이 1654년 베네치아에서 사 왔어요.",
    "look": [
-    "술에 취해 풀린 눈과 붉은 볼, 손톱 밑 때",
-    "과일 바구니의 벌레 먹은 사과와 시든 잎: 아름다움도 시든다는 암시로 읽어요",
-    "왼쪽 아래 유리 술병: 작게 비친 화가의 모습이 있다는 연구도 있어요"
+    "비단과 금실 옷감의 반짝임",
+    "잠든 아기와 그 발에 입 맞추는 어린 요한",
+    "수난의 상징을 든 아기 천사들이 새겨진 액자"
    ],
-   "url": "https://www.uffizi.it/en/artworks/caravaggio-bacchus"
+   "url": "https://www.uffizi.it/en/artworks/veronese-holy-family"
   },
   {
    "id": "medusa",
    "floor": "1",
    "room": "E4",
    "roomName": "카라바조(메두사) · 아르테미시아",
-   "star": true,
    "title": "메두사",
    "orig": "Medusa",
    "artist": "카라바조",
@@ -560,7 +938,8 @@
     "꿈틀대는 뱀 머리카락과 목에서 뿜어지는 피",
     "볼록한 방패인데 그림자를 넣어 평평하거나 오목하게 보이도록 그렸다는 분석이 있어요. 옆으로 돌아가며 보세요"
    ],
-   "url": ""
+   "url": "",
+   "lv": "상"
   },
   {
    "id": "isaac",
@@ -578,14 +957,14 @@
     "목이 눌린 채 비명을 지르는 이삭의 얼굴",
     "오른쪽에서 대신 제물이 될 숫양과 뒤쪽 언덕의 빛"
    ],
-   "url": "https://www.uffizi.it/en/artworks/sacrifice-of-isaac"
+   "url": "https://www.uffizi.it/en/artworks/sacrifice-of-isaac",
+   "lv": "중"
   },
   {
    "id": "judith",
    "floor": "1",
    "room": "E4",
    "roomName": "카라바조(메두사) · 아르테미시아",
-   "star": true,
    "title": "홀로페르네스의 목을 베는 유디트",
    "orig": "Giuditta decapita Oloferne",
    "artist": "아르테미시아 젠틸레스키",
@@ -597,13 +976,53 @@
     "하녀까지 힘을 보태 적장을 짓누르는 세 사람의 구도",
     "하얀 침대보로 튀는 피와 유디트 가슴의 핏자국"
    ],
-   "url": "https://www.uffizi.it/en/artworks/judith-beheading-holofernes"
+   "url": "https://www.uffizi.it/en/artworks/judith-beheading-holofernes",
+   "lv": "상"
+  },
+  {
+   "id": "bacchus",
+   "floor": "1",
+   "room": "E5",
+   "roomName": "카라바조와 카라바조 화풍",
+   "title": "바쿠스",
+   "orig": "Bacco",
+   "artist": "카라바조",
+   "year": "1598년경",
+   "tech": "캔버스 유화 · 95×85cm",
+   "say": "술의 신 바쿠스로 분장한 청년이 술잔을 건네는 그림이에요. 로마 시절 후원자 델 몬테 추기경이 '메두사'와 함께 메디치 대공에게 선물했어요. 오랫동안 창고에 묻혀 있다가 1913년에야 다시 발견됐어요.",
+   "look": [
+    "술에 취해 풀린 눈과 붉은 볼, 손톱 밑 때",
+    "과일 바구니의 벌레 먹은 사과와 시든 잎: 아름다움도 시든다는 암시로 읽어요",
+    "왼쪽 아래 유리 술병: 작게 비친 화가의 모습이 있다는 연구도 있어요"
+   ],
+   "url": "https://www.uffizi.it/en/artworks/caravaggio-bacchus",
+   "lv": "중",
+   "note": "공식 작품 페이지에는 D32로 적혀 있는데 예전 번호로 보여요. 2025년 공식 지도 기준으로는 메두사 방(E4) 바로 다음 방인 E5예요."
+  },
+  {
+   "id": "honthorst",
+   "floor": "1",
+   "room": "E6",
+   "roomName": "촛불 그림",
+   "lv": "중",
+   "title": "아기 예수 경배",
+   "orig": "Adorazione del Bambino",
+   "artist": "헤라르트 판 혼트호르스트",
+   "year": "1619~1620년경",
+   "tech": "캔버스 유화 · 95.5×131cm",
+   "say": "성탄 장면이에요. 네덜란드 화가 혼트호르스트는 로마에서 카라바조의 영향을 받았고, 밤 장면을 잘 그려 이탈리아에서 '밤의 게라르도'라고 불렸어요. 메디치 대공 코시모 2세가 1620년에 사들인 것으로 봐요.",
+   "look": [
+    "등불도 촛불도 없이 아기에게서 나오는 빛",
+    "그 빛을 받아 환해진 성모와 천사들의 웃는 얼굴",
+    "실제 모델을 보고 그린 듯한 자연스러운 표정"
+   ],
+   "url": "https://www.uffizi.it/en/artworks/adoration_of_the_child_gherrit_van_honthorst"
   },
   {
    "id": "rembrandt",
    "floor": "1",
-   "room": "D34",
-   "roomName": "렘브란트 · 루벤스",
+   "room": "E7",
+   "roomName": "렘브란트 · 루벤스 · 반 다이크",
    "title": "노인의 초상 (늙은 랍비)",
    "orig": "Ritratto di vecchio (Il vecchio rabbino)",
    "artist": "렘브란트",
@@ -614,7 +1033,27 @@
     "두껍게 덧바른 물감으로 만든 피부와 수염의 질감",
     "어둠 속으로 스며드는 배경과 생각에 잠긴 얼굴"
    ],
-   "url": "https://www.uffizi.it/en/artworks/portrait-of-an-old-man-the-old-rabbi"
+   "url": "https://www.uffizi.it/en/artworks/portrait-of-an-old-man-the-old-rabbi",
+   "lv": "하",
+   "note": "공식 작품 페이지에는 D34로 적혀 있는데 예전 번호로 보여요. 같은 방의 다른 작품과 2025년 공식 지도에는 E7로 나와요."
+  },
+  {
+   "id": "galileo",
+   "floor": "1",
+   "room": "E7",
+   "roomName": "렘브란트 · 루벤스 · 반 다이크",
+   "lv": "하",
+   "title": "갈릴레오 갈릴레이의 초상",
+   "orig": "Ritratto di Galileo Galilei",
+   "artist": "유스투스 수스테르만스",
+   "year": "1635년",
+   "tech": "캔버스 유화",
+   "say": "가장 널리 알려진 갈릴레오의 초상이에요. 종교 재판 뒤 피렌체 근교 아르체트리에 갇혀 지내던 일흔 무렵의 모습으로, 그의 글을 유럽에 퍼뜨린 친구 디오다티가 주문했어요. 앞서 본 아르테미시아의 그림값을 받게 도와준 사람도 갈릴레오였어요.",
+   "look": [
+    "위쪽을 올려다보는 눈과 주름진 이마",
+    "어두운 배경 위로 빛을 받은 얼굴과 흰 수염"
+   ],
+   "url": "https://www.uffizi.it/en/artworks/portrait-galileo-galilei-by-justus-sustermans"
   },
   {
    "id": "raphaelself",
@@ -631,7 +1070,27 @@
     "검은 모자와 긴 머리, 앳된 얼굴",
     "같은 방의 다른 화가 자화상들"
    ],
-   "url": "https://www.uffizi.it/en/artworks/raphael-self-portrait"
+   "url": "https://www.uffizi.it/en/artworks/raphael-self-portrait",
+   "lv": "하"
+  },
+  {
+   "id": "bernini",
+   "floor": "1",
+   "room": "B8",
+   "roomName": "콘티니 보나코시 컬렉션 · 베르니니",
+   "lv": "중",
+   "title": "성 라우렌시오의 순교",
+   "orig": "Martirio di San Lorenzo",
+   "artist": "잔 로렌초 베르니니",
+   "year": "1617년",
+   "tech": "대리석 · 66×108cm",
+   "note": "공식 페이지에는 '콘티니 보나코시 컬렉션'이라고만 나와요. 2025년 공식 지도에서는 1층 B8 '베르니니' 방이에요. 본관 동선과 떨어진 구역이라 시간이 남을 때 들르세요.",
+   "say": "바로크 조각의 거장 베르니니가 열여덟 살 무렵에 만든 작품이에요. 석쇠 위에서 순교한 성인을 조각했어요. 아들이 남긴 전기에 따르면 고통스러운 표정을 알려고 자기 다리를 숯불 가까이 대고 거울을 보며 그렸다고 해요. 로마 보르게세 미술관에 있는 유명한 베르니니 조각들보다 앞선 초기작이에요.",
+   "look": [
+    "돌로 깎은 불꽃과 석쇠",
+    "고통과 황홀이 섞인 얼굴, 뒤로 젖힌 몸"
+   ],
+   "url": "https://www.uffizi.it/en/artworks/saint-lawrence-bernini"
   }
  ]
 }
