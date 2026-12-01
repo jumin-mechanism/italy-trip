@@ -1,0 +1,139 @@
+{
+ "voice": "ko-KR-SunHiNeural",
+ "rate": "+0%",
+ "made": "2026-12-01",
+ "files": {
+  "cimabue": {
+   "h": "420be5a59d",
+   "bytes": 282096
+  },
+  "duccio": {
+   "h": "4bc34234bd",
+   "bytes": 236304
+  },
+  "giotto": {
+   "h": "d090e248f4",
+   "bytes": 233280
+  },
+  "martini": {
+   "h": "a59da24736",
+   "bytes": 249696
+  },
+  "gentile": {
+   "h": "3351be84f2",
+   "bytes": 237888
+  },
+  "uccello": {
+   "h": "ddffa71a71",
+   "bytes": 273456
+  },
+  "lippi": {
+   "h": "79f423b84d",
+   "bytes": 322272
+  },
+  "primavera": {
+   "h": "711bf80fa3",
+   "bytes": 330336
+  },
+  "lama": {
+   "h": "6946705821",
+   "bytes": 290448
+  },
+  "venus": {
+   "h": "00adfdac2e",
+   "bytes": 295200
+  },
+  "calumny": {
+   "h": "435d739af3",
+   "bytes": 310464
+  },
+  "portinari": {
+   "h": "e1b43e5f02",
+   "bytes": 292752
+  },
+  "medicivenus": {
+   "h": "f1ce7461ce",
+   "bytes": 307584
+  },
+  "durer": {
+   "h": "595f1941f3",
+   "bytes": 227376
+  },
+  "piero": {
+   "h": "d57ae08c66",
+   "bytes": 305856
+  },
+  "baptism": {
+   "h": "a7899ffa3e",
+   "bytes": 273744
+  },
+  "annunciation": {
+   "h": "60d77b6c15",
+   "bytes": 251136
+  },
+  "leoadoration": {
+   "h": "0b64d67af8",
+   "bytes": 291456
+  },
+  "doni": {
+   "h": "e653e41641",
+   "bytes": 300240
+  },
+  "goldfinch": {
+   "h": "8a8766eca7",
+   "bytes": 280800
+  },
+  "niobe": {
+   "h": "dd74b49d08",
+   "bytes": 228816
+  },
+  "harpies": {
+   "h": "0a21ddea0f",
+   "bytes": 229248
+  },
+  "parmigianino": {
+   "h": "41efec5094",
+   "bytes": 219312
+  },
+  "rosso": {
+   "h": "3e23bcb1e9",
+   "bytes": 172512
+  },
+  "eleonora": {
+   "h": "dcc715216a",
+   "bytes": 245664
+  },
+  "flora": {
+   "h": "c27444abb2",
+   "bytes": 173664
+  },
+  "urbino": {
+   "h": "ffce962611",
+   "bytes": 263664
+  },
+  "bacchus": {
+   "h": "0eece62142",
+   "bytes": 247968
+  },
+  "medusa": {
+   "h": "6c33a34e2b",
+   "bytes": 252720
+  },
+  "isaac": {
+   "h": "73635a0531",
+   "bytes": 214560
+  },
+  "judith": {
+   "h": "91f47a02c9",
+   "bytes": 265536
+  },
+  "rembrandt": {
+   "h": "7a47359729",
+   "bytes": 169200
+  },
+  "raphaelself": {
+   "h": "5ced56f07a",
+   "bytes": 190368
+  }
+ }
+}

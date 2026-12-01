@@ -205,6 +205,17 @@ button.daynote{width:calc(100%);border:0;text-align:left;font-family:inherit}
 .gd-prog{font-size:12.5px;color:var(--ink-2);white-space:nowrap}
 .gd-bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .gd-q{width:100%;border:1px solid var(--line);border-radius:8px;padding:7px 10px;font:inherit;font-size:14px;background:var(--surface);color:var(--ink)}
+.gd-voice{background:var(--surface-2);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--ink-2)}
+.gd-voice .vr{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.gd-voice label{font-weight:600;color:var(--ink);flex:none;width:34px}
+.gd-voice select{flex:1 1 150px;min-width:0;border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:inherit;font-size:14px;background:var(--surface);color:var(--ink)}
+.gd-voice .btn{padding:5px 12px;font-size:13px}
+.gd-voice p{margin:0;font-size:12.5px;line-height:1.5}
+.gd-voice .vr[hidden]{display:none}
+.gd-voice .st{flex:1;min-width:0;font-size:12.5px}
+.gd-dl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.gd-dl span{flex:1 1 200px}
+.gd-dl .btn{padding:5px 12px;font-size:13px}
 .gd-body{overflow-y:auto;padding:2px 16px 28px;flex:1;min-height:0;overscroll-behavior:contain}
 .gd-intro{background:var(--surface-2);border-radius:10px;padding:9px 12px;margin-top:12px;font-size:13px;color:var(--ink-2)}
 .gd-intro summary{font-weight:600;color:var(--ink);cursor:pointer}
@@ -485,6 +496,13 @@ dialog::backdrop{background:rgba(10,16,22,.45)}
     <div class="gd-head">
       <div class="gd-top"><h3 id="gd-title">작품 가이드</h3><span class="gd-prog" id="gd-prog"></span><button type="button" class="btn" id="gd-close">닫기</button></div>
       <div class="gd-bar" id="gd-chips"></div>
+      <div class="gd-voice" id="gd-voice" hidden>
+        <div class="vr"><label for="gv-mode">방식</label><select id="gv-mode"><option value="rec">녹음 음성 (자연스러움)</option><option value="dev">폰 음성</option></select></div>
+        <div class="vr" id="gv-dl-row" hidden><span class="st" id="gv-dl-st"></span><button type="button" class="btn" id="gv-dl">모두 받기</button></div>
+        <div class="vr" id="gv-voice-row"><label for="gv-voice">음성</label><select id="gv-voice"></select></div>
+        <div class="vr"><label for="gv-rate">속도</label><select id="gv-rate"><option value="0.8">느리게</option><option value="0.9">조금 느리게</option><option value="1">보통</option><option value="1.1">조금 빠르게</option><option value="1.25">빠르게</option></select><button type="button" class="btn" id="gv-test">들어 보기</button></div>
+        <p id="gv-hint"></p>
+      </div>
       <input class="gd-q" id="gd-q" type="search" placeholder="작품·작가·전시실 검색 (예: 보티첼리, A35)" autocomplete="off">
     </div>
     <div class="gd-body" id="gd-body"></div>
@@ -541,7 +559,7 @@ dialog::backdrop{background:rgba(10,16,22,.45)}
 <script>
 (function(){
 'use strict';
-const APP_VER='2026.12.01a';
+const APP_VER='2026.12.01c';
 const BIN_KEY='italy-trip-bin', BIN_MAX=80, RX_KEY='italy-trip-rx';
 const GUIDES={uffizi:'guides/uffizi.json'};   // 장소 id → 작품 가이드 파일
 const KEY='italy-trip-2026', TILE_KEY='italy-trip-tiles', THEME_KEY='italy-trip-theme', UI_KEY='italy-trip-ui', META_KEY='italy-trip-meta', SYNC_KEY='italy-trip-sync';
@@ -1008,6 +1026,7 @@ async function openGuide(id){
   if(!g){ try{ const r=await fetch(file); if(!r.ok) throw 0; g=GD.cache[id]=await r.json(); }catch(e){ toast('가이드를 불러오지 못했어요. 처음 한 번은 인터넷이 필요해요'); return } }
   GD.cur=g; GD.q=''; $('#gd-q').value=''; $('#gd-title').textContent=g.title;
   renderGuide(); if(!$('#dlg-guide').open) $('#dlg-guide').showModal(); $('#gd-body').scrollTop=0;
+  loadAudio(id);
 }
 function gWorks(){
   const g=GD.cur, q=GD.q.trim().toLowerCase(), f=gst.f;
@@ -1026,15 +1045,17 @@ function gCard(w){
       ${w.note?`<div class="gw-note">${esc(w.note)}</div>`:''}
       <p>${esc(w.say)}</p>
       ${(w.look||[]).length?`<div><h5>볼 포인트</h5><ul>${w.look.map(l=>`<li>${esc(l)}</li>`).join('')}</ul></div>`:''}
-      <div class="gw-acts">${tts?`<button type="button" class="btn" data-gtts="${w.id}">${ttsId===w.id?'■ 멈추기':'▶ 듣기'}</button>`:''}
+      <div class="gw-acts">${tts||GA.man?`<button type="button" class="btn" data-gtts="${w.id}">${ttsId===w.id?'■ 멈추기':'▶ 듣기'}</button>`:''}
         <button type="button" class="btn ${sn?'':'primary'}" data-gseen="${w.id}">${sn?'봤어요 취소':'봤어요'}</button>
         ${w.url?`<a href="${esc(w.url)}" target="_blank" rel="noopener">공식 설명 ↗</a>`:''}</div>
     </div></div>`;
 }
 function renderGuide(){
   const g=GD.cur; if(!g) return;
-  $('#gd-chips').innerHTML=GF.map(([k,l])=>`<button type="button" class="chip" data-gf="${k}" aria-pressed="${gst.f===k}">${l}</button>`).join('');
+  $('#gd-chips').innerHTML=GF.map(([k,l])=>`<button type="button" class="chip" data-gf="${k}" aria-pressed="${gst.f===k}">${l}</button>`).join('')+`<span class="gap" style="flex:1"></span><button type="button" class="chip" data-gvoice aria-expanded="${!$('#gd-voice').hidden}">음성 설정</button>`;
   const list=gWorks(); let html='';
+  const an=GA.man?Object.keys(GA.man.files).length:0;
+  if(recOn()&&GA.saved<an&&!GD.q) html+=`<div class="gw-note gd-dl"><span>녹음 음성 ${an-GA.saved}개가 아직 이 기기에 없어요. 미술관 안에서 인터넷 없이 들으려면 미리 받아 두세요.</span><button type="button" class="btn" data-gdl>${GA.busy?'받는 중…':'음성 모두 받기'}</button></div>`;
   if(!GD.q&&gst.f==='all') html+=`<details class="gd-intro"${gst.introSeen?'':' open'}><summary>관람 팁</summary><ul>${g.intro.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></details>`;
   for(const fl of g.floors){
     const ws=list.filter(w=>w.floor===fl.id); if(!ws.length) continue;
@@ -1045,23 +1066,102 @@ function renderGuide(){
   if(!list.length) html+=`<p class="empty">${gst.f==='todo'&&!GD.q?'모두 봤어요!':'맞는 작품이 없어요.'}</p>`;
   $('#gd-body').innerHTML=html; gProg();
 }
-function ttsText(w){ return `${w.title}. ${w.artist}, ${w.year}. 전시실 ${w.room.split('').join(' ')}. ${w.note?w.note+' ':''}${w.say} 볼 포인트. ${(w.look||[]).join('. ')}.`; }
-function ttsBtns(){ document.querySelectorAll('[data-gtts]').forEach(b=>b.textContent=b.dataset.gtts===ttsId?'■ 멈추기':'▶ 듣기'); }
-function speakWork(id){
-  if(!tts) return; const w=GD.cur.works.find(x=>x.id===id); if(!w) return;
-  if(ttsId===id){ tts.cancel(); ttsId=null; ttsBtns(); return }
-  tts.cancel();
-  const u=new SpeechSynthesisUtterance(ttsText(w)); u.lang='ko-KR'; u.rate=1;
-  const v=tts.getVoices().find(x=>/^ko/i.test(x.lang)); if(v) u.voice=v;
-  u.onend=u.onerror=()=>{ if(ttsId===id){ ttsId=null; ttsBtns(); } };
-  ttsId=id; ttsBtns(); tts.speak(u);
+/* 읽어 주기: 기기에 설치된 음성 중 품질 좋은 한국어 음성을 고르고, 문장 단위로 끊어 읽는다 */
+let ttsRun=0, koVoices=[];
+const vRank=v=>{ const t=(v.name+' '+v.voiceURI).toLowerCase(); return /natural|neural|premium|프리미엄/.test(t)?3:/enhanced|고급|향상/.test(t)?2:/compact/.test(t)?0:1; };
+const vTag=v=>['',' ',' · 고급',' · 가장 자연스러움'][vRank(v)].trim();
+function loadVoices(){ if(!tts) return; koVoices=tts.getVoices().filter(v=>/^ko/i.test(v.lang)).sort((a,b)=>vRank(b)-vRank(a)||Number(b.localService)-Number(a.localService)||a.name.localeCompare(b.name)); if(!$('#gd-voice').hidden) renderVoice(); }
+function curVoice(){ return koVoices.find(v=>v.voiceURI===gst.voice)||koVoices[0]||null; }
+function renderVoice(){
+  const rec=recOn(), an=GA.man?Object.keys(GA.man.files).length:0, mb=GA.man?Object.values(GA.man.files).reduce((a,f)=>a+(f.bytes||0),0)/1e6:0;
+  const ms=$('#gv-mode'); ms.options[0].disabled=!GA.man; ms.options[0].textContent=GA.man?'녹음 음성 (자연스러움)':'녹음 음성 (아직 파일이 없어요)'; ms.value=rec?'rec':'dev';
+  $('#gv-dl-row').hidden=!GA.man; $('#gv-voice-row').hidden=rec;
+  if(GA.man){ const all=GA.saved>=an; $('#gv-dl-st').textContent=GA.busy?`받는 중 ${GA.saved}/${an}`:all?`녹음 음성 ${an}개 모두 이 기기에 저장됨`:`이 기기에 저장됨 ${GA.saved}/${an} · 전체 약 ${mb.toFixed(1)}MB`; $('#gv-dl').hidden=all&&!GA.busy; $('#gv-dl').disabled=GA.busy; }
+  const cur=curVoice(), sel=$('#gv-voice');
+  sel.innerHTML=koVoices.length?koVoices.map(v=>`<option value="${esc(v.voiceURI)}"${cur&&cur.voiceURI===v.voiceURI?' selected':''}>${esc(v.name)}${vTag(v)?' '+vTag(v):''}${v.localService?'':' · 인터넷 필요'}</option>`).join(''):'<option value="">한국어 음성이 없어요</option>';
+  sel.disabled=!koVoices.length; $('#gv-test').disabled=!rec&&!koVoices.length; $('#gv-rate').value=String(gst.rate||1);
+  if(rec){ $('#gv-hint').textContent='미리 녹음해 둔 자연스러운 음성이에요. 화면을 꺼도 계속 들려요. 저장해 두지 않은 작품은 인터넷이 있어야 나오니, 미술관에 가기 전에 "모두 받기"를 눌러 두세요.'; return }
+  const best=koVoices.length?vRank(koVoices[0]):-1;
+  $('#gv-hint').textContent=!koVoices.length?'이 기기에 한국어 음성이 설치돼 있지 않아요. 기기 설정에서 한국어 음성을 받은 뒤 앱을 다시 열어 주세요.'
+    :best>=2?'목록 위쪽일수록 자연스러운 음성이에요. "인터넷 필요" 표시가 있는 음성은 미술관 안에서 안 나올 수 있어요.'
+    :'더 자연스럽게 들으려면 기기 설정에서 고급 음성을 받아 주세요. 아이폰: 설정 → 손쉬운 사용 → 읽기 및 말하기 → 음성 → 한국어에서 "고급" 받기. 갤럭시: 설정 → 일반 → 글자 읽어주기에서 음성 데이터 받기. 받은 뒤 앱을 완전히 닫았다 열면 목록에 나와요.';
 }
+// 화면용 글을 귀로 듣기 좋게 다듬는다 (기호·괄호·라틴어 문구 정리)
+function ttsClean(t){ return String(t).replace(/[A-Z][A-Z ]{11,}/g,' ').replace(/\s*[(（][^)）]*[)）](?=[가-힣])/g,'').replace(/\s*~\s*/g,'에서 ').replace(/\s*[·→]\s*/g,', ').replace(/\s*[(（]\s*/g,', ').replace(/\s*[)）]\s*/g,', ').replace(/:\s*/g,', ').replace(/['"‘’“”]/g,'').replace(/(,\s*)+/g,', ').replace(/,\s*([.?!])/g,'$1').replace(/\s+/g,' ').replace(/^[,\s]+|[,\s]+$/g,''); }
+function ttsParts(w){
+  const sents=t=>(ttsClean(t).match(/[^.?!]+[.?!]+|[^.?!]+$/g)||[]).map(x=>x.trim()).filter(Boolean);
+  return [ttsClean(w.title)+'.', ttsClean(`${w.artist}, ${w.year}`)+'.', `전시실 ${w.room.replace(/^([A-Z])(\d+)$/,'$1 $2')}.`,
+    ...(w.note?sents(w.note):[]), ...sents(w.say), ...((w.look||[]).length?['볼 포인트.',...w.look.map(l=>ttsClean(l).replace(/[.]*$/,'.'))]:[])];
+}
+function ttsBtns(){ document.querySelectorAll('[data-gtts]').forEach(b=>b.textContent=b.dataset.gtts===ttsId?'■ 멈추기':'▶ 듣기'); const t=$('#gv-test'); if(t) t.textContent=ttsId==='__test'?'■ 멈추기':'들어 보기'; }
+function ttsStop(){ ttsRun++; if(tts) tts.cancel(); player.onended=player.onerror=null; try{ player.pause(); }catch(e){} ttsId=null; ttsBtns(); }
+/* 녹음 음성: guides/audio/<가이드>/<작품>.mp3 (tools/make_guide_audio.py로 만듦). 받아 둔 파일은 캐시에서 꺼내 인터넷 없이 재생 */
+const ACACHE='guide-audio-v1', player=new Audio(); player.preload='auto';
+const GA={man:null,urls:{},saved:0,busy:false,base:'',seq:0};
+const recOn=()=>!!GA.man&&gst.mode!=='dev';
+const aUrl=id=>{ const f=GA.man&&GA.man.files[id]; return f?`${GA.base}${id}.mp3?v=${f.h}`:null; };
+function audioUI(){ if(!$('#gd-voice').hidden) renderVoice(); if($('#dlg-guide').open) renderGuide(); }
+async function loadAudio(gid){
+  const seq=++GA.seq; for(const k in GA.urls) URL.revokeObjectURL(GA.urls[k]);
+  GA.man=null; GA.urls={}; GA.saved=0; GA.base=`guides/audio/${gid}/`;
+  const murl=GA.base+'index.json'; let c=null, man=null, off=false;
+  try{ c=await caches.open(ACACHE); }catch(e){}
+  try{ const r=await fetch(murl,{cache:'no-cache'}); if(r.ok){ man=await r.clone().json(); if(c) c.put(murl,r).catch(()=>{}); } }catch(e){ off=true; }
+  if(!man&&off&&c){ try{ const hit=await c.match(murl); if(hit) man=await hit.json(); }catch(e){} }
+  if(seq!==GA.seq) return;
+  if(!man||!man.files||!Object.keys(man.files).length){ audioUI(); return }
+  GA.man=man; audioUI();
+  if(c) for(const id of Object.keys(man.files)){ try{ const hit=await c.match(aUrl(id)); if(seq!==GA.seq) return; if(hit){ GA.urls[id]=URL.createObjectURL(await hit.blob()); GA.saved++; } }catch(e){} }
+  if(seq===GA.seq) audioUI();
+}
+async function dlAudio(){
+  if(GA.busy||!GA.man) return; if(!navigator.onLine){ toast('인터넷에 연결된 뒤 다시 눌러 주세요'); return }
+  GA.busy=true; audioUI(); const ids=Object.keys(GA.man.files), seq=GA.seq; let fail=0;
+  try{ const c=await caches.open(ACACHE);
+    for(const id of ids){ if(GA.urls[id]) continue; if(seq!==GA.seq) break;
+      try{ const u=aUrl(id), r=await fetch(u); if(!r.ok) throw 0; const b=await r.blob();
+        await c.put(u,new Response(b,{headers:{'Content-Type':b.type||'audio/mpeg','Content-Length':String(b.size)}}));
+        GA.urls[id]=URL.createObjectURL(b); GA.saved++; if(!$('#gd-voice').hidden) renderVoice(); }catch(e){ fail++; } }
+    const abs=u=>new URL(u,location.href).href, want=new Set(ids.map(id=>abs(aUrl(id)))); want.add(abs(GA.base+'index.json'));
+    for(const k of await c.keys()) if(k.url.startsWith(abs(GA.base))&&!want.has(k.url)) await c.delete(k);   // 예전 버전 음성 정리
+    if(navigator.storage&&navigator.storage.persist) navigator.storage.persist().catch(()=>{});
+  }catch(e){ fail=fail||1; } finally{ GA.busy=false; }
+  audioUI(); toast(fail?`${fail}개를 받지 못했어요. 인터넷을 확인하고 다시 눌러 주세요`:'녹음 음성을 모두 저장했어요. 이제 인터넷 없이도 들을 수 있어요',{ms:5000});
+}
+function playRec(key,id,meta){
+  const url=GA.urls[id]||aUrl(id); if(!url) return false;
+  if(ttsId===key){ ttsStop(); return true }
+  ttsStop(); const run=ttsRun; ttsId=key; ttsBtns();
+  const fail=()=>{ if(run!==ttsRun) return; ttsStop(); toast(GA.urls[id]||navigator.onLine?'녹음 음성을 재생하지 못했어요. 음성 설정에서 폰 음성으로 바꿔 들을 수 있어요':'이 작품의 녹음 음성이 저장돼 있지 않아요. 인터넷이 될 때 "음성 모두 받기"를 눌러 주세요',{ms:6000}); };
+  player.onended=()=>{ if(run===ttsRun) ttsStop(); }; player.onerror=fail;
+  player.src=url; player.defaultPlaybackRate=player.playbackRate=+gst.rate||1;
+  try{ if(meta&&'mediaSession' in navigator&&window.MediaMetadata) navigator.mediaSession.metadata=new MediaMetadata({title:meta.title,artist:meta.artist,album:GD.cur?GD.cur.title:''}); }catch(e){}
+  const pr=player.play(); if(pr&&pr.catch) pr.catch(e=>{ if(!e||e.name!=='AbortError') fail(); });   // 누른 그 순간 바로 재생해야 아이폰에서 막히지 않는다
+  return true;
+}
+function ttsSay(id,parts){
+  if(!tts) return; if(ttsId===id){ ttsStop(); return }
+  ttsStop(); const run=ttsRun, v=curVoice(); ttsId=id; ttsBtns();
+  const done=()=>{ if(run===ttsRun){ ttsId=null; ttsBtns(); } };
+  parts.forEach((txt,i)=>{ const u=new SpeechSynthesisUtterance(txt); u.lang=v?v.lang:'ko-KR'; if(v) u.voice=v; u.rate=+gst.rate||1;
+    if(i===parts.length-1) u.onend=done; u.onerror=done; tts.speak(u); });   // 한꺼번에 줄 세워 두면 문장 사이에 자연스러운 쉼이 생긴다
+}
+function speakWork(id){ const w=GD.cur.works.find(x=>x.id===id); if(!w) return; if(recOn()&&aUrl(id)){ playRec(id,id,w); return } ttsSay(id,ttsParts(w)); }
+if(tts){ loadVoices(); if(tts.addEventListener) tts.addEventListener('voiceschanged',loadVoices); else tts.onvoiceschanged=loadVoices; }
+$('#gv-voice').onchange=e=>{ gst.voice=e.target.value; saveG(); ttsStop(); };
+$('#gv-rate').onchange=e=>{ gst.rate=+e.target.value||1; saveG(); if(ttsId&&!player.paused) player.defaultPlaybackRate=player.playbackRate=gst.rate; else ttsStop(); };
+$('#gv-mode').onchange=e=>{ gst.mode=e.target.value; saveG(); ttsStop(); renderVoice(); renderGuide(); };
+$('#gv-dl').onclick=dlAudio;
+$('#gv-test').onclick=()=>{ if(recOn()){ const ids=Object.keys(GA.man.files), id=ids.includes('venus')?'venus':ids[0]; playRec('__test',id,GD.cur&&GD.cur.works.find(x=>x.id===id)); return }
+  ttsSay('__test',['안녕하세요.','우피치 미술관 작품 해설을 이 목소리로 읽어 드려요.','비너스의 탄생. 산드로 보티첼리, 1485년경.']); };
 $('#m-guide').onclick=()=>{ $('#dlg-menu').close(); openGuide('uffizi'); };
 $('#gd-close').onclick=()=>$('#dlg-guide').close();
-$('#dlg-guide').addEventListener('close',()=>{ if(tts&&ttsId){ tts.cancel(); ttsId=null; } });
+$('#dlg-guide').addEventListener('close',()=>{ if(ttsId) ttsStop(); });
 let gqT=0; $('#gd-q').addEventListener('input',e=>{ clearTimeout(gqT); gqT=setTimeout(()=>{ GD.q=e.target.value; renderGuide(); },150); });
 $('#dlg-guide').addEventListener('toggle',e=>{ if(e.target.matches&&e.target.matches('.gd-intro')&&!e.target.open&&!gst.introSeen){ gst.introSeen=1; saveG(); } },true);
 $('#dlg-guide').addEventListener('click',e=>{
+  if(e.target.closest('[data-gdl]')){ dlAudio(); return }
+  const vs=e.target.closest('[data-gvoice]'); if(vs){ const pn=$('#gd-voice'); pn.hidden=!pn.hidden; vs.setAttribute('aria-expanded',!pn.hidden); if(!pn.hidden){ loadVoices(); renderVoice(); } else if(ttsId==='__test') ttsStop(); return }
   const f=e.target.closest('[data-gf]'); if(f){ gst.f=f.dataset.gf; saveG(); renderGuide(); $('#gd-body').scrollTop=0; return }
   const t=e.target.closest('[data-gw-tog]'); if(t){ const id=t.dataset.gwTog, c=t.closest('.gw'); GD.open[id]=!GD.open[id]; c.classList.toggle('open',GD.open[id]); t.setAttribute('aria-expanded',GD.open[id]); return }
   const sp=e.target.closest('[data-gtts]'); if(sp){ speakWork(sp.dataset.gtts); return }
@@ -1069,7 +1169,7 @@ $('#dlg-guide').addEventListener('click',e=>{
     const c=sn.closest('.gw'), on=!!gst.seen[id], w=GD.cur.works.find(x=>x.id===id);
     if(gst.f==='todo'&&on){ GD.open[id]=false; renderGuide(); return }
     c.classList.toggle('seen',on); sn.textContent=on?'봤어요 취소':'봤어요'; sn.classList.toggle('primary',!on); c.querySelector('.ck').textContent=on?'봤어요':w.room;
-    if(on){ GD.open[id]=false; c.classList.remove('open'); c.querySelector('.gw-h').setAttribute('aria-expanded','false'); if(ttsId===id){ tts.cancel(); ttsId=null; } }
+    if(on){ GD.open[id]=false; c.classList.remove('open'); c.querySelector('.gw-h').setAttribute('aria-expanded','false'); if(ttsId===id) ttsStop(); }
     gProg(); return }
 });
 

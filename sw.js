@@ -1,5 +1,5 @@
 // 이탈리아 여행 앱 서비스 워커: 앱 파일·지도 타일·글꼴을 저장해 오프라인에서도 열리게 함
-const SHELL_V = 'trip-shell-v22', TILES = 'tiles-v2', FONTS = 'fonts-v1', MAPS = 'map-v1';
+const SHELL_V = 'trip-shell-v24', TILES = 'tiles-v2', FONTS = 'fonts-v1', MAPS = 'map-v1', AUDIO = 'guide-audio-v1';
 const SHELL = ['./', 'index.html', 'data.json', 'guides/uffizi.json', 'manifest.webmanifest',
   'vendor/leaflet.js', 'vendor/leaflet.css', 'vendor/leaflet-geoman.min.js', 'vendor/leaflet-geoman.css', 'vendor/protomaps-leaflet.js',
   'vendor/images/marker-icon.png', 'vendor/images/marker-icon-2x.png', 'vendor/images/marker-shadow.png',
@@ -13,7 +13,7 @@ self.addEventListener('install', e => {
   e.waitUntil(caches.open(SHELL_V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => ![SHELL_V, TILES, FONTS, MAPS].includes(k)).map(k => caches.delete(k))))
+  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => ![SHELL_V, TILES, FONTS, MAPS, AUDIO].includes(k)).map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 
@@ -79,9 +79,10 @@ self.addEventListener('fetch', e => {
   if (TILE_HOSTS.some(h => url.hostname.endsWith(h))) { e.respondWith(cacheFirst(TILES, req, true)); return; }
   if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') { e.respondWith(staleWhileRevalidate(FONTS, req)); return; }
   if (url.origin !== self.location.origin) return;
+  if (url.pathname.includes('/guides/audio/')) return;   // 가이드 녹음 음성은 앱이 직접 받아 저장하고 재생함
   if (url.pathname.endsWith('.pmtiles')) { if (req.headers.has('range')) e.respondWith(mapRange(req)); return; }
   // 앱 파일이 아닌 요청(동기화 API 등)은 건드리지 않음
   if (req.headers.has('authorization') || req.cache === 'no-store' || !url.pathname.startsWith(SCOPE)) return;
-  if (req.mode === 'navigate' || url.pathname.endsWith('/index.html') || url.pathname.endsWith('/data.json')) { e.respondWith(networkFirst(req)); return; }
+  if (req.mode === 'navigate' || url.pathname.endsWith('/index.html') || url.pathname.endsWith('/data.json') || /\/guides\/[^/]+\.json$/.test(url.pathname)) { e.respondWith(networkFirst(req)); return; }
   e.respondWith(cacheFirst(SHELL_V, req, false));
 });
