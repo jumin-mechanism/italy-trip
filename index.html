@@ -194,6 +194,52 @@ button.daynote{width:calc(100%);border:0;text-align:left;font-family:inherit}
 .pop .rate button[data-rate="up"][aria-pressed="true"]{background:var(--fixed-bg);color:var(--fixed);border-color:var(--fixed)}
 .pop .rate button[data-rate="down"][aria-pressed="true"]{background:var(--bad-bg);color:var(--bad);border-color:var(--bad)}
 .chips .gap{width:1px;background:var(--line);margin:2px 2px}
+.pill.guide{background:var(--ink);color:var(--surface);cursor:pointer}
+/* 작품 가이드 */
+#dlg-guide{width:min(720px,calc(100vw - 32px));height:min(900px,calc(100dvh - 32px));max-width:none}
+#dlg-guide[open]{display:flex}
+.gd{display:flex;flex-direction:column;width:100%;min-height:0}
+.gd-head{padding:14px 16px 10px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:9px}
+.gd-top{display:flex;align-items:center;gap:10px}
+.gd-top h3{margin:0;font-size:17px;flex:1;min-width:0}
+.gd-prog{font-size:12.5px;color:var(--ink-2);white-space:nowrap}
+.gd-bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.gd-q{width:100%;border:1px solid var(--line);border-radius:8px;padding:7px 10px;font:inherit;font-size:14px;background:var(--surface);color:var(--ink)}
+.gd-body{overflow-y:auto;padding:2px 16px 28px;flex:1;min-height:0;overscroll-behavior:contain}
+.gd-intro{background:var(--surface-2);border-radius:10px;padding:9px 12px;margin-top:12px;font-size:13px;color:var(--ink-2)}
+.gd-intro summary{font-weight:600;color:var(--ink);cursor:pointer}
+.gd-intro ul{margin:6px 0 0;padding-left:18px}
+.gd-intro li{margin:3px 0}
+.gd-floor{margin:20px 0 0;font-size:15.5px}
+.gd-floor small{display:block;color:var(--ink-3);font-weight:400;font-size:12.5px}
+.gd-room{font-size:12.5px;color:var(--ink-2);margin:14px 0 5px;font-weight:600;display:flex;gap:7px;align-items:center}
+.gd-room b{font-family:var(--mono);color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:5px;padding:0 6px;font-size:12px}
+.gw{border:1px solid var(--line);border-radius:10px;margin:6px 0;background:var(--surface)}
+.gw-h{width:100%;display:flex;gap:9px;align-items:flex-start;text-align:left;border:0;background:none;padding:10px 12px;color:inherit;font:inherit;cursor:pointer}
+.gw-h .sr{flex:none;width:15px;color:#c8901a;font-size:14px;line-height:1.35}
+.gw-h .tt{flex:1;min-width:0}
+.gw-h .tt b{display:block;font-size:15px;line-height:1.35}
+.gw-h .tt span{font-size:12.5px;color:var(--ink-2)}
+.gw-h .ck{flex:none;font-size:11.5px;font-weight:600;color:var(--ink-3);border:1px solid var(--line);border-radius:999px;padding:0 7px;line-height:1.7;margin-top:1px}
+.gw.seen .gw-h .ck{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.gw.seen .gw-h .tt b{color:var(--ink-2)}
+.gw-b{display:none;padding:0 12px 12px 36px;flex-direction:column;gap:9px;font-size:14px}
+.gw.open .gw-b{display:flex}
+.gw-b .orig{font-size:12.5px;color:var(--ink-3)}
+.gw-b p{margin:0;line-height:1.65}
+.gw-b h5{font-size:12px;color:var(--ink-3);margin:0 0 3px;font-weight:600}
+.gw-b ul{margin:0;padding-left:17px;line-height:1.55;color:var(--ink-2)}
+.gw-b li{margin:3px 0}
+.gw-note{background:var(--surface-2);border-left:3px solid #c8901a;border-radius:6px;padding:7px 9px;font-size:12.5px;color:var(--ink-2)}
+.gw-acts{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.gw-acts .btn{padding:5px 12px;font-size:13px}
+.gw-acts a{font-size:13px;color:var(--ink-2);margin-left:auto}
+@media (max-width:760px){
+  #dlg-guide{width:100vw;height:100dvh;max-height:100dvh;border-radius:0;margin:0}
+  .gd-head{padding-top:max(12px,env(safe-area-inset-top))}
+  .gd-body{padding-bottom:max(28px,env(safe-area-inset-bottom))}
+  .gw-b{padding-left:12px}
+}
 .binrow{border-bottom:1px solid var(--line);padding:10px 0}
 .binrow .bh{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--ink-3)}
 .binrow .bt{font-weight:600;font-size:14px;margin-top:3px;overflow-wrap:anywhere}
@@ -410,6 +456,10 @@ dialog::backdrop{background:rgba(10,16,22,.45)}
       <button type="button" id="m-sync">자동 동기화<small id="m-sync-sub"></small></button>
       <button type="button" id="m-bin">복구함<small id="m-bin-sub"></small></button>
     </div>
+    <div class="sect">현지 가이드</div>
+    <div class="menu-list">
+      <button type="button" id="m-guide">우피치 작품 가이드<small>주요 작품 33점을 전시실 순서로 · 음성으로 듣기 · 인터넷 없이도 열려요</small></button>
+    </div>
     <div class="sect">구글어스 · 마이맵스</div>
     <div class="menu-list">
       <button type="button" id="m-kml-out">KML로 내보내기<small>날짜별 폴더로 정리돼요. 구글어스·마이맵스에서 열 수 있어요</small></button>
@@ -430,6 +480,17 @@ dialog::backdrop{background:rgba(10,16,22,.45)}
     <div class="foot"><span class="ver" id="app-ver"></span><div class="row"><button type="button" class="btn" id="menu-close">닫기</button></div></div>
   </div>
 </dialog>
+<dialog id="dlg-guide" aria-labelledby="gd-title">
+  <div class="gd">
+    <div class="gd-head">
+      <div class="gd-top"><h3 id="gd-title">작품 가이드</h3><span class="gd-prog" id="gd-prog"></span><button type="button" class="btn" id="gd-close">닫기</button></div>
+      <div class="gd-bar" id="gd-chips"></div>
+      <input class="gd-q" id="gd-q" type="search" placeholder="작품·작가·전시실 검색 (예: 보티첼리, A35)" autocomplete="off">
+    </div>
+    <div class="gd-body" id="gd-body"></div>
+  </div>
+</dialog>
+
 <dialog id="dlg-bin">
   <div class="dlg">
     <h3>복구함</h3>
@@ -480,8 +541,9 @@ dialog::backdrop{background:rgba(10,16,22,.45)}
 <script>
 (function(){
 'use strict';
-const APP_VER='2026.11.30b';
+const APP_VER='2026.12.01a';
 const BIN_KEY='italy-trip-bin', BIN_MAX=80, RX_KEY='italy-trip-rx';
+const GUIDES={uffizi:'guides/uffizi.json'};   // 장소 id → 작품 가이드 파일
 const KEY='italy-trip-2026', TILE_KEY='italy-trip-tiles', THEME_KEY='italy-trip-theme', UI_KEY='italy-trip-ui', META_KEY='italy-trip-meta', SYNC_KEY='italy-trip-sync';
 const CITY={rome:{name:'로마',center:[41.8995,12.4800],zoom:14},florence:{name:'피렌체',center:[43.7700,11.2550],zoom:15},naples:{name:'나폴리',center:[40.8460,14.2560],zoom:15}};
 const CATS=['숙소','식당','디저트·카페','관광','교통','기타'];
@@ -676,7 +738,7 @@ function renderPlan(){
       const st=i.status||'plan';
       return `<li class="it ${st} ${p?'has-place':''}"><span class="t">${esc(i.time)}</span><span class="dot">${p?n:''}</span>
         <button type="button" class="body" data-item="${i.id}"><div class="ti">${esc(i.title)}</div>
-        <div class="meta"><span class="pill ${st}">${{fixed:'확정',plan:'계획',done:'완료'}[st]}</span>${p?`<span class="place">${esc(p.name)}</span>`:''}</div>
+        <div class="meta"><span class="pill ${st}">${{fixed:'확정',plan:'계획',done:'완료'}[st]}</span>${p?`<span class="place">${esc(p.name)}</span>`:''}${p&&GUIDES[p.id]?`<span class="pill guide" data-guide="${p.id}" role="button">작품 가이드</span>`:''}</div>
         ${i.note?`<div class="note">${esc(i.note)}</div>`:''}</button></li>`}).join('')}</ol>`:'<p class="empty">아직 일정이 없어요. 아래에서 추가하세요.</p>'}
    <button type="button" class="btn wide" id="add-item">+ 일정 추가</button>`;
 }
@@ -806,7 +868,7 @@ function placePopup(p){
    ${p.conf==='미확인'?'<div class="sub">구글맵에서 이름을 확인한 뒤 수정을 눌러 바꿔 주세요.</div>':''}
    ${its.length?`<div class="sub">${its.map(i=>esc(i.date.replace('-','/').replace(/^0/,''))+' '+esc(i.time)+' '+esc(i.title)).join('<br>')}</div>`:''}
    <div class="acts"><a href="${mapsUrl(p)}" target="_blank" rel="noopener">구글맵</a><a href="${dirUrl(p)}" target="_blank" rel="noopener">길찾기</a>
-   <button type="button" data-addat="${p.id}">일정에 추가</button><button type="button" data-editpl="${p.id}">수정</button><button type="button" data-pvis="${p.id}">${ui.hidP[p.id]?'지도에 보이기':'숨기기'}</button></div></div>`;
+   ${GUIDES[p.id]?`<button type="button" data-guide="${p.id}">작품 가이드</button>`:''}<button type="button" data-addat="${p.id}">일정에 추가</button><button type="button" data-editpl="${p.id}">수정</button><button type="button" data-pvis="${p.id}">${ui.hidP[p.id]?'지도에 보이기':'숨기기'}</button></div></div>`;
 }
 const markers={};
 function renderMap(){ renderPlacesLayer(); renderStops(); renderDrawLayer(); }
@@ -933,6 +995,84 @@ $('#item-cancel').onclick=()=>$('#dlg-item').close();
 $('#item-del').onclick=()=>{ if(!editItem) return; const rec=S.items.find(i=>i.id===editItem), be=binPush('items','deleted',rec,'me'); S.items=S.items.filter(i=>i.id!==editItem); S.deleted[editItem]=now(); commit(); $('#dlg-item').close(); renderAll();
   toast('일정을 지웠어요',{undo:()=>{ binDrop(be); delete S.deleted[rec.id]; rec.u=now(); S.items.push(rec); commit(); renderAll(); }}); };
 
+/* ---------- 작품 가이드 (봤어요 표시는 이 기기에만 저장) ---------- */
+const GKEY='italy-trip-guide';
+let gst={seen:{},f:'all'}; try{ gst=Object.assign(gst,JSON.parse(lsGet(GKEY)||'{}')); }catch(e){}
+const GD={cache:{},cur:null,open:{},q:''};
+const tts=('speechSynthesis' in window&&'SpeechSynthesisUtterance' in window)?window.speechSynthesis:null; let ttsId=null;
+const GF=[['all','전체'],['star','★ 꼭 볼 것'],['todo','안 본 것'],['2','2층'],['1','1층']];
+function saveG(){ lsSet(GKEY,JSON.stringify(gst)); }
+async function openGuide(id){
+  const file=GUIDES[id]; if(!file) return;
+  let g=GD.cache[id];
+  if(!g){ try{ const r=await fetch(file); if(!r.ok) throw 0; g=GD.cache[id]=await r.json(); }catch(e){ toast('가이드를 불러오지 못했어요. 처음 한 번은 인터넷이 필요해요'); return } }
+  GD.cur=g; GD.q=''; $('#gd-q').value=''; $('#gd-title').textContent=g.title;
+  renderGuide(); if(!$('#dlg-guide').open) $('#dlg-guide').showModal(); $('#gd-body').scrollTop=0;
+}
+function gWorks(){
+  const g=GD.cur, q=GD.q.trim().toLowerCase(), f=gst.f;
+  return g.works.filter(w=>(f==='all'||(f==='star'&&w.star)||(f==='todo'&&!gst.seen[w.id])||f===w.floor)&&
+    (!q||[w.title,w.orig,w.artist,w.room,w.roomName,w.year].join(' ').toLowerCase().includes(q)));
+}
+function gProg(){ const g=GD.cur; const n=g.works.filter(w=>gst.seen[w.id]).length, st=g.works.filter(w=>w.star), ns=st.filter(w=>gst.seen[w.id]).length;
+  $('#gd-prog').textContent=`봤어요 ${n}/${g.works.length} · ★ ${ns}/${st.length}`; }
+function gCard(w){
+  const op=!!GD.open[w.id], sn=!!gst.seen[w.id];
+  return `<div class="gw ${op?'open':''} ${sn?'seen':''}" data-gw="${w.id}">
+    <button type="button" class="gw-h" data-gw-tog="${w.id}" aria-expanded="${op}"><span class="sr" aria-label="${w.star?'꼭 볼 작품':''}">${w.star?'★':''}</span>
+      <span class="tt"><b>${esc(w.title)}</b><span>${esc(w.artist)} · ${esc(w.year)}</span></span><span class="ck">${sn?'봤어요':esc(w.room)}</span></button>
+    <div class="gw-b">
+      <div class="orig">${esc(w.orig)} · ${esc(w.tech)} · 전시실 ${esc(w.room)}</div>
+      ${w.note?`<div class="gw-note">${esc(w.note)}</div>`:''}
+      <p>${esc(w.say)}</p>
+      ${(w.look||[]).length?`<div><h5>볼 포인트</h5><ul>${w.look.map(l=>`<li>${esc(l)}</li>`).join('')}</ul></div>`:''}
+      <div class="gw-acts">${tts?`<button type="button" class="btn" data-gtts="${w.id}">${ttsId===w.id?'■ 멈추기':'▶ 듣기'}</button>`:''}
+        <button type="button" class="btn ${sn?'':'primary'}" data-gseen="${w.id}">${sn?'봤어요 취소':'봤어요'}</button>
+        ${w.url?`<a href="${esc(w.url)}" target="_blank" rel="noopener">공식 설명 ↗</a>`:''}</div>
+    </div></div>`;
+}
+function renderGuide(){
+  const g=GD.cur; if(!g) return;
+  $('#gd-chips').innerHTML=GF.map(([k,l])=>`<button type="button" class="chip" data-gf="${k}" aria-pressed="${gst.f===k}">${l}</button>`).join('');
+  const list=gWorks(); let html='';
+  if(!GD.q&&gst.f==='all') html+=`<details class="gd-intro"${gst.introSeen?'':' open'}><summary>관람 팁</summary><ul>${g.intro.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></details>`;
+  for(const fl of g.floors){
+    const ws=list.filter(w=>w.floor===fl.id); if(!ws.length) continue;
+    html+=`<h4 class="gd-floor">${esc(fl.name)}<small>${esc(fl.sub)}</small></h4>`;
+    let room=null;
+    for(const w of ws){ if(w.room!==room){ room=w.room; html+=`<div class="gd-room"><b>${esc(w.room)}</b>${esc(w.roomName)}</div>`; } html+=gCard(w); }
+  }
+  if(!list.length) html+=`<p class="empty">${gst.f==='todo'&&!GD.q?'모두 봤어요!':'맞는 작품이 없어요.'}</p>`;
+  $('#gd-body').innerHTML=html; gProg();
+}
+function ttsText(w){ return `${w.title}. ${w.artist}, ${w.year}. 전시실 ${w.room.split('').join(' ')}. ${w.note?w.note+' ':''}${w.say} 볼 포인트. ${(w.look||[]).join('. ')}.`; }
+function ttsBtns(){ document.querySelectorAll('[data-gtts]').forEach(b=>b.textContent=b.dataset.gtts===ttsId?'■ 멈추기':'▶ 듣기'); }
+function speakWork(id){
+  if(!tts) return; const w=GD.cur.works.find(x=>x.id===id); if(!w) return;
+  if(ttsId===id){ tts.cancel(); ttsId=null; ttsBtns(); return }
+  tts.cancel();
+  const u=new SpeechSynthesisUtterance(ttsText(w)); u.lang='ko-KR'; u.rate=1;
+  const v=tts.getVoices().find(x=>/^ko/i.test(x.lang)); if(v) u.voice=v;
+  u.onend=u.onerror=()=>{ if(ttsId===id){ ttsId=null; ttsBtns(); } };
+  ttsId=id; ttsBtns(); tts.speak(u);
+}
+$('#m-guide').onclick=()=>{ $('#dlg-menu').close(); openGuide('uffizi'); };
+$('#gd-close').onclick=()=>$('#dlg-guide').close();
+$('#dlg-guide').addEventListener('close',()=>{ if(tts&&ttsId){ tts.cancel(); ttsId=null; } });
+let gqT=0; $('#gd-q').addEventListener('input',e=>{ clearTimeout(gqT); gqT=setTimeout(()=>{ GD.q=e.target.value; renderGuide(); },150); });
+$('#dlg-guide').addEventListener('toggle',e=>{ if(e.target.matches&&e.target.matches('.gd-intro')&&!e.target.open&&!gst.introSeen){ gst.introSeen=1; saveG(); } },true);
+$('#dlg-guide').addEventListener('click',e=>{
+  const f=e.target.closest('[data-gf]'); if(f){ gst.f=f.dataset.gf; saveG(); renderGuide(); $('#gd-body').scrollTop=0; return }
+  const t=e.target.closest('[data-gw-tog]'); if(t){ const id=t.dataset.gwTog, c=t.closest('.gw'); GD.open[id]=!GD.open[id]; c.classList.toggle('open',GD.open[id]); t.setAttribute('aria-expanded',GD.open[id]); return }
+  const sp=e.target.closest('[data-gtts]'); if(sp){ speakWork(sp.dataset.gtts); return }
+  const sn=e.target.closest('[data-gseen]'); if(sn){ const id=sn.dataset.gseen; if(gst.seen[id]) delete gst.seen[id]; else gst.seen[id]=Date.now(); saveG();
+    const c=sn.closest('.gw'), on=!!gst.seen[id], w=GD.cur.works.find(x=>x.id===id);
+    if(gst.f==='todo'&&on){ GD.open[id]=false; renderGuide(); return }
+    c.classList.toggle('seen',on); sn.textContent=on?'봤어요 취소':'봤어요'; sn.classList.toggle('primary',!on); c.querySelector('.ck').textContent=on?'봤어요':w.room;
+    if(on){ GD.open[id]=false; c.classList.remove('open'); c.querySelector('.gw-h').setAttribute('aria-expanded','false'); if(ttsId===id){ tts.cancel(); ttsId=null; } }
+    gProg(); return }
+});
+
 /* ---------- 복구함 화면 ---------- */
 const BIN_KIND={items:'일정',places:'장소',drawings:'경로',notes:'날짜 메모'};
 const BIN_WHY={changed:{sync:'동기화로 바뀌기 전 내용',import:'파일을 합치며 바뀌기 전 내용',restore:'되돌리기 전 내용'},deleted:{sync:'다른 기기에서 지움',import:'파일을 합치며 지워짐',me:'이 기기에서 지움'}};
@@ -1056,6 +1196,7 @@ $('#place-del').onclick=()=>{ if(!editPlace) return; const id=editPlace, rec=pla
 $('#days').addEventListener('click',e=>{const b=e.target.closest('.day');if(!b)return;ui.day=b.dataset.date;saveUI();map.closePopup();renderAll();fitDay();});
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-tab]');if(!b)return;ui.tab=b.dataset.tab;saveUI();renderTabs();});
 document.addEventListener('click',e=>{
+  const gd=e.target.closest('[data-guide]'); if(gd){ e.preventDefault(); e.stopPropagation(); map.closePopup(); openGuide(gd.dataset.guide); return }
   const a=e.target.closest('[data-fly]'); if(a){e.preventDefault();flyTo(a.dataset.fly);return}
   const it=e.target.closest('[data-item]'); if(it){openItem(it.dataset.item);return}
   if(e.target.closest('#add-item')){openItem(null);return}
@@ -1259,7 +1400,7 @@ let sync=null, syncBusy=false, syncT=null, syncSeq=0;
 try{ sync=JSON.parse(lsGet(SYNC_KEY)||'null'); }catch(e){}
 const hhmm=()=>{ const d=new Date(); return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'); };
 function syncLabel(t){ $('#m-sync-sub').textContent=sync?(t||'켜짐'):'꺼짐 · 서버를 연결하면 두 폰이 자동으로 맞춰져요'; }
-function busyUI(){ return !!document.querySelector('dialog[open]')||map.pm.globalDrawModeEnabled()||map.pm.globalEditModeEnabled()||map.pm.globalRemovalModeEnabled(); }
+function busyUI(){ return !!document.querySelector('dialog[open]:not(#dlg-guide)')||map.pm.globalDrawModeEnabled()||map.pm.globalEditModeEnabled()||map.pm.globalRemovalModeEnabled(); }
 async function syncNow(){
   if(!sync||syncBusy||!navigator.onLine||busyUI()) return;
   syncBusy=true;
