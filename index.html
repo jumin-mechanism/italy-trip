@@ -474,7 +474,8 @@ dialog::backdrop{background:rgba(10,16,22,.45)}
     </div>
     <div class="sect">현지 가이드</div>
     <div class="menu-list">
-      <button type="button" id="m-guide">우피치 작품 가이드<small>작품 56점을 전시실 순서로 · 중요도 상·중·하로 골라 보기 · 음성으로 듣기 · 인터넷 없이도 열려요</small></button>
+      <button type="button" id="m-guide" data-mguide="uffizi">우피치 작품 가이드<small>작품 56점을 전시실 순서로 · 중요도 상·중·하로 골라 보기 · 음성으로 듣기 · 인터넷 없이도 열려요</small></button>
+      <button type="button" data-mguide="colosseo">콜로세움 · 포로 로마노 가이드<small>콜로세움, 포로 로마노, 팔라티노 언덕의 볼거리 43곳 · 걷는 순서대로 · 음성으로 듣기</small></button>
     </div>
     <div class="sect">구글어스 · 마이맵스</div>
     <div class="menu-list">
@@ -509,7 +510,7 @@ dialog::backdrop{background:rgba(10,16,22,.45)}
         <div class="vr"><label for="gv-rate">속도</label><select id="gv-rate"><option value="0.8">느리게</option><option value="0.9">조금 느리게</option><option value="1">보통</option><option value="1.1">조금 빠르게</option><option value="1.25">빠르게</option></select><button type="button" class="btn" id="gv-test">들어 보기</button></div>
         <p id="gv-hint"></p>
       </div>
-      <input class="gd-q" id="gd-q" type="search" placeholder="작품·작가·전시실 검색 (예: 보티첼리, A35)" autocomplete="off">
+      <input class="gd-q" id="gd-q" type="search" placeholder="검색" autocomplete="off">
     </div>
     <div class="gd-body" id="gd-body"></div>
   </div>
@@ -565,9 +566,12 @@ dialog::backdrop{background:rgba(10,16,22,.45)}
 <script>
 (function(){
 'use strict';
-const APP_VER='2026.12.01d';
+const APP_VER='2026.12.02a';
 const BIN_KEY='italy-trip-bin', BIN_MAX=80, RX_KEY='italy-trip-rx';
-const GUIDES={uffizi:'guides/uffizi.json'};   // 장소 id → 작품 가이드 파일
+// 장소 id → 가이드(guides/<g>.json)와 그 안에서 먼저 보여 줄 구역
+const GUIDES={uffizi:{g:'uffizi'},colosseum:{g:'colosseo',at:'col'},forum:{g:'colosseo',at:'for'},palatine:{g:'colosseo',at:'pal'}};
+const GLABEL={uffizi:'작품 가이드',colosseo:'유적 가이드'};
+const gBtn=(pid,tag,cls)=>{ const x=GUIDES[pid]; return x?`<${tag} ${cls} data-guide="${x.g}" data-gat="${x.at||''}"${tag==='span'?' role="button"':' type="button"'}>${GLABEL[x.g]||'가이드'}</${tag}>`:''; };
 const KEY='italy-trip-2026', TILE_KEY='italy-trip-tiles', THEME_KEY='italy-trip-theme', UI_KEY='italy-trip-ui', META_KEY='italy-trip-meta', SYNC_KEY='italy-trip-sync';
 const CITY={rome:{name:'로마',center:[41.8995,12.4800],zoom:14},florence:{name:'피렌체',center:[43.7700,11.2550],zoom:15},naples:{name:'나폴리',center:[40.8460,14.2560],zoom:15}};
 const CATS=['숙소','식당','디저트·카페','관광','교통','기타'];
@@ -762,7 +766,7 @@ function renderPlan(){
       const st=i.status||'plan';
       return `<li class="it ${st} ${p?'has-place':''}"><span class="t">${esc(i.time)}</span><span class="dot">${p?n:''}</span>
         <button type="button" class="body" data-item="${i.id}"><div class="ti">${esc(i.title)}</div>
-        <div class="meta"><span class="pill ${st}">${{fixed:'확정',plan:'계획',done:'완료'}[st]}</span>${p?`<span class="place">${esc(p.name)}</span>`:''}${p&&GUIDES[p.id]?`<span class="pill guide" data-guide="${p.id}" role="button">작품 가이드</span>`:''}</div>
+        <div class="meta"><span class="pill ${st}">${{fixed:'확정',plan:'계획',done:'완료'}[st]}</span>${p?`<span class="place">${esc(p.name)}</span>`:''}${p?gBtn(p.id,'span','class="pill guide"'):''}</div>
         ${i.note?`<div class="note">${esc(i.note)}</div>`:''}</button></li>`}).join('')}</ol>`:'<p class="empty">아직 일정이 없어요. 아래에서 추가하세요.</p>'}
    <button type="button" class="btn wide" id="add-item">+ 일정 추가</button>`;
 }
@@ -892,7 +896,7 @@ function placePopup(p){
    ${p.conf==='미확인'?'<div class="sub">구글맵에서 이름을 확인한 뒤 수정을 눌러 바꿔 주세요.</div>':''}
    ${its.length?`<div class="sub">${its.map(i=>esc(i.date.replace('-','/').replace(/^0/,''))+' '+esc(i.time)+' '+esc(i.title)).join('<br>')}</div>`:''}
    <div class="acts"><a href="${mapsUrl(p)}" target="_blank" rel="noopener">구글맵</a><a href="${dirUrl(p)}" target="_blank" rel="noopener">길찾기</a>
-   ${GUIDES[p.id]?`<button type="button" data-guide="${p.id}">작품 가이드</button>`:''}<button type="button" data-addat="${p.id}">일정에 추가</button><button type="button" data-editpl="${p.id}">수정</button><button type="button" data-pvis="${p.id}">${ui.hidP[p.id]?'지도에 보이기':'숨기기'}</button></div></div>`;
+   ${gBtn(p.id,'button','')}<button type="button" data-addat="${p.id}">일정에 추가</button><button type="button" data-editpl="${p.id}">수정</button><button type="button" data-pvis="${p.id}">${ui.hidP[p.id]?'지도에 보이기':'숨기기'}</button></div></div>`;
 }
 const markers={};
 function renderMap(){ renderPlacesLayer(); renderStops(); renderDrawLayer(); }
@@ -1028,16 +1032,19 @@ gst.lv=Object.assign({상:1,중:1,하:1},gst.lv||{});
 const lvOf=w=>LVS.includes(w.lv)?w.lv:'중';
 const GD={cache:{},cur:null,open:{},q:''};
 const tts=('speechSynthesis' in window&&'SpeechSynthesisUtterance' in window)?window.speechSynthesis:null; let ttsId=null;
-const GF=[['all','전체'],['todo','안 본 것'],['2','2층'],['1','1층']];
 function saveG(){ lsSet(GKEY,JSON.stringify(gst)); }
-async function openGuide(id){
-  const file=GUIDES[id]; if(!file) return;
-  let g=GD.cache[id];
-  if(!g){ try{ const r=await fetch(file); if(!r.ok) throw 0; g=GD.cache[id]=await r.json(); }catch(e){ toast('가이드를 불러오지 못했어요. 처음 한 번은 인터넷이 필요해요'); return } }
-  GD.cur=g; GD.q=''; $('#gd-q').value=''; $('#gd-title').textContent=g.title;
-  renderGuide(); if(!$('#dlg-guide').open) $('#dlg-guide').showModal(); $('#gd-body').scrollTop=0;
-  loadAudio(id);
+async function openGuide(gid,at){
+  if(!Object.values(GUIDES).some(x=>x.g===gid)) return;
+  let g=GD.cache[gid];
+  if(!g){ try{ const r=await fetch(`guides/${gid}.json`); if(!r.ok) throw 0; g=GD.cache[gid]=await r.json(); }catch(e){ toast('가이드를 불러오지 못했어요. 처음 한 번은 인터넷이 필요해요'); return } }
+  if(ttsId) ttsStop();
+  GD.cur=g; GD.q=''; $('#gd-q').value=''; $('#gd-q').placeholder=g.searchHint||'검색'; $('#gd-title').textContent=g.title;
+  if(at||!['all','todo',...g.floors.map(f=>f.id)].includes(gst.f)) gst.f='all';      // 다른 가이드에서 고른 구역 필터는 여기서 통하지 않음
+  renderGuide(); if(!$('#dlg-guide').open) $('#dlg-guide').showModal();
+  const h=at&&$('#gd-body').querySelector(`[data-fl="${at}"]`); if(h) h.scrollIntoView(); else $('#gd-body').scrollTop=0;
+  loadAudio(gid);
 }
+const rlOf=()=>GD.cur&&GD.cur.roomLabel!==undefined?GD.cur.roomLabel:'전시실';     // 위치 앞에 붙는 말 (미술관은 '전시실', 유적은 없음)
 function gWorks(){
   const g=GD.cur, q=GD.q.trim().toLowerCase(), f=gst.f;
   return g.works.filter(w=>(q||gst.lv[lvOf(w)])&&(f==='all'||(f==='todo'&&!gst.seen[w.id])||f===w.floor)&&      // 검색할 때는 꺼 둔 중요도도 찾아 줌
@@ -1048,9 +1055,9 @@ function gCard(w){
   const op=!!GD.open[w.id], sn=!!gst.seen[w.id];
   return `<div class="gw ${op?'open':''} ${sn?'seen':''}" data-gw="${w.id}">
     <button type="button" class="gw-h" data-gw-tog="${w.id}" aria-expanded="${op}"><span class="sr ${{상:'h',중:'m',하:'l'}[lvOf(w)]}" title="중요도 ${lvOf(w)}" aria-label="중요도 ${lvOf(w)}">${lvOf(w)==='상'?'★':lvOf(w)}</span>
-      <span class="tt"><b>${esc(w.title)}</b><span>${esc(w.artist)} · ${esc(w.year)}</span></span><span class="ck">${sn?'봤어요':esc(w.room)}</span></button>
+      <span class="tt"><b>${esc(w.title)}</b><span>${[w.artist,w.year].filter(Boolean).map(esc).join(' · ')}</span></span><span class="ck">${sn?'봤어요':esc(w.room)}</span></button>
     <div class="gw-b">
-      <div class="orig">${esc(w.orig)} · ${esc(w.tech)} · 전시실 ${esc(w.room)}</div>
+      <div class="orig">${[w.orig,w.tech,rlOf()&&w.room?rlOf()+' '+w.room:''].filter(Boolean).map(esc).join(' · ')}</div>
       ${w.note?`<div class="gw-note">${esc(w.note)}</div>`:''}
       <p>${esc(w.say)}</p>
       ${(w.look||[]).length?`<div><h5>볼 포인트</h5><ul>${w.look.map(l=>`<li>${esc(l)}</li>`).join('')}</ul></div>`:''}
@@ -1062,14 +1069,14 @@ function gCard(w){
 function renderGuide(){
   const g=GD.cur; if(!g) return;
   $('#gd-lv').innerHTML='<span class="lbl">중요도</span>'+LVS.map(k=>`<button type="button" class="chip lv" data-glv="${k}" aria-pressed="${!!gst.lv[k]}">${gst.lv[k]?'✓ ':''}${k==='상'?'★ 상':k}<small>${g.works.filter(w=>lvOf(w)===k).length}</small></button>`).join('');
-  $('#gd-chips').innerHTML=GF.map(([k,l])=>`<button type="button" class="chip" data-gf="${k}" aria-pressed="${gst.f===k}">${l}</button>`).join('')+`<span class="gap" style="flex:1"></span><button type="button" class="chip" data-gvoice aria-expanded="${!$('#gd-voice').hidden}">음성 설정</button>`;
+  $('#gd-chips').innerHTML=[['all','전체'],['todo','안 본 것'],...g.floors.map(f=>[f.id,f.short||f.name])].map(([k,l])=>`<button type="button" class="chip" data-gf="${k}" aria-pressed="${gst.f===k}">${l}</button>`).join('')+`<span class="gap" style="flex:1"></span><button type="button" class="chip" data-gvoice aria-expanded="${!$('#gd-voice').hidden}">음성 설정</button>`;
   const list=gWorks(); let html='';
   const an=GA.man?Object.keys(GA.man.files).length:0;
-  if(recOn()&&GA.saved<an&&!GD.q) html+=`<div class="gw-note gd-dl"><span>녹음 음성 ${an-GA.saved}개가 아직 이 기기에 없어요. 미술관 안에서 인터넷 없이 들으려면 미리 받아 두세요.</span><button type="button" class="btn" data-gdl>${GA.busy?'받는 중…':'음성 모두 받기'}</button></div>`;
+  if(recOn()&&GA.saved<an&&!GD.q) html+=`<div class="gw-note gd-dl"><span>녹음 음성 ${an-GA.saved}개가 아직 이 기기에 없어요. 현장에서 인터넷 없이 들으려면 미리 받아 두세요.</span><button type="button" class="btn" data-gdl>${GA.busy?'받는 중…':'음성 모두 받기'}</button></div>`;
   if(!GD.q&&gst.f==='all') html+=`<details class="gd-intro"${gst.introSeen?'':' open'}><summary>관람 팁</summary><ul>${g.intro.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></details>`;
   for(const fl of g.floors){
     const ws=list.filter(w=>w.floor===fl.id); if(!ws.length) continue;
-    html+=`<h4 class="gd-floor">${esc(fl.name)}<small>${esc(fl.sub)}</small></h4>`;
+    html+=`<h4 class="gd-floor" data-fl="${esc(fl.id)}">${esc(fl.name)}<small>${esc(fl.sub)}</small></h4>`;
     let room=null;
     for(const w of ws){ if(w.room!==room){ room=w.room; html+=`<div class="gd-room"><b>${esc(w.room)}</b>${esc(w.roomName)}</div>`; } html+=gCard(w); }
   }
@@ -1090,17 +1097,18 @@ function renderVoice(){
   const cur=curVoice(), sel=$('#gv-voice');
   sel.innerHTML=koVoices.length?koVoices.map(v=>`<option value="${esc(v.voiceURI)}"${cur&&cur.voiceURI===v.voiceURI?' selected':''}>${esc(v.name)}${vTag(v)?' '+vTag(v):''}${v.localService?'':' · 인터넷 필요'}</option>`).join(''):'<option value="">한국어 음성이 없어요</option>';
   sel.disabled=!koVoices.length; $('#gv-test').disabled=!rec&&!koVoices.length; $('#gv-rate').value=String(gst.rate||1);
-  if(rec){ $('#gv-hint').textContent='미리 녹음해 둔 자연스러운 음성이에요. 화면을 꺼도 계속 들려요. 저장해 두지 않은 작품은 인터넷이 있어야 나오니, 미술관에 가기 전에 "모두 받기"를 눌러 두세요.'; return }
+  if(rec){ $('#gv-hint').textContent='미리 녹음해 둔 자연스러운 음성이에요. 화면을 꺼도 계속 들려요. 저장해 두지 않은 항목은 인터넷이 있어야 나오니, 가기 전에 "모두 받기"를 눌러 두세요.'; return }
   const best=koVoices.length?vRank(koVoices[0]):-1;
   $('#gv-hint').textContent=!koVoices.length?'이 기기에 한국어 음성이 설치돼 있지 않아요. 기기 설정에서 한국어 음성을 받은 뒤 앱을 다시 열어 주세요.'
-    :best>=2?'목록 위쪽일수록 자연스러운 음성이에요. "인터넷 필요" 표시가 있는 음성은 미술관 안에서 안 나올 수 있어요.'
+    :best>=2?'목록 위쪽일수록 자연스러운 음성이에요. "인터넷 필요" 표시가 있는 음성은 현장에서 안 나올 수 있어요.'
     :'더 자연스럽게 들으려면 기기 설정에서 고급 음성을 받아 주세요. 아이폰: 설정 → 손쉬운 사용 → 읽기 및 말하기 → 음성 → 한국어에서 "고급" 받기. 갤럭시: 설정 → 일반 → 글자 읽어주기에서 음성 데이터 받기. 받은 뒤 앱을 완전히 닫았다 열면 목록에 나와요.';
 }
 // 화면용 글을 귀로 듣기 좋게 다듬는다 (기호·괄호·라틴어 문구 정리)
 function ttsClean(t){ return String(t).replace(/[A-Z][A-Z ]{11,}/g,' ').replace(/\s*[(（][^)）]*[)）](?=[가-힣])/g,'').replace(/\s*~\s*/g,'에서 ').replace(/\s*[·→]\s*/g,', ').replace(/\s*[(（]\s*/g,', ').replace(/\s*[)）]\s*/g,', ').replace(/:\s*/g,', ').replace(/['"‘’“”]/g,'').replace(/(,\s*)+/g,', ').replace(/,\s*([.?!])/g,'$1').replace(/\s+/g,' ').replace(/^[,\s]+|[,\s]+$/g,''); }
 function ttsParts(w){
   const sents=t=>(ttsClean(t).match(/[^.?!]+[.?!]+|[^.?!]+$/g)||[]).map(x=>x.trim()).filter(Boolean);
-  return [ttsClean(w.title)+'.', ttsClean(`${w.artist}, ${w.year}`)+'.', `전시실 ${ttsClean(w.room.replace(/^([A-Z])(\d+)$/,'$1 $2'))}.`,
+  const who=[w.artist,w.year].filter(Boolean).join(', '), rl=rlOf();
+  return [ttsClean(w.title)+'.', ...(who?[ttsClean(who)+'.']:[]), ...(rl&&w.room?[`${rl} ${ttsClean(w.room.replace(/^([A-Z])(\d+)$/,'$1 $2'))}.`]:[]),
     ...(w.note?sents(w.note):[]), ...sents(w.say), ...((w.look||[]).length?['볼 포인트.',...w.look.map(l=>ttsClean(l).replace(/[.]*$/,'.'))]:[])];
 }
 function ttsBtns(){ document.querySelectorAll('[data-gtts]').forEach(b=>b.textContent=b.dataset.gtts===ttsId?'■ 멈추기':'▶ 듣기'); const t=$('#gv-test'); if(t) t.textContent=ttsId==='__test'?'■ 멈추기':'들어 보기'; }
@@ -1163,8 +1171,8 @@ $('#gv-rate').onchange=e=>{ gst.rate=+e.target.value||1; saveG(); if(ttsId&&!pla
 $('#gv-mode').onchange=e=>{ gst.mode=e.target.value; saveG(); ttsStop(); renderVoice(); renderGuide(); };
 $('#gv-dl').onclick=dlAudio;
 $('#gv-test').onclick=()=>{ if(recOn()){ const ids=Object.keys(GA.man.files), id=ids.includes('venus')?'venus':ids[0]; playRec('__test',id,GD.cur&&GD.cur.works.find(x=>x.id===id)); return }
-  ttsSay('__test',['안녕하세요.','우피치 미술관 작품 해설을 이 목소리로 읽어 드려요.','비너스의 탄생. 산드로 보티첼리, 1485년경.']); };
-$('#m-guide').onclick=()=>{ $('#dlg-menu').close(); openGuide('uffizi'); };
+  ttsSay('__test',['안녕하세요.','가이드 해설을 이 목소리로 읽어 드려요.','비너스의 탄생. 산드로 보티첼리, 1485년경.']); };
+document.querySelectorAll('[data-mguide]').forEach(b=>b.onclick=()=>{ $('#dlg-menu').close(); openGuide(b.dataset.mguide); });
 $('#gd-close').onclick=()=>$('#dlg-guide').close();
 $('#dlg-guide').addEventListener('close',()=>{ if(ttsId) ttsStop(); });
 let gqT=0; $('#gd-q').addEventListener('input',e=>{ clearTimeout(gqT); gqT=setTimeout(()=>{ GD.q=e.target.value; renderGuide(); },150); });
@@ -1307,7 +1315,7 @@ $('#place-del').onclick=()=>{ if(!editPlace) return; const id=editPlace, rec=pla
 $('#days').addEventListener('click',e=>{const b=e.target.closest('.day');if(!b)return;ui.day=b.dataset.date;saveUI();map.closePopup();renderAll();fitDay();});
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-tab]');if(!b)return;ui.tab=b.dataset.tab;saveUI();renderTabs();});
 document.addEventListener('click',e=>{
-  const gd=e.target.closest('[data-guide]'); if(gd){ e.preventDefault(); e.stopPropagation(); map.closePopup(); openGuide(gd.dataset.guide); return }
+  const gd=e.target.closest('[data-guide]'); if(gd){ e.preventDefault(); e.stopPropagation(); map.closePopup(); openGuide(gd.dataset.guide,gd.dataset.gat); return }
   const a=e.target.closest('[data-fly]'); if(a){e.preventDefault();flyTo(a.dataset.fly);return}
   const it=e.target.closest('[data-item]'); if(it){openItem(it.dataset.item);return}
   if(e.target.closest('#add-item')){openItem(null);return}
