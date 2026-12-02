@@ -246,6 +246,10 @@ button.daynote{width:calc(100%);border:0;text-align:left;font-family:inherit}
 .gw-b h5{font-size:12px;color:var(--ink-3);margin:0 0 3px;font-weight:600}
 .gw-b ul{margin:0;padding-left:17px;line-height:1.55;color:var(--ink-2)}
 .gw-b li{margin:3px 0}
+.gw-img{margin:0}
+.gw-img img{display:block;width:100%;height:auto;max-height:70vh;object-fit:contain;border-radius:8px;background:var(--surface-2)}
+.gw-img figcaption{font-size:11px;color:var(--ink-3);margin-top:3px;overflow-wrap:anywhere}
+.gw-img figcaption a{color:inherit}
 .gw-note{background:var(--surface-2);border-left:3px solid #c8901a;border-radius:6px;padding:7px 9px;font-size:12.5px;color:var(--ink-2)}
 .gw-acts{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .gw-acts .btn{padding:5px 12px;font-size:13px}
@@ -566,7 +570,7 @@ dialog::backdrop{background:rgba(10,16,22,.45)}
 <script>
 (function(){
 'use strict';
-const APP_VER='2026.12.02a';
+const APP_VER='2026.12.02d';
 const BIN_KEY='italy-trip-bin', BIN_MAX=80, RX_KEY='italy-trip-rx';
 // 장소 id → 가이드(guides/<g>.json)와 그 안에서 먼저 보여 줄 구역
 const GUIDES={uffizi:{g:'uffizi'},colosseum:{g:'colosseo',at:'col'},forum:{g:'colosseo',at:'for'},palatine:{g:'colosseo',at:'pal'}};
@@ -1042,7 +1046,7 @@ async function openGuide(gid,at){
   if(at||!['all','todo',...g.floors.map(f=>f.id)].includes(gst.f)) gst.f='all';      // 다른 가이드에서 고른 구역 필터는 여기서 통하지 않음
   renderGuide(); if(!$('#dlg-guide').open) $('#dlg-guide').showModal();
   const h=at&&$('#gd-body').querySelector(`[data-fl="${at}"]`); if(h) h.scrollIntoView(); else $('#gd-body').scrollTop=0;
-  loadAudio(gid);
+  loadAudio(gid); loadImages(gid);
 }
 const rlOf=()=>GD.cur&&GD.cur.roomLabel!==undefined?GD.cur.roomLabel:'전시실';     // 위치 앞에 붙는 말 (미술관은 '전시실', 유적은 없음)
 function gWorks(){
@@ -1051,6 +1055,12 @@ function gWorks(){
     (!q||[w.title,w.orig,w.artist,w.room,w.roomName,w.year].join(' ').toLowerCase().includes(q)));
 }
 function gProg(){ const on=GD.cur.works.filter(w=>gst.lv[lvOf(w)]); $('#gd-prog').textContent=`봤어요 ${on.filter(w=>gst.seen[w.id]).length}/${on.length}`; }
+// 사진: guides/img/<가이드>/ (tools/make_guide_images.py로 받음). 카드를 펼칠 때만 불러온다
+function gFig(w,op){
+  const im=GI.man&&GI.man.files[w.id]; if(!im) return '';
+  const cap='사진: '+[im.by,im.lic,'Wikimedia Commons'].filter(Boolean).join(' · ');
+  return `<figure class="gw-img"><img ${op?'src':'data-src'}="${esc(iUrl(w.id))}" alt="${esc(w.title)}"${im.w&&im.hgt?` width="${+im.w}" height="${+im.hgt}"`:''}><figcaption>${im.src?`<a href="${esc(im.src)}" target="_blank" rel="noopener">${esc(cap)} ↗</a>`:esc(cap)}</figcaption></figure>`;
+}
 function gCard(w){
   const op=!!GD.open[w.id], sn=!!gst.seen[w.id];
   return `<div class="gw ${op?'open':''} ${sn?'seen':''}" data-gw="${w.id}">
@@ -1058,6 +1068,7 @@ function gCard(w){
       <span class="tt"><b>${esc(w.title)}</b><span>${[w.artist,w.year].filter(Boolean).map(esc).join(' · ')}</span></span><span class="ck">${sn?'봤어요':esc(w.room)}</span></button>
     <div class="gw-b">
       <div class="orig">${[w.orig,w.tech,rlOf()&&w.room?rlOf()+' '+w.room:''].filter(Boolean).map(esc).join(' · ')}</div>
+      ${gFig(w,op)}
       ${w.note?`<div class="gw-note">${esc(w.note)}</div>`:''}
       <p>${esc(w.say)}</p>
       ${(w.look||[]).length?`<div><h5>볼 포인트</h5><ul>${w.look.map(l=>`<li>${esc(l)}</li>`).join('')}</ul></div>`:''}
@@ -1072,7 +1083,8 @@ function renderGuide(){
   $('#gd-chips').innerHTML=[['all','전체'],['todo','안 본 것'],...g.floors.map(f=>[f.id,f.short||f.name])].map(([k,l])=>`<button type="button" class="chip" data-gf="${k}" aria-pressed="${gst.f===k}">${l}</button>`).join('')+`<span class="gap" style="flex:1"></span><button type="button" class="chip" data-gvoice aria-expanded="${!$('#gd-voice').hidden}">음성 설정</button>`;
   const list=gWorks(); let html='';
   const an=GA.man?Object.keys(GA.man.files).length:0;
-  if(recOn()&&GA.saved<an&&!GD.q) html+=`<div class="gw-note gd-dl"><span>녹음 음성 ${an-GA.saved}개가 아직 이 기기에 없어요. 현장에서 인터넷 없이 들으려면 미리 받아 두세요.</span><button type="button" class="btn" data-gdl>${GA.busy?'받는 중…':'음성 모두 받기'}</button></div>`;
+  const needA=recOn()?an-GA.saved:0, needI=GI.man?Object.keys(GI.man.files).length-GI.saved:0;
+  if(needA+needI>0&&!GD.q) html+=`<div class="gw-note gd-dl"><span>아직 이 기기에 없는 파일: ${[needA>0?`녹음 음성 ${needA}개`:'',needI>0?`사진 ${needI}장`:''].filter(Boolean).join(', ')}. 현장에서 인터넷 없이 쓰려면 미리 받아 두세요.</span><button type="button" class="btn" data-gdl>${GA.busy?'받는 중…':'모두 받기'}</button></div>`;
   if(!GD.q&&gst.f==='all') html+=`<details class="gd-intro"${gst.introSeen?'':' open'}><summary>관람 팁</summary><ul>${g.intro.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></details>`;
   for(const fl of g.floors){
     const ws=list.filter(w=>w.floor===fl.id); if(!ws.length) continue;
@@ -1132,19 +1144,40 @@ async function loadAudio(gid){
   if(c) for(const id of Object.keys(man.files)){ try{ const hit=await c.match(aUrl(id)); if(seq!==GA.seq) return; if(hit){ GA.urls[id]=URL.createObjectURL(await hit.blob()); GA.saved++; } }catch(e){} }
   if(seq===GA.seq) audioUI();
 }
+const ICACHE='guide-img-v1', GI={man:null,base:'',saved:0,seq:0};
+const absU=u=>new URL(u,location.href).href;
+const iUrl=id=>{ const f=GI.man&&GI.man.files[id]; return f?`${GI.base}${f.f}?v=${f.h}`:null; };
+async function loadImages(gid){
+  const seq=++GI.seq; GI.man=null; GI.saved=0; GI.base=`guides/img/${gid}/`;
+  const murl=GI.base+'index.json'; let c=null, man=null, off=false;
+  try{ c=await caches.open(ICACHE); }catch(e){}
+  try{ const r=await fetch(murl,{cache:'no-cache'}); if(r.ok){ man=await r.clone().json(); if(c) c.put(murl,r).catch(()=>{}); } }catch(e){ off=true; }
+  if(!man&&off&&c){ try{ const hit=await c.match(murl); if(hit) man=await hit.json(); }catch(e){} }
+  if(seq!==GI.seq||!man||!man.files||!Object.keys(man.files).length) return;
+  GI.man=man; audioUI();
+  if(c){ let n=0; for(const id of Object.keys(man.files)){ try{ if(await c.match(absU(iUrl(id)))) n++; }catch(e){} } if(seq===GI.seq&&n){ GI.saved=n; audioUI(); } }
+}
 async function dlAudio(){
-  if(GA.busy||!GA.man) return; if(!navigator.onLine){ toast('인터넷에 연결된 뒤 다시 눌러 주세요'); return }
-  GA.busy=true; audioUI(); const ids=Object.keys(GA.man.files), seq=GA.seq; let fail=0;
-  try{ const c=await caches.open(ACACHE);
+  if(GA.busy||(!GA.man&&!GI.man)) return; if(!navigator.onLine){ toast('인터넷에 연결된 뒤 다시 눌러 주세요'); return }
+  GA.busy=true; audioUI(); const seq=GA.seq; let fail=0;
+  if(GA.man&&recOn()) try{ const c=await caches.open(ACACHE), ids=Object.keys(GA.man.files);
     for(const id of ids){ if(GA.urls[id]) continue; if(seq!==GA.seq) break;
       try{ const u=aUrl(id), r=await fetch(u); if(!r.ok) throw 0; const b=await r.blob();
         await c.put(u,new Response(b,{headers:{'Content-Type':b.type||'audio/mpeg','Content-Length':String(b.size)}}));
         GA.urls[id]=URL.createObjectURL(b); GA.saved++; if(!$('#gd-voice').hidden) renderVoice(); }catch(e){ fail++; } }
-    const abs=u=>new URL(u,location.href).href, want=new Set(ids.map(id=>abs(aUrl(id)))); want.add(abs(GA.base+'index.json'));
-    for(const k of await c.keys()) if(k.url.startsWith(abs(GA.base))&&!want.has(k.url)) await c.delete(k);   // 예전 버전 음성 정리
-    if(navigator.storage&&navigator.storage.persist) navigator.storage.persist().catch(()=>{});
-  }catch(e){ fail=fail||1; } finally{ GA.busy=false; }
-  audioUI(); toast(fail?`${fail}개를 받지 못했어요. 인터넷을 확인하고 다시 눌러 주세요`:'녹음 음성을 모두 저장했어요. 이제 인터넷 없이도 들을 수 있어요',{ms:5000});
+    const want=new Set(ids.map(id=>absU(aUrl(id)))); want.add(absU(GA.base+'index.json'));
+    for(const k of await c.keys()) if(k.url.startsWith(absU(GA.base))&&!want.has(k.url)) await c.delete(k);   // 예전 버전 음성 정리
+  }catch(e){ fail=fail||1; }
+  if(GI.man&&seq===GA.seq) try{ const c=await caches.open(ICACHE), ids=Object.keys(GI.man.files); let n=0;
+    for(const id of ids){ if(seq!==GA.seq) break; const u=iUrl(id);
+      try{ if(!(await c.match(absU(u)))){ const r=await fetch(u); if(!r.ok) throw 0; await c.put(u,r); } n++; }catch(e){ fail++; } }
+    GI.saved=n;
+    const want=new Set(ids.map(id=>absU(iUrl(id)))); want.add(absU(GI.base+'index.json'));
+    for(const k of await c.keys()) if(k.url.startsWith(absU(GI.base))&&!want.has(k.url)) await c.delete(k);
+  }catch(e){ fail=fail||1; }
+  try{ if(navigator.storage&&navigator.storage.persist) navigator.storage.persist().catch(()=>{}); }catch(e){}
+  GA.busy=false; audioUI();
+  toast(fail?`${fail}개를 받지 못했어요. 인터넷을 확인하고 다시 눌러 주세요`:'모두 저장했어요. 이제 인터넷 없이도 쓸 수 있어요',{ms:5000});
 }
 function playRec(key,id,meta){
   const url=GA.urls[id]||aUrl(id); if(!url) return false;
@@ -1175,6 +1208,7 @@ $('#gv-test').onclick=()=>{ if(recOn()){ const ids=Object.keys(GA.man.files), id
 document.querySelectorAll('[data-mguide]').forEach(b=>b.onclick=()=>{ $('#dlg-menu').close(); openGuide(b.dataset.mguide); });
 $('#gd-close').onclick=()=>$('#dlg-guide').close();
 $('#dlg-guide').addEventListener('close',()=>{ if(ttsId) ttsStop(); });
+$('#gd-body').addEventListener('error',e=>{ const f=e.target.closest&&e.target.closest('.gw-img'); if(f) f.hidden=true; },true);   // 사진을 못 불러오면 자리만 숨김
 let gqT=0; $('#gd-q').addEventListener('input',e=>{ clearTimeout(gqT); gqT=setTimeout(()=>{ GD.q=e.target.value; renderGuide(); },150); });
 $('#dlg-guide').addEventListener('toggle',e=>{ if(e.target.matches&&e.target.matches('.gd-intro')&&!e.target.open&&!gst.introSeen){ gst.introSeen=1; saveG(); } },true);
 $('#dlg-guide').addEventListener('click',e=>{
@@ -1182,7 +1216,8 @@ $('#dlg-guide').addEventListener('click',e=>{
   const lv=e.target.closest('[data-glv]'); if(lv){ const k=lv.dataset.glv; gst.lv[k]=gst.lv[k]?0:1; saveG(); renderGuide(); return }
   const vs=e.target.closest('[data-gvoice]'); if(vs){ const pn=$('#gd-voice'); pn.hidden=!pn.hidden; vs.setAttribute('aria-expanded',!pn.hidden); if(!pn.hidden){ loadVoices(); renderVoice(); } else if(ttsId==='__test') ttsStop(); return }
   const f=e.target.closest('[data-gf]'); if(f){ gst.f=f.dataset.gf; saveG(); renderGuide(); $('#gd-body').scrollTop=0; return }
-  const t=e.target.closest('[data-gw-tog]'); if(t){ const id=t.dataset.gwTog, c=t.closest('.gw'); GD.open[id]=!GD.open[id]; c.classList.toggle('open',GD.open[id]); t.setAttribute('aria-expanded',GD.open[id]); return }
+  const t=e.target.closest('[data-gw-tog]'); if(t){ const id=t.dataset.gwTog, c=t.closest('.gw'); GD.open[id]=!GD.open[id]; c.classList.toggle('open',GD.open[id]); t.setAttribute('aria-expanded',GD.open[id]);
+    const im=GD.open[id]&&c.querySelector('img[data-src]'); if(im){ im.src=im.dataset.src; im.removeAttribute('data-src'); } return }
   const sp=e.target.closest('[data-gtts]'); if(sp){ speakWork(sp.dataset.gtts); return }
   const sn=e.target.closest('[data-gseen]'); if(sn){ const id=sn.dataset.gseen; if(gst.seen[id]) delete gst.seen[id]; else gst.seen[id]=Date.now(); saveG();
     const c=sn.closest('.gw'), on=!!gst.seen[id], w=GD.cur.works.find(x=>x.id===id);

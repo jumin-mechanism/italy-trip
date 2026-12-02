@@ -44,7 +44,8 @@
     "옥좌 아래 아치 속 예언자 네 명(예레미야, 아브라함, 다윗, 이사야)"
    ],
    "url": "https://www.uffizi.it/en/artworks/virgin-and-child-enthroned-and-prophets-santa-trinita-maesta",
-   "lv": "중"
+   "lv": "중",
+   "wiki": "Santa Trinita Maestà"
   },
   {
    "id": "duccio",
@@ -63,7 +64,8 @@
     "세 그림 중 가장 큰 작품이에요"
    ],
    "url": "https://www.uffizi.it/en/artworks/virgin-and-child-enthroned-surrounded-by-angels-known-as-the-rucellai-madonna",
-   "lv": "중"
+   "lv": "중",
+   "wiki": "Rucellai Madonna"
   },
   {
    "id": "giotto",
@@ -82,7 +84,8 @@
     "천사들이 바치는 장미, 백합, 왕관"
    ],
    "url": "https://www.uffizi.it/en/artworks/virgin-and-child-enthroned-surrounded-by-angels-and-saints-ognissanti-maesta",
-   "lv": "상"
+   "lv": "상",
+   "wiki": "Ognissanti Madonna"
   },
   {
    "id": "martini",
@@ -101,7 +104,8 @@
     "가운데 꽃병의 백합(순결의 상징)과 천사가 든 올리브 가지"
    ],
    "url": "https://www.uffizi.it/en/artworks/annunciation-with-st-margaret-and-st-ansanus",
-   "lv": "중"
+   "lv": "중",
+   "wiki": "Annunciation with St. Margaret and St. Ansanus"
   },
   {
    "id": "gentile",
@@ -121,7 +125,8 @@
     "아래 작은 그림(프레델라)에는 금 배경 대신 파란 하늘이 나와요"
    ],
    "url": "https://www.uffizi.it/en/artworks/adoration-of-the-magi",
-   "lv": "중"
+   "lv": "중",
+   "wiki": "Adoration of the Magi (Gentile da Fabriano)"
   },
   {
    "id": "masaccio",
@@ -140,7 +145,8 @@
     "뒤쪽 안나는 더 평면적이고 부드러워요. 두 화가의 차이를 비교해 보세요",
     "아기 머리 위로 뻗은 안나의 손"
    ],
-   "url": "https://www.uffizi.it/en/artworks/saint-anne-masaccio"
+   "url": "https://www.uffizi.it/en/artworks/saint-anne-masaccio",
+   "wiki": "Virgin and Child with Saint Anne (Masaccio)"
   },
   {
    "id": "angelico",
@@ -160,7 +166,8 @@
     "빽빽하게 둘러선 성인과 천사들의 맑은 색 옷",
     "아래 작은 그림: 성모의 결혼과 장례 장면"
    ],
-   "url": "https://www.uffizi.it/en/news/the-glorification-of-the-virgin-by-fra-angelico"
+   "url": "https://www.uffizi.it/en/news/the-glorification-of-the-virgin-by-fra-angelico",
+   "wiki": "Coronation of the Virgin (Fra Angelico, Uffizi)"
   },
   {
    "id": "uccello",
@@ -179,7 +186,10 @@
     "바닥에 흩어진 창과 짧게 줄여 그린 쓰러진 병사(단축법)"
    ],
    "url": "https://www.uffizi.it/en/artworks/battle-of-san-romano",
-   "lv": "중"
+   "lv": "중",
+   "wiki": "The Battle of San Romano",
+   "cq": "Paolo Uccello Battaglia di San Romano Uffizi",
+   "img": "File:Uccello Battle of San Romano Uffizi.jpg"
   },
   {
    "id": "lippi",
@@ -199,7 +209,8 @@
     "투명한 베일과 진주 머리 장식: 뒤에 볼 보티첼리 여인들과 닮았어요"
    ],
    "url": "https://www.uffizi.it/en/artworks/lippi-madonna-and-child-with-two-angels",
-   "lv": "중"
+   "lv": "중",
+   "wiki": "Madonna and Child (Lippi)"
   },
   {
    "id": "fortitude",
@@ -218,7 +229,8 @@
     "힘의 상징인데도 어딘가 지치고 생각에 잠긴 얼굴",
     "같은 방에 걸린 폴라이올로의 다른 덕목들과 비교해 보세요"
    ],
-   "url": "https://www.uffizi.it/en/artworks/fortitude"
+   "url": "https://www.uffizi.it/en/artworks/fortitude",
+   "wiki": "Fortitude (Botticelli)"
   },
   {
    "id": "primavera",
@@ -238,7 +250,8 @@
     "바닥의 꽃과 풀: 공식 해설에 따르면 40종이 넘는 식물이 확인됐어요"
    ],
    "url": "https://www.uffizi.it/en/artworks/botticelli-spring",
-   "lv": "상"
+   "lv": "상",
+   "wiki": "Primavera (Botticelli)"
   },
   {
    "id": "pallas",
@@ -257,7 +270,8 @@
     "여인의 옷에 수놓인 맞물린 반지 무늬: 메디치 가문의 문장이에요",
     "몸을 감은 올리브 가지와 커다란 미늘창"
    ],
-   "url": "https://www.uffizi.it/en/artworks/pallas-and-the-centaur"
+   "url": "https://www.uffizi.it/en/artworks/pallas-and-the-centaur",
+   "wiki": "Pallas and the Centaur"
   },
   {
    "id": "lama",
@@ -277,7 +291,8 @@
     "오른쪽에서 우리를 보며 자기 가슴을 가리키는 흰머리 노인: 주문자 델 라마"
    ],
    "url": "https://www.uffizi.it/en/artworks/boticelli-adoration-lami",
-   "lv": "중"
+   "lv": "중",
+   "wiki": "Adoration of the Magi (Botticelli, 1475)"
   },
   {
    "id": "venus",
@@ -297,7 +312,8 @@
     "비너스의 긴 목과 기울어진 어깨: 해부학보다 아름다운 선을 택했어요"
    ],
    "url": "https://www.uffizi.it/en/artworks/birth-of-venus",
-   "lv": "상"
+   "lv": "상",
+   "wiki": "The Birth of Venus"
   },
   {
    "id": "magnificat",
@@ -316,7 +332,8 @@
     "아기 예수가 쥔 석류: 훗날의 희생을 뜻해요",
     "날개 없이 당시 피렌체 부잣집 아이들처럼 차려입은 천사들"
    ],
-   "url": "https://www.uffizi.it/en/artworks/botticelli-madonna-of-the-magnificat"
+   "url": "https://www.uffizi.it/en/artworks/botticelli-madonna-of-the-magnificat",
+   "wiki": "Madonna of the Magnificat"
   },
   {
    "id": "pomegranate",
@@ -335,7 +352,8 @@
     "성모와 아기가 함께 쥔 석류: 붉은 씨앗이 그리스도의 피를 뜻해요",
     "백합과 장미를 든 양쪽 천사, 조금 슬퍼 보이는 성모의 얼굴"
    ],
-   "url": "https://www.uffizi.it/en/artworks/pomegrante_madonna_botticelli"
+   "url": "https://www.uffizi.it/en/artworks/pomegrante_madonna_botticelli",
+   "wiki": "Madonna of the Pomegranate"
   },
   {
    "id": "calumny",
@@ -354,7 +372,8 @@
     "검은 옷의 '후회'가 돌아보는 맨 왼쪽의 벌거벗은 '진실': 손가락으로 하늘을 가리켜요"
    ],
    "url": "https://www.uffizi.it/en/artworks/calumny-botticelli",
-   "lv": "중"
+   "lv": "중",
+   "wiki": "Calumny of Apelles (Botticelli)"
   },
   {
    "id": "portinari",
@@ -373,7 +392,8 @@
     "양쪽 날개에 플랑드르식 옷차림의 포르티나리 가족"
    ],
    "url": "https://www.uffizi.it/en/artworks/adoration-of-the-shepherds-with-angels-and-saints-recto-annunciation-verso",
-   "lv": "중"
+   "lv": "중",
+   "wiki": "Portinari Altarpiece"
   },
   {
    "id": "medicivenus",
@@ -392,7 +412,8 @@
     "2012년 복원 때 입술의 붉은 안료와 돌고래 밑 파도의 푸른 안료가 확인됐어요. 원래는 색을 칠한 조각이었고, 18세기 기록에는 머리에 금박이 있었다고 나와요"
    ],
    "url": "https://www.uffizi.it/en/artworks/medici-venus",
-   "lv": "상"
+   "lv": "상",
+   "wiki": "Venus de' Medici"
   },
   {
    "id": "wrestlers",
@@ -410,7 +431,8 @@
     "서로 꼬인 팔다리와 팽팽한 근육",
     "두 사람의 머리는 발견 뒤에 새로 만들어 붙인 거예요"
    ],
-   "url": "https://www.uffizi.it/en/artworks/wrestlers"
+   "url": "https://www.uffizi.it/en/artworks/wrestlers",
+   "wiki": "Wrestlers (sculpture)"
   },
   {
    "id": "arrotino",
@@ -428,7 +450,8 @@
     "칼을 갈다 말고 치켜든 얼굴과 긴장한 눈빛",
     "웅크린 자세의 등과 팔 근육"
    ],
-   "url": "https://www.uffizi.it/en/artworks/knife-grinder-tribune"
+   "url": "https://www.uffizi.it/en/artworks/knife-grinder-tribune",
+   "wiki": "Arrotino"
   },
   {
    "id": "cranach",
@@ -448,7 +471,9 @@
     "이탈리아 그림과 다른 길고 가느다란 몸, 검은 배경",
     "두 폭에 걸쳐 이어지는 나무"
    ],
-   "url": "https://www.uffizi.it/en/news/uffizi-riuniti-in-una-sola-cornice-i-capolavori-di-cranach-adamo-ed-eva"
+   "url": "https://www.uffizi.it/en/news/uffizi-riuniti-in-una-sola-cornice-i-capolavori-di-cranach-adamo-ed-eva",
+   "wiki": "Adam and Eve (Cranach, Uffizi)",
+   "cq": "Cranach Adamo ed Eva Uffizi"
   },
   {
    "id": "durer",
@@ -467,7 +492,8 @@
     "앞쪽의 강한 빨강, 초록, 파랑이 뒤쪽 밝은 풍경으로 이어지는 색 흐름"
    ],
    "url": "https://www.uffizi.it/en/artworks/adoration-of-the-magi-durer",
-   "lv": "하"
+   "lv": "하",
+   "wiki": "Adoration of the Magi (Dürer)"
   },
   {
    "id": "laocoon",
@@ -485,7 +511,8 @@
     "뱀에 휘감긴 트로이 사제 라오콘과 두 아들",
     "발견 당시 원작에 없던 오른팔을 반디넬리가 채워 넣었어요"
    ],
-   "url": "https://www.uffizi.it/en/artworks/laocoon-bandinelli"
+   "url": "https://www.uffizi.it/en/artworks/laocoon-bandinelli",
+   "cq": "Laocoonte Baccio Bandinelli Uffizi"
   },
   {
    "id": "veneziano",
@@ -504,7 +531,8 @@
     "분홍과 연두의 파스텔 색 건축과 정확한 원근법",
     "맑은 얼굴의 성모와 성녀 루치아, 그을린 얼굴의 다른 세 성인"
    ],
-   "url": "https://www.uffizi.it/en/artworks/veneziano-madonna-and-child-enthroned"
+   "url": "https://www.uffizi.it/en/artworks/veneziano-madonna-and-child-enthroned",
+   "wiki": "Santa Lucia de' Magnoli Altarpiece"
   },
   {
    "id": "piero",
@@ -524,7 +552,8 @@
     "뒷면: 고대식 수레를 탄 부부와 덕을 칭송하는 라틴어 글귀"
    ],
    "url": "https://www.uffizi.it/en/artworks/the-duke-and-duchess-of-urbino-federico-da-montefeltro-and-battista-sforza",
-   "lv": "상"
+   "lv": "상",
+   "wiki": "Diptych of Federico da Montefeltro and Battista Sforza"
   },
   {
    "id": "perugino",
@@ -543,7 +572,8 @@
     "인물들의 차분한 표정과 살짝 기울인 고개",
     "뒤에 볼 라파엘로 '방울새의 성모'의 부드러움과 닮았어요"
    ],
-   "url": "https://www.uffizi.it/en/artworks/pieta-perugino-uffizi-en"
+   "url": "https://www.uffizi.it/en/artworks/pieta-perugino-uffizi-en",
+   "wiki": "Pietà (Perugino)"
   },
   {
    "id": "filippino",
@@ -561,7 +591,8 @@
     "성모자를 둥글게 둘러싼 구도: 레오나르도의 밑그림을 참고했어요",
     "왼쪽에서 천문 기구(아스트롤라베)를 든 노란 옷의 인물: 메디치 가문 사람으로 봐요"
    ],
-   "url": "https://www.uffizi.it/en/artworks/adoration-of-the-magi-filippino-lippi"
+   "url": "https://www.uffizi.it/en/artworks/adoration-of-the-magi-filippino-lippi",
+   "wiki": "Adoration of the Magi (Filippino Lippi)"
   },
   {
    "id": "perseus",
@@ -581,7 +612,9 @@
     "엄니가 난 우스꽝스러운 바다 괴물",
     "오른쪽 아래 구출을 축하하는 사람들과 이상한 악기"
    ],
-   "url": "https://www.uffizi.it/en/online-exhibitions/the-scenic-virtuality-of-a-painting-perseus-freeing-andromeda-by-piero-di-cosimo"
+   "url": "https://www.uffizi.it/en/online-exhibitions/the-scenic-virtuality-of-a-painting-perseus-freeing-andromeda-by-piero-di-cosimo",
+   "wiki": "Perseus Freeing Andromeda (Piero di Cosimo)",
+   "cq": "Piero di Cosimo Perseo libera Andromeda Uffizi"
   },
   {
    "id": "baptism",
@@ -600,7 +633,8 @@
     "뒤쪽 강가 풍경과 황금빛 공기"
    ],
    "url": "https://www.uffizi.it/en/artworks/verrocchio-leonardo-baptism-of-christ",
-   "lv": "중"
+   "lv": "중",
+   "wiki": "The Baptism of Christ (Verrocchio and Leonardo)"
   },
   {
    "id": "annunciation",
@@ -619,7 +653,8 @@
     "마리아 앞 독서대: 스승 베로키오가 산 로렌초 성당에 만든 무덤 장식을 본뜬 거예요"
    ],
    "url": "https://www.uffizi.it/en/artworks/annunciation",
-   "lv": "상"
+   "lv": "상",
+   "wiki": "Annunciation (Leonardo)"
   },
   {
    "id": "leoadoration",
@@ -638,7 +673,8 @@
     "앞서 A28에서 본 필리피노 리피의 1496년 '동방박사의 경배'가 이 그림 대신 완성된 제단화예요"
    ],
    "url": "https://www.uffizi.it/en/events/leonardo-s-magic-cosmos-the-adoration-of-the-magi-restored",
-   "lv": "중"
+   "lv": "중",
+   "wiki": "Adoration of the Magi (Leonardo)"
   },
   {
    "id": "doni",
@@ -657,7 +693,8 @@
     "미켈란젤로가 디자인한 것으로 보는 화려한 액자: 예수의 얼굴과 예언자들, 왼쪽 위에 숨은 스트로치 가문의 초승달 문장"
    ],
    "url": "https://www.uffizi.it/en/artworks/holy-family-known-as-the-doni-tondo",
-   "lv": "상"
+   "lv": "상",
+   "wiki": "Doni Tondo"
   },
   {
    "id": "goldfinch",
@@ -676,7 +713,8 @@
     "성모가 든 작은 책과 뒤쪽의 부드러운 풍경"
    ],
    "url": "https://www.uffizi.it/en/artworks/mary-christ-and-the-young-john-the-baptist-known-as-the-madonna-of-the-goldfinch",
-   "lv": "상"
+   "lv": "상",
+   "wiki": "Madonna del cardellino"
   },
   {
    "id": "niobe",
@@ -695,7 +733,8 @@
     "흰 벽과 금빛 장식의 웅장한 홀 자체"
    ],
    "url": "https://www.uffizi.it/en/artworks/niobe-room",
-   "lv": "하"
+   "lv": "하",
+   "cq": "Sala della Niobe Uffizi"
   },
   {
    "id": "harpies",
@@ -714,7 +753,8 @@
     "왼쪽 성 프란치스코와 부드러운 안개 같은 색감"
    ],
    "url": "https://www.uffizi.it/en/artworks/andrea-del-sarto-harpies",
-   "lv": "하"
+   "lv": "하",
+   "wiki": "Madonna of the Harpies"
   },
   {
    "id": "parmigianino",
@@ -734,7 +774,8 @@
     "오른쪽 아래 성 프란치스코는 발 하나만 그려진 채 남았어요"
    ],
    "url": "https://www.uffizi.it/en/artworks/parmigianino-madonna-long-neck",
-   "lv": "중"
+   "lv": "중",
+   "wiki": "Madonna with the Long Neck"
   },
   {
    "id": "correggio",
@@ -753,7 +794,8 @@
     "어머니 옷자락을 향해 손을 뻗는 아기",
     "부드럽게 번지는 윤곽선"
    ],
-   "url": "https://www.uffizi.it/en/artworks/correggio-virgin-adoring-child"
+   "url": "https://www.uffizi.it/en/artworks/correggio-virgin-adoring-child",
+   "wiki": "Adoration of the Child (Correggio)"
   },
   {
    "id": "rosso",
@@ -771,7 +813,9 @@
     "어두운 배경: 적외선 조사에서 그 아래 건물 일부와 이름, 연도가 확인됐어요"
    ],
    "url": "https://www.uffizi.it/en/artworks/angel-playing-the-lute",
-   "lv": "중"
+   "lv": "중",
+   "wiki": "Musical Angel (Rosso Fiorentino)",
+   "img": "File:Rosso Fiorentino - Musician Angel - WGA20116.jpg"
   },
   {
    "id": "pontormo",
@@ -790,7 +834,8 @@
     "뒤쪽 수도사들의 사실적인 얼굴",
     "식탁 위 유리잔과 빵, 식탁 아래 동물들"
    ],
-   "url": "https://www.uffizi.it/en/artworks/pontormo-supper-emmaus"
+   "url": "https://www.uffizi.it/en/artworks/pontormo-supper-emmaus",
+   "wiki": "Supper at Emmaus (Pontormo)"
   },
   {
    "id": "eleonora",
@@ -809,7 +854,8 @@
     "도자기처럼 매끈하고 감정을 드러내지 않는 얼굴"
    ],
    "url": "https://www.uffizi.it/en/artworks/eleonora-di-toledo",
-   "lv": "중"
+   "lv": "중",
+   "wiki": "Portrait of Eleanor of Toledo"
   },
   {
    "id": "bia",
@@ -828,7 +874,8 @@
     "이름(비앙카, 흰색)과 순수함을 뜻하는 흰 드레스",
     "금방이라도 일어설 듯한 자세와 또렷한 눈"
    ],
-   "url": "https://www.uffizi.it/en/artworks/portrait-of-bia-de-medici"
+   "url": "https://www.uffizi.it/en/artworks/portrait-of-bia-de-medici",
+   "wiki": "Portrait of Bia de' Medici"
   },
   {
    "id": "bellini",
@@ -847,7 +894,8 @@
     "테라스 바닥의 대리석 무늬와 잔잔한 물에 비친 풍경",
     "뒤쪽 바위산과 마을, 동물과 은수자"
    ],
-   "url": "https://www.uffizi.it/en/artworks/holy-allegory"
+   "url": "https://www.uffizi.it/en/artworks/holy-allegory",
+   "wiki": "Holy Allegory"
   },
   {
    "id": "mantegna",
@@ -865,7 +913,8 @@
     "세밀화처럼 정교한 바위와 옷 주름, 금빛 선",
     "가운데 그림의 박사들 행렬과 낙타"
    ],
-   "url": "https://www.uffizi.it/en/artworks/three-panels-mantegna"
+   "url": "https://www.uffizi.it/en/artworks/three-panels-mantegna",
+   "cq": "Mantegna Trittico degli Uffizi"
   },
   {
    "id": "flora",
@@ -884,7 +933,8 @@
     "손에 든 장미와 봄꽃"
    ],
    "url": "https://www.uffizi.it/en/artworks/titian-flora",
-   "lv": "하"
+   "lv": "하",
+   "wiki": "Flora (Titian)"
   },
   {
    "id": "urbino",
@@ -905,7 +955,8 @@
    ],
    "url": "https://www.uffizi.it/en/artworks/venus-urbino-titian",
    "lv": "상",
-   "note": "공식 작품 페이지는 D22, 2025년 공식 지도는 D23으로 적고 있어요. 두 방은 바로 붙어 있어요."
+   "note": "공식 작품 페이지는 D22, 2025년 공식 지도는 D23으로 적고 있어요. 두 방은 바로 붙어 있어요.",
+   "wiki": "Venus of Urbino"
   },
   {
    "id": "veronese",
@@ -924,7 +975,8 @@
     "잠든 아기와 그 발에 입 맞추는 어린 요한",
     "수난의 상징을 든 아기 천사들이 새겨진 액자"
    ],
-   "url": "https://www.uffizi.it/en/artworks/veronese-holy-family"
+   "url": "https://www.uffizi.it/en/artworks/veronese-holy-family",
+   "cq": "Veronese Sacra Famiglia santa Barbara san Giovannino Uffizi"
   },
   {
    "id": "medusa",
@@ -943,7 +995,8 @@
     "볼록한 방패인데 그림자를 넣어 평평하거나 오목하게 보이도록 그렸다는 분석이 있어요. 옆으로 돌아가며 보세요"
    ],
    "url": "",
-   "lv": "상"
+   "lv": "상",
+   "wiki": "Medusa (Caravaggio)"
   },
   {
    "id": "isaac",
@@ -962,7 +1015,8 @@
     "오른쪽에서 대신 제물이 될 숫양과 뒤쪽 언덕의 빛"
    ],
    "url": "https://www.uffizi.it/en/artworks/sacrifice-of-isaac",
-   "lv": "중"
+   "lv": "중",
+   "wiki": "Sacrifice of Isaac (Caravaggio)"
   },
   {
    "id": "judith",
@@ -981,7 +1035,8 @@
     "하얀 침대보로 튀는 피와 유디트 가슴의 핏자국"
    ],
    "url": "https://www.uffizi.it/en/artworks/judith-beheading-holofernes",
-   "lv": "상"
+   "lv": "상",
+   "wiki": "Judith Slaying Holofernes (Artemisia Gentileschi, Florence)"
   },
   {
    "id": "bacchus",
@@ -1001,7 +1056,8 @@
    ],
    "url": "https://www.uffizi.it/en/artworks/caravaggio-bacchus",
    "lv": "중",
-   "note": "공식 작품 페이지에는 D32로 적혀 있는데 예전 번호로 보여요. 2025년 공식 지도 기준으로는 메두사 방(E4) 바로 다음 방인 E5예요."
+   "note": "공식 작품 페이지에는 D32로 적혀 있는데 예전 번호로 보여요. 2025년 공식 지도 기준으로는 메두사 방(E4) 바로 다음 방인 E5예요.",
+   "wiki": "Bacchus (Caravaggio)"
   },
   {
    "id": "honthorst",
@@ -1020,7 +1076,8 @@
     "그 빛을 받아 환해진 성모와 천사들의 웃는 얼굴",
     "실제 모델을 보고 그린 듯한 자연스러운 표정"
    ],
-   "url": "https://www.uffizi.it/en/artworks/adoration_of_the_child_gherrit_van_honthorst"
+   "url": "https://www.uffizi.it/en/artworks/adoration_of_the_child_gherrit_van_honthorst",
+   "wiki": "Adoration of the Child (Honthorst)"
   },
   {
    "id": "rembrandt",
@@ -1039,7 +1096,8 @@
    ],
    "url": "https://www.uffizi.it/en/artworks/portrait-of-an-old-man-the-old-rabbi",
    "lv": "하",
-   "note": "공식 작품 페이지에는 D34로 적혀 있는데 예전 번호로 보여요. 같은 방의 다른 작품과 2025년 공식 지도에는 E7로 나와요."
+   "note": "공식 작품 페이지에는 D34로 적혀 있는데 예전 번호로 보여요. 같은 방의 다른 작품과 2025년 공식 지도에는 E7로 나와요.",
+   "cq": "Rembrandt vecchio rabbino Uffizi"
   },
   {
    "id": "galileo",
@@ -1057,7 +1115,9 @@
     "위쪽을 올려다보는 눈과 주름진 이마",
     "어두운 배경 위로 빛을 받은 얼굴과 흰 수염"
    ],
-   "url": "https://www.uffizi.it/en/artworks/portrait-galileo-galilei-by-justus-sustermans"
+   "url": "https://www.uffizi.it/en/artworks/portrait-galileo-galilei-by-justus-sustermans",
+   "cq": "Justus Sustermans Portrait of Galileo Galilei Uffizi",
+   "img": "File:Justus Sustermans - Portrait of Galileo Galilei (Uffizi).jpg"
   },
   {
    "id": "raphaelself",
@@ -1075,7 +1135,8 @@
     "같은 방의 다른 화가 자화상들"
    ],
    "url": "https://www.uffizi.it/en/artworks/raphael-self-portrait",
-   "lv": "하"
+   "lv": "하",
+   "wiki": "Self-portrait (Raphael)"
   },
   {
    "id": "bernini",
@@ -1094,7 +1155,8 @@
     "돌로 깎은 불꽃과 석쇠",
     "고통과 황홀이 섞인 얼굴, 뒤로 젖힌 몸"
    ],
-   "url": "https://www.uffizi.it/en/artworks/saint-lawrence-bernini"
+   "url": "https://www.uffizi.it/en/artworks/saint-lawrence-bernini",
+   "wiki": "Martyrdom of Saint Lawrence (Bernini)"
   }
  ]
 }
