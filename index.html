@@ -250,6 +250,33 @@ button.daynote{width:calc(100%);border:0;text-align:left;font-family:inherit}
 .gw-img img{display:block;width:100%;height:auto;max-height:70vh;object-fit:contain;border-radius:8px;background:var(--surface-2)}
 .gw-img figcaption{font-size:11px;color:var(--ink-3);margin-top:3px;overflow-wrap:anywhere}
 .gw-img figcaption a{color:inherit}
+.gw{scroll-margin-top:8px}
+.gw.cur{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.gw-h .no{flex:none;min-width:22px;height:22px;padding:0 4px;border-radius:11px;background:var(--ink);color:var(--surface);font-size:11.5px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:-1px}
+.gw.seen .gw-h .no{background:var(--ink-3)}
+.gw-way{font-size:13px;line-height:1.55;color:var(--ink-2);background:var(--surface-2);border-radius:8px;padding:7px 10px}
+.gw-way b{display:block;font-size:11.5px;color:var(--ink-3)}
+.gd-rt{margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--ink-2)}
+.gd-rt b{display:block;color:var(--ink);font-size:14.5px}
+.gd-rt p{margin:6px 0 0;font-size:12.5px;line-height:1.55}
+.gd-leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px}
+.gd-start{font-size:12.5px;line-height:1.55;color:var(--ink-2);background:var(--surface-2);border-radius:8px;padding:7px 10px;margin:6px 0}
+.gd-end{margin-top:14px}
+.gd-mapw{position:relative;flex:none;height:30vh;min-height:180px;max-height:360px;border-bottom:1px solid var(--line)}
+.gd-mapw[hidden],.gd-now[hidden],.gd-bar[hidden],.gd-q[hidden]{display:none}
+#gd-map{position:absolute;inset:0;z-index:0}
+.gm-btns{position:absolute;right:8px;top:8px;z-index:1000;display:flex;flex-direction:column;gap:6px}
+.gm-btns .btn{padding:5px 10px;font-size:12.5px;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.gpin{display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--c,#2f6fb0);color:#fff;font:700 12px/1 system-ui,sans-serif;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.45);cursor:pointer}
+.gpin.seen{background:#8a9099}
+#gd-map.far .gpin{width:19px;height:19px;font-size:9.5px;border-width:1.5px;margin:3.5px}
+#dlg-guide .toast{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+.gpin.cur{transform:scale(1.3);box-shadow:0 0 0 3px var(--c,#2f6fb0),0 1px 6px rgba(0,0,0,.5)}
+.gd-now{display:flex;gap:8px;align-items:center;padding:8px 12px;border-top:1px solid var(--line);background:var(--surface);flex:none}
+.gd-now .btn{padding:7px 11px;font-size:13px;flex:none}
+.gd-now .t{flex:1;min-width:0;border:0;background:none;text-align:left;color:inherit;font:inherit;padding:0;cursor:pointer}
+.gd-now .t small{display:block;font-size:11.5px;color:var(--ink-3)}
+.gd-now .t b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gw-note{background:var(--surface-2);border-left:3px solid #c8901a;border-radius:6px;padding:7px 9px;font-size:12.5px;color:var(--ink-2)}
 .gw-acts{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .gw-acts .btn{padding:5px 12px;font-size:13px}
@@ -258,6 +285,7 @@ button.daynote{width:calc(100%);border:0;text-align:left;font-family:inherit}
   #dlg-guide{width:100vw;height:100dvh;max-height:100dvh;border-radius:0;margin:0}
   .gd-head{padding-top:max(12px,env(safe-area-inset-top))}
   .gd-body{padding-bottom:max(28px,env(safe-area-inset-bottom))}
+  .gd-now{padding-bottom:max(8px,env(safe-area-inset-bottom))}
   .gw-b{padding-left:12px}
 }
 .binrow{border-bottom:1px solid var(--line);padding:10px 0}
@@ -506,6 +534,7 @@ dialog::backdrop{background:rgba(10,16,22,.45)}
     <div class="gd-head">
       <div class="gd-top"><h3 id="gd-title">작품 가이드</h3><span class="gd-prog" id="gd-prog"></span><button type="button" class="btn" id="gd-close">닫기</button></div>
       <div class="gd-bar" id="gd-lv" role="group" aria-label="중요도"></div>
+      <div class="gd-bar" id="gd-rbar" hidden></div>
       <div class="gd-bar" id="gd-chips"></div>
       <div class="gd-voice" id="gd-voice" hidden>
         <div class="vr"><label for="gv-mode">방식</label><select id="gv-mode"><option value="rec">녹음 음성 (자연스러움)</option><option value="dev">폰 음성</option></select></div>
@@ -516,7 +545,9 @@ dialog::backdrop{background:rgba(10,16,22,.45)}
       </div>
       <input class="gd-q" id="gd-q" type="search" placeholder="검색" autocomplete="off">
     </div>
+    <div class="gd-mapw" id="gd-mapw" hidden><div id="gd-map"></div><div class="gm-btns"><button type="button" class="btn" data-gme>내 위치</button><button type="button" class="btn" data-gfit>전체 보기</button></div></div>
     <div class="gd-body" id="gd-body"></div>
+    <div class="gd-now" id="gd-now" hidden><button type="button" class="btn" id="gn-prev" data-gnav="-1" aria-label="이전 장소">◀</button><button type="button" class="t" id="gn-t"></button><button type="button" class="btn primary" id="gn-play">▶ 듣기</button><button type="button" class="btn" id="gn-next" data-gnav="1" aria-label="다음 장소">▶</button></div>
   </div>
 </dialog>
 
@@ -570,7 +601,7 @@ dialog::backdrop{background:rgba(10,16,22,.45)}
 <script>
 (function(){
 'use strict';
-const APP_VER='2026.12.02d';
+const APP_VER='2026.12.04a';
 const BIN_KEY='italy-trip-bin', BIN_MAX=80, RX_KEY='italy-trip-rx';
 // 장소 id → 가이드(guides/<g>.json)와 그 안에서 먼저 보여 줄 구역
 const GUIDES={uffizi:{g:'uffizi'},colosseum:{g:'colosseo',at:'col'},forum:{g:'colosseo',at:'for'},palatine:{g:'colosseo',at:'pal'}};
@@ -1034,7 +1065,7 @@ const LVS=['상','중','하'];
 if(gst.f==='star'){ gst.f='all'; gst.lv={상:1,중:0,하:0}; }    // 예전 '★ 꼭 볼 것' 필터 → 중요도 '상'만
 gst.lv=Object.assign({상:1,중:1,하:1},gst.lv||{});
 const lvOf=w=>LVS.includes(w.lv)?w.lv:'중';
-const GD={cache:{},cur:null,open:{},q:''};
+const GD={cache:{},cur:null,open:{},q:'',rs:[],at:null};
 const tts=('speechSynthesis' in window&&'SpeechSynthesisUtterance' in window)?window.speechSynthesis:null; let ttsId=null;
 function saveG(){ lsSet(GKEY,JSON.stringify(gst)); }
 async function openGuide(gid,at){
@@ -1042,11 +1073,14 @@ async function openGuide(gid,at){
   let g=GD.cache[gid];
   if(!g){ try{ const r=await fetch(`guides/${gid}.json`); if(!r.ok) throw 0; g=GD.cache[gid]=await r.json(); }catch(e){ toast('가이드를 불러오지 못했어요. 처음 한 번은 인터넷이 필요해요'); return } }
   if(ttsId) ttsStop();
+  if(GD.cur!==g||at) GD.at=null;
   GD.cur=g; GD.q=''; $('#gd-q').value=''; $('#gd-q').placeholder=g.searchHint||'검색'; $('#gd-title').textContent=g.title;
   if(at||!['all','todo',...g.floors.map(f=>f.id)].includes(gst.f)) gst.f='all';      // 다른 가이드에서 고른 구역 필터는 여기서 통하지 않음
+  loadAudio(gid); loadImages(gid);      // 먼저 불러서 앞서 본 가이드의 음성·사진 목록이 남지 않게 한다 (끝나면 스스로 다시 그림)
+  if(at&&routeOn()){ const ss=gRoute().filter(x=>g.route.legs[x.li].fl===at), x=ss.find(x=>!gst.seen[x.w.id])||ss[0]; if(x) GD.at=x.w.id; }
   renderGuide(); if(!$('#dlg-guide').open) $('#dlg-guide').showModal();
   const h=at&&$('#gd-body').querySelector(`[data-fl="${at}"]`); if(h) h.scrollIntoView(); else $('#gd-body').scrollTop=0;
-  loadAudio(gid); loadImages(gid);
+  gMapSync();     // 대화창이 열린 뒤에야 지도 크기를 알 수 있다
 }
 const rlOf=()=>GD.cur&&GD.cur.roomLabel!==undefined?GD.cur.roomLabel:'전시실';     // 위치 앞에 붙는 말 (미술관은 '전시실', 유적은 없음)
 function gWorks(){
@@ -1061,13 +1095,14 @@ function gFig(w,op){
   const cap='사진: '+[im.by,im.lic,'Wikimedia Commons'].filter(Boolean).join(' · ');
   return `<figure class="gw-img"><img ${op?'src':'data-src'}="${esc(iUrl(w.id))}" alt="${esc(w.title)}"${im.w&&im.hgt?` width="${+im.w}" height="${+im.hgt}"`:''}><figcaption>${im.src?`<a href="${esc(im.src)}" target="_blank" rel="noopener">${esc(cap)} ↗</a>`:esc(cap)}</figcaption></figure>`;
 }
-function gCard(w){
+function gCard(w,n){
   const op=!!GD.open[w.id], sn=!!gst.seen[w.id];
-  return `<div class="gw ${op?'open':''} ${sn?'seen':''}" data-gw="${w.id}">
-    <button type="button" class="gw-h" data-gw-tog="${w.id}" aria-expanded="${op}"><span class="sr ${{상:'h',중:'m',하:'l'}[lvOf(w)]}" title="중요도 ${lvOf(w)}" aria-label="중요도 ${lvOf(w)}">${lvOf(w)==='상'?'★':lvOf(w)}</span>
+  return `<div class="gw ${op?'open':''} ${sn?'seen':''} ${n&&GD.at===w.id?'cur':''}" data-gw="${w.id}">
+    <button type="button" class="gw-h" data-gw-tog="${w.id}" aria-expanded="${op}">${n?`<span class="no" aria-label="${n}번째">${n}</span>`:''}<span class="sr ${{상:'h',중:'m',하:'l'}[lvOf(w)]}" title="중요도 ${lvOf(w)}" aria-label="중요도 ${lvOf(w)}">${lvOf(w)==='상'?'★':lvOf(w)}</span>
       <span class="tt"><b>${esc(w.title)}</b><span>${[w.artist,w.year].filter(Boolean).map(esc).join(' · ')}</span></span><span class="ck">${sn?'봤어요':esc(w.room)}</span></button>
     <div class="gw-b">
       <div class="orig">${[w.orig,w.tech,rlOf()&&w.room?rlOf()+' '+w.room:''].filter(Boolean).map(esc).join(' · ')}</div>
+      ${w.way?`<div class="gw-way"><b>찾아가기</b>${esc(w.way)}</div>`:''}
       ${gFig(w,op)}
       ${w.note?`<div class="gw-note">${esc(w.note)}</div>`:''}
       <p>${esc(w.say)}</p>
@@ -1077,23 +1112,120 @@ function gCard(w){
         ${w.url?`<a href="${esc(w.url)}" target="_blank" rel="noopener">공식 설명 ↗</a>`:''}</div>
     </div></div>`;
 }
+/* 동선 보기: guides/*.json에 route가 있으면 걷는 순서대로 번호를 붙이고, 지도 핀·이전/다음·이어 듣기를 쓴다 */
+const LEGC=['#b4552d','#2f6fb0','#3d8a4f','#7b4fa3'];
+const GM={map:null,tiles:null,layer:null,me:null,sig:''};
+const hasRoute=()=>!!(GD.cur&&GD.cur.route&&(GD.cur.route.legs||[]).length);
+const routeOn=()=>hasRoute()&&gst.view!=='list'&&!GD.q.trim();      // 검색 중에는 구역별 목록으로
+const fmtMin=m=>{ m=Math.max(5,Math.round(m/5)*5); const h=Math.floor(m/60), r=m%60; return '약 '+(h?h+'시간'+(r?' '+r+'분':''):r+'분'); };
+function gRoute(){      // 지금 보이는 항목을 걷는 순서로: [{w, li(구간 번호), n(순번)}]
+  const ok=new Set(gWorks().map(w=>w.id)), by={}, out=[]; GD.cur.works.forEach(w=>by[w.id]=w);
+  GD.cur.route.legs.forEach((leg,li)=>(leg.stops||[]).forEach(id=>{ if(ok.has(id)&&by[id]) out.push({w:by[id],li,n:out.length+1}); }));
+  return out;
+}
+function gNow(){      // 아래쪽 재생 막대
+  const bar=$('#gd-now'), i=routeOn()?GD.rs.findIndex(x=>x.w.id===GD.at):-1;
+  if(i<0){ bar.hidden=true; return }
+  const x=GD.rs[i]; bar.hidden=false;
+  $('#gn-t').innerHTML=`<small>${x.n} / ${GD.rs.length} · ${esc(GD.cur.route.legs[x.li].name)}</small><b>${esc(x.w.title)}</b>`;
+  $('#gn-prev').disabled=i===0; $('#gn-next').disabled=i===GD.rs.length-1;
+  $('#gn-play').hidden=!(tts||GA.man); $('#gn-play').textContent=ttsId===x.w.id?'■ 멈추기':'▶ 듣기';
+}
+function gMark(){ document.querySelectorAll('#gd-body .gw').forEach(c=>c.classList.toggle('cur',c.dataset.gw===GD.at)); gNow(); gMapSync(); gMapFocus(GD.at); }
+function gGo(id,play){      // 동선의 한 곳으로 옮겨 가기 (카드를 펴고, 지도를 맞추고, 필요하면 바로 재생)
+  if(!routeOn()||!GD.rs.some(x=>x.w.id===id)) return;
+  if(GD.at&&GD.at!==id) GD.open[GD.at]=false;
+  GD.at=id; GD.open[id]=true; renderGuide();
+  const c=$('#gd-body').querySelector(`[data-gw="${id}"]`); if(c) c.scrollIntoView({block:'start'});
+  gMapFocus(id);
+  if(play&&ttsId!==id) speakWork(id);
+}
+function gEnded(id){      // 한 곳을 끝까지 들었을 때: 봤어요로 표시하고, 이어 듣기가 켜져 있으면 다음 번호로
+  if(!routeOn()||!$('#dlg-guide').open) return; const i=GD.rs.findIndex(x=>x.w.id===id); if(i<0) return;
+  const nx=GD.rs[i+1]; if(!gst.seen[id]){ gst.seen[id]=Date.now(); saveG(); }
+  if(gst.auto&&nx){ GD.open[id]=false; GD.at=id; gGo(nx.w.id,true); return }
+  renderGuide();
+}
+function gMapSync(){
+  const box=$('#gd-mapw'), on=routeOn()&&!!gst.map&&!!window.L; box.hidden=!on; if(!on) return;
+  if(!GM.map){
+    const el=$('#gd-map'), c=tileCfg();
+    GM.map=L.map(el,{zoomControl:true,maxZoom:19,zoomSnap:0.25}).setView([41.8905,12.489],16);
+    GM.map.on('zoomend',()=>el.classList.toggle('far',GM.map.getZoom()<16.5));      // 멀리서 볼 때는 핀을 작게
+    GM.tiles=(c.vector?vecLayers():L.tileLayer(c.url,{attribution:c.attr,subdomains:c.sub||'abc',maxZoom:c.max,crossOrigin:true})).addTo(GM.map);
+    el.style.background=c.vector?vecBg:'';
+    GM.layer=L.layerGroup().addTo(GM.map); GM.me=L.layerGroup().addTo(GM.map);
+  }
+  GM.layer.clearLayers();
+  const legs=GD.cur.route.legs; let prev=null;
+  legs.forEach((leg,li)=>{ const ll=GD.rs.filter(x=>x.li===li&&x.w.ll).map(x=>x.w.ll); if(!ll.length) return;
+    if(prev) L.polyline([prev,ll[0]],{color:'#8a9099',weight:2,dashArray:'4 6',interactive:false,pmIgnore:true}).addTo(GM.layer);
+    if(ll.length>1) L.polyline(ll,{color:LEGC[li%LEGC.length],weight:3,opacity:.75,interactive:false,pmIgnore:true}).addTo(GM.layer);
+    prev=ll[ll.length-1]; });
+  GD.rs.forEach(x=>{ if(!x.w.ll) return; const cur=x.w.id===GD.at;
+    L.marker(x.w.ll,{pmIgnore:true,keyboard:false,title:x.n+'. '+x.w.title,zIndexOffset:cur?1000:0,
+      icon:L.divIcon({className:'',iconSize:[26,26],iconAnchor:[13,13],html:`<span class="gpin${gst.seen[x.w.id]?' seen':''}${cur?' cur':''}" style="--c:${LEGC[x.li%LEGC.length]}">${x.n}</span>`})})
+      .on('click',()=>setTimeout(()=>gGo(x.w.id,false),0)).addTo(GM.layer); });
+  GM.map.invalidateSize();
+  const sz=GM.map.getSize();
+  if(sz.x&&sz.y&&GM.sig!==GD.cur.id){ GM.sig=GD.cur.id; gMapFit(false); }      // 처음 켤 때는 지금 구간이 다 보이게
+}
+function gMapFit(all){      // all: 동선 전체, 아니면 지금 있는 구간만
+  if(!GM.map) return; const cur=GD.rs.find(x=>x.w.id===GD.at), pts=GD.rs.filter(x=>x.w.ll&&(all||!cur||x.li===cur.li)).map(x=>x.w.ll);
+  if(pts.length) GM.map.fitBounds(L.latLngBounds(pts).pad(0.08),{maxZoom:18,animate:false});
+}
+function gMapFocus(id){
+  if(!GM.map||$('#gd-mapw').hidden) return; const x=GD.rs.find(x=>x.w.id===id); if(!x||!x.w.ll) return;
+  GM.map.setView(x.w.ll,Math.min(GM.map.getMaxZoom(),Math.max(GM.map.getZoom(),18)));
+}
+function gMe(){
+  if(!navigator.geolocation){ toast('이 기기에서는 위치를 쓸 수 없어요'); return }
+  toast('위치 찾는 중…');
+  navigator.geolocation.getCurrentPosition(p=>{ if(!GM.map) return; GM.me.clearLayers(); const ll=[p.coords.latitude,p.coords.longitude];
+    L.circle(ll,{radius:p.coords.accuracy,weight:1,color:'#1f6aa8',fillOpacity:.1,pmIgnore:true,interactive:false}).addTo(GM.me);
+    L.circleMarker(ll,{radius:7,color:'#fff',weight:2,fillColor:'#1f6aa8',fillOpacity:1,pmIgnore:true,interactive:false}).addTo(GM.me);
+    GM.map.setView(ll,Math.max(GM.map.getZoom(),17)); hideToast();
+  },()=>toast('위치를 가져오지 못했어요. 위치 권한을 확인해 주세요'),{enableHighAccuracy:true,timeout:10000,maximumAge:5000});
+}
 function renderGuide(){
   const g=GD.cur; if(!g) return;
+  const ro=routeOn(), mapOn=ro&&!!gst.map; GD.rs=ro?gRoute():[];
+  if(ro&&!GD.rs.some(x=>x.w.id===GD.at)){ const x=GD.rs.find(x=>!gst.seen[x.w.id])||GD.rs[0]; GD.at=x?x.w.id:null; }
+  $('#gd-rbar').hidden=!hasRoute();
+  if(hasRoute()) $('#gd-rbar').innerHTML=`<button type="button" class="chip" data-gview="route" aria-pressed="${gst.view!=='list'}">동선 순서</button><button type="button" class="chip" data-gview="list" aria-pressed="${gst.view==='list'}">구역별</button><span class="gap" style="flex:1"></span>`
+    +(ro?`<button type="button" class="chip" data-gmap aria-pressed="${!!gst.map}">지도</button><button type="button" class="chip" data-gauto aria-pressed="${!!gst.auto}">이어 듣기</button>`:'');
+  $('#gd-chips').hidden=mapOn; $('#gd-q').hidden=mapOn; if(mapOn) $('#gd-voice').hidden=true;      // 지도를 켜면 목록 자리를 넓히려고 필터·검색을 접는다
   $('#gd-lv').innerHTML='<span class="lbl">중요도</span>'+LVS.map(k=>`<button type="button" class="chip lv" data-glv="${k}" aria-pressed="${!!gst.lv[k]}">${gst.lv[k]?'✓ ':''}${k==='상'?'★ 상':k}<small>${g.works.filter(w=>lvOf(w)===k).length}</small></button>`).join('');
   $('#gd-chips').innerHTML=[['all','전체'],['todo','안 본 것'],...g.floors.map(f=>[f.id,f.short||f.name])].map(([k,l])=>`<button type="button" class="chip" data-gf="${k}" aria-pressed="${gst.f===k}">${l}</button>`).join('')+`<span class="gap" style="flex:1"></span><button type="button" class="chip" data-gvoice aria-expanded="${!$('#gd-voice').hidden}">음성 설정</button>`;
   const list=gWorks(); let html='';
   const an=GA.man?Object.keys(GA.man.files).length:0;
   const needA=recOn()?an-GA.saved:0, needI=GI.man?Object.keys(GI.man.files).length-GI.saved:0;
   if(needA+needI>0&&!GD.q) html+=`<div class="gw-note gd-dl"><span>아직 이 기기에 없는 파일: ${[needA>0?`녹음 음성 ${needA}개`:'',needI>0?`사진 ${needI}장`:''].filter(Boolean).join(', ')}. 현장에서 인터넷 없이 쓰려면 미리 받아 두세요.</span><button type="button" class="btn" data-gdl>${GA.busy?'받는 중…':'모두 받기'}</button></div>`;
-  if(!GD.q&&gst.f==='all') html+=`<details class="gd-intro"${gst.introSeen?'':' open'}><summary>관람 팁</summary><ul>${g.intro.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></details>`;
-  for(const fl of g.floors){
+  const tips=!GD.q&&gst.f==='all'?`<details class="gd-intro"${gst.introSeen?'':' open'}><summary>관람 팁</summary><ul>${g.intro.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></details>`:'';
+  if(!ro) html+=tips;
+  if(ro){
+    const R=g.route, per=R.legs.map((l,i)=>GD.rs.filter(x=>x.li===i)), un=ss=>ss.filter(x=>!gst.seen[x.w.id]).length;
+    const total=R.legs.reduce((a,l,i)=>a+(per[i].length?l.min||0:0),0), left=R.legs.reduce((a,l,i)=>a+(per[i].length?(l.min||0)*un(per[i])/per[i].length:0),0), todo=un(GD.rs);
+    if(GD.rs.length) html+=`<div class="gd-rt"><b>${esc(R.name||'추천 동선')}</b><span>전체 ${fmtMin(total)} · ${GD.rs.length}곳 · ${todo?`남은 ${todo}곳, ${fmtMin(left)}`:'모두 봤어요'}</span>${R.note&&gst.f==='all'?`<p>${esc(R.note)}</p>`:''}</div>`;
+    html+=tips;
+    R.legs.forEach((l,i)=>{ const ss=per[i]; if(!ss.length) return;
+      html+=`<h4 class="gd-floor gd-leg" data-fl="${esc(l.fl)}"><i style="background:${LEGC[i%LEGC.length]}"></i>${i+1}구간 · ${esc(l.name)}<small>${[l.at?l.at+'쯤 시작':'',l.min?fmtMin(l.min):'',un(ss)?`${un(ss)}곳 남음`:'다 봤어요'].filter(Boolean).join(' · ')}</small></h4>`;
+      if(l.start) html+=`<div class="gd-start">${esc(l.start)}</div>`;
+      for(const x of ss) html+=gCard(x.w,x.n); });
+    if(R.end&&GD.rs.length&&gst.f==='all') html+=`<div class="gd-start gd-end">${esc(R.end)}</div>`;
+  } else for(const fl of g.floors){
     const ws=list.filter(w=>w.floor===fl.id); if(!ws.length) continue;
     html+=`<h4 class="gd-floor" data-fl="${esc(fl.id)}">${esc(fl.name)}<small>${esc(fl.sub)}</small></h4>`;
     let room=null;
     for(const w of ws){ if(w.room!==room){ room=w.room; html+=`<div class="gd-room"><b>${esc(w.room)}</b>${esc(w.roomName)}</div>`; } html+=gCard(w); }
   }
   if(!list.length) html+=`<p class="empty">${!GD.q&&!LVS.some(k=>gst.lv[k])?'중요도를 하나 이상 켜 주세요.':gst.f==='todo'&&!GD.q?'고른 범위는 모두 봤어요!':'맞는 작품이 없어요.'}</p>`;
-  $('#gd-body').innerHTML=html; gProg();
+  // 다시 그릴 때 보고 있던 카드가 제자리에 있도록 스크롤을 맞춘다 (위쪽 안내문이 생기거나 사라져도 밀리지 않게)
+  const bd=$('#gd-body'); let anc=null;
+  if(bd.scrollTop>0){ const bt=bd.getBoundingClientRect().top; for(const el of bd.querySelectorAll('[data-gw]')){ const r=el.getBoundingClientRect(); if(r.bottom>bt){ anc={id:el.dataset.gw,off:r.top-bt}; break } } }
+  bd.innerHTML=html;
+  if(anc){ const el=bd.querySelector(`[data-gw="${anc.id}"]`); if(el) bd.scrollTop+=el.getBoundingClientRect().top-bd.getBoundingClientRect().top-anc.off; }
+  gProg(); gNow(); gMapSync();
 }
 /* 읽어 주기: 기기에 설치된 음성 중 품질 좋은 한국어 음성을 고르고, 문장 단위로 끊어 읽는다 */
 let ttsRun=0, koVoices=[];
@@ -1121,9 +1253,10 @@ function ttsParts(w){
   const sents=t=>(ttsClean(t).match(/[^.?!]+[.?!]+|[^.?!]+$/g)||[]).map(x=>x.trim()).filter(Boolean);
   const who=[w.artist,w.year].filter(Boolean).join(', '), rl=rlOf();
   return [ttsClean(w.title)+'.', ...(who?[ttsClean(who)+'.']:[]), ...(rl&&w.room?[`${rl} ${ttsClean(w.room.replace(/^([A-Z])(\d+)$/,'$1 $2'))}.`]:[]),
-    ...(w.note?sents(w.note):[]), ...sents(w.say), ...((w.look||[]).length?['볼 포인트.',...w.look.map(l=>ttsClean(l).replace(/[.]*$/,'.'))]:[])];
+    ...(w.way?['찾아가는 길.',...sents(w.way)]:[]), ...(w.note?sents(w.note):[]), ...sents(w.say), ...((w.look||[]).length?['볼 포인트.',...w.look.map(l=>ttsClean(l).replace(/[.]*$/,'.'))]:[])];
 }
-function ttsBtns(){ document.querySelectorAll('[data-gtts]').forEach(b=>b.textContent=b.dataset.gtts===ttsId?'■ 멈추기':'▶ 듣기'); const t=$('#gv-test'); if(t) t.textContent=ttsId==='__test'?'■ 멈추기':'들어 보기'; }
+function ttsBtns(){ document.querySelectorAll('[data-gtts]').forEach(b=>b.textContent=b.dataset.gtts===ttsId?'■ 멈추기':'▶ 듣기'); const t=$('#gv-test'); if(t) t.textContent=ttsId==='__test'?'■ 멈추기':'들어 보기';
+  const gp=$('#gn-play'); if(gp) gp.textContent=ttsId&&ttsId===GD.at?'■ 멈추기':'▶ 듣기'; }
 function ttsStop(){ ttsRun++; if(tts) tts.cancel(); player.onended=player.onerror=null; try{ player.pause(); }catch(e){} ttsId=null; ttsBtns(); }
 /* 녹음 음성: guides/audio/<가이드>/<작품>.mp3 (tools/make_guide_audio.py로 만듦). 받아 둔 파일은 캐시에서 꺼내 인터넷 없이 재생 */
 const ACACHE='guide-audio-v1', player=new Audio(); player.preload='auto';
@@ -1184,18 +1317,20 @@ function playRec(key,id,meta){
   if(ttsId===key){ ttsStop(); return true }
   ttsStop(); const run=ttsRun; ttsId=key; ttsBtns();
   const fail=()=>{ if(run!==ttsRun) return; ttsStop(); toast(GA.urls[id]||navigator.onLine?'녹음 음성을 재생하지 못했어요. 음성 설정에서 폰 음성으로 바꿔 들을 수 있어요':'이 작품의 녹음 음성이 저장돼 있지 않아요. 인터넷이 될 때 "음성 모두 받기"를 눌러 주세요',{ms:6000}); };
-  player.onended=()=>{ if(run===ttsRun) ttsStop(); }; player.onerror=fail;
+  player.onended=()=>{ if(run===ttsRun){ ttsStop(); gEnded(key); } }; player.onerror=fail;
   player.src=url; player.defaultPlaybackRate=player.playbackRate=+gst.rate||1;
   try{ if(meta&&'mediaSession' in navigator&&window.MediaMetadata) navigator.mediaSession.metadata=new MediaMetadata({title:meta.title,artist:meta.artist,album:GD.cur?GD.cur.title:''}); }catch(e){}
+  try{ if('mediaSession' in navigator){ const ro=routeOn()&&key!=='__test', nav=d=>()=>{ const t=GD.rs[GD.rs.findIndex(x=>x.w.id===GD.at)+d]; if(t&&routeOn()) gGo(t.w.id,true); };      // 잠금 화면·이어폰의 이전/다음 버튼
+    navigator.mediaSession.setActionHandler('nexttrack',ro?nav(1):null); navigator.mediaSession.setActionHandler('previoustrack',ro?nav(-1):null); } }catch(e){}
   const pr=player.play(); if(pr&&pr.catch) pr.catch(e=>{ if(!e||e.name!=='AbortError') fail(); });   // 누른 그 순간 바로 재생해야 아이폰에서 막히지 않는다
   return true;
 }
 function ttsSay(id,parts){
   if(!tts) return; if(ttsId===id){ ttsStop(); return }
   ttsStop(); const run=ttsRun, v=curVoice(); ttsId=id; ttsBtns();
-  const done=()=>{ if(run===ttsRun){ ttsId=null; ttsBtns(); } };
+  const done=ok=>{ if(run===ttsRun){ ttsId=null; ttsBtns(); if(ok) gEnded(id); } };
   parts.forEach((txt,i)=>{ const u=new SpeechSynthesisUtterance(txt); u.lang=v?v.lang:'ko-KR'; if(v) u.voice=v; u.rate=+gst.rate||1;
-    if(i===parts.length-1) u.onend=done; u.onerror=done; tts.speak(u); });   // 한꺼번에 줄 세워 두면 문장 사이에 자연스러운 쉼이 생긴다
+    if(i===parts.length-1) u.onend=()=>done(true); u.onerror=()=>done(false); tts.speak(u); });   // 한꺼번에 줄 세워 두면 문장 사이에 자연스러운 쉼이 생긴다
 }
 function speakWork(id){ const w=GD.cur.works.find(x=>x.id===id); if(!w) return; if(recOn()&&aUrl(id)){ playRec(id,id,w); return } ttsSay(id,ttsParts(w)); }
 if(tts){ loadVoices(); if(tts.addEventListener) tts.addEventListener('voiceschanged',loadVoices); else tts.onvoiceschanged=loadVoices; }
@@ -1213,15 +1348,25 @@ let gqT=0; $('#gd-q').addEventListener('input',e=>{ clearTimeout(gqT); gqT=setTi
 $('#dlg-guide').addEventListener('toggle',e=>{ if(e.target.matches&&e.target.matches('.gd-intro')&&!e.target.open&&!gst.introSeen){ gst.introSeen=1; saveG(); } },true);
 $('#dlg-guide').addEventListener('click',e=>{
   if(e.target.closest('[data-gdl]')){ dlAudio(); return }
+  const vw=e.target.closest('[data-gview]'); if(vw){ gst.view=vw.dataset.gview; saveG(); renderGuide(); $('#gd-body').scrollTop=0; return }
+  if(e.target.closest('[data-gmap]')){ gst.map=gst.map?0:1; saveG(); renderGuide(); return }
+  if(e.target.closest('[data-gauto]')){ gst.auto=gst.auto?0:1; saveG(); renderGuide(); toast(gst.auto?'이어 듣기 켬: 한 곳을 끝까지 들으면 다음 번호로 넘어가요':'이어 듣기 끔'); return }
+  if(e.target.closest('[data-gme]')){ gMe(); return }
+  if(e.target.closest('[data-gfit]')){ gMapFit(true); return }
+  const nv=e.target.closest('[data-gnav]'); if(nv){ const t=GD.rs[GD.rs.findIndex(x=>x.w.id===GD.at)+(+nv.dataset.gnav)]; if(t) gGo(t.w.id,!!ttsId&&ttsId!=='__test'); return }
+  if(e.target.closest('#gn-play')){ if(GD.at){ speakWork(GD.at); if(ttsId===GD.at) gGo(GD.at,false); } return }      // 누른 그 순간 재생부터 (아이폰)
+  if(e.target.closest('#gn-t')){ if(GD.at) gGo(GD.at,false); return }
   const lv=e.target.closest('[data-glv]'); if(lv){ const k=lv.dataset.glv; gst.lv[k]=gst.lv[k]?0:1; saveG(); renderGuide(); return }
   const vs=e.target.closest('[data-gvoice]'); if(vs){ const pn=$('#gd-voice'); pn.hidden=!pn.hidden; vs.setAttribute('aria-expanded',!pn.hidden); if(!pn.hidden){ loadVoices(); renderVoice(); } else if(ttsId==='__test') ttsStop(); return }
   const f=e.target.closest('[data-gf]'); if(f){ gst.f=f.dataset.gf; saveG(); renderGuide(); $('#gd-body').scrollTop=0; return }
   const t=e.target.closest('[data-gw-tog]'); if(t){ const id=t.dataset.gwTog, c=t.closest('.gw'); GD.open[id]=!GD.open[id]; c.classList.toggle('open',GD.open[id]); t.setAttribute('aria-expanded',GD.open[id]);
-    const im=GD.open[id]&&c.querySelector('img[data-src]'); if(im){ im.src=im.dataset.src; im.removeAttribute('data-src'); } return }
-  const sp=e.target.closest('[data-gtts]'); if(sp){ speakWork(sp.dataset.gtts); return }
+    const im=GD.open[id]&&c.querySelector('img[data-src]'); if(im){ im.src=im.dataset.src; im.removeAttribute('data-src'); }
+    if(routeOn()&&GD.open[id]&&GD.at!==id){ GD.at=id; gMark(); } return }
+  const sp=e.target.closest('[data-gtts]'); if(sp){ speakWork(sp.dataset.gtts); if(routeOn()&&GD.at!==sp.dataset.gtts){ GD.at=sp.dataset.gtts; gMark(); } return }
   const sn=e.target.closest('[data-gseen]'); if(sn){ const id=sn.dataset.gseen; if(gst.seen[id]) delete gst.seen[id]; else gst.seen[id]=Date.now(); saveG();
     const c=sn.closest('.gw'), on=!!gst.seen[id], w=GD.cur.works.find(x=>x.id===id);
     if(gst.f==='todo'&&on){ GD.open[id]=false; renderGuide(); return }
+    if(routeOn()){ if(on){ GD.open[id]=false; if(ttsId===id) ttsStop(); } renderGuide(); return }      // 남은 곳·남은 시간·지도 핀까지 다시 그림
     c.classList.toggle('seen',on); sn.textContent=on?'봤어요 취소':'봤어요'; sn.classList.toggle('primary',!on); c.querySelector('.ck').textContent=on?'봤어요':w.room;
     if(on){ GD.open[id]=false; c.classList.remove('open'); c.querySelector('.gw-h').setAttribute('aria-expanded','false'); if(ttsId===id) ttsStop(); }
     gProg(); return }
@@ -1601,6 +1746,7 @@ $('#sync-form').addEventListener('submit',async e=>{
 let toastT=null;
 function toast(msg,opt){
   const o=opt===true?{sticky:true}:(opt||{}); const t=$('#toast'); t.textContent=''; const sp=document.createElement('span'); sp.textContent=msg; t.appendChild(sp);
+  const host=[...document.querySelectorAll('dialog[open]')].pop()||document.body; if(t.parentNode!==host) host.appendChild(t);      // 열린 대화창 위에서도 보이게 (대화창은 화면 맨 위 층에 뜬다)
   const act=o.undo?{label:'되돌리기',fn:o.undo}:o.action;
   if(act){ const b=document.createElement('button'); b.type='button'; b.textContent=act.label; b.onclick=()=>{ hideToast(); act.fn(); }; t.appendChild(b); }
   t.hidden=false; clearTimeout(toastT); if(!o.sticky) toastT=setTimeout(hideToast,o.ms||(act?7000:2600));
