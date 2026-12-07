@@ -1,179 +1,275 @@
 {
  "voice": "ko-KR-SunHiNeural",
  "rate": "+0%",
- "made": "2026-12-02",
+ "made": "2026-12-07",
  "files": {
+  "__brief": {
+   "h": "76123773cb",
+   "bytes": 797616
+  },
   "c-intro": {
-   "h": "01f780de4b",
-   "bytes": 290736
+   "h": "ee62c3ab46",
+   "bytes": 414864
+  },
+  "c-intro__more": {
+   "h": "bf977dec4a",
+   "bytes": 153216
   },
   "c-facade": {
-   "h": "6ae8df822f",
-   "bytes": 254304
+   "h": "76d3c088b1",
+   "bytes": 385056
+  },
+  "c-facade__more": {
+   "h": "91ec8839c8",
+   "bytes": 126144
   },
   "c-numbers": {
-   "h": "c7d8d16dab",
-   "bytes": 222768
+   "h": "3147261ddb",
+   "bytes": 321408
+  },
+  "c-numbers__more": {
+   "h": "be42460f70",
+   "bytes": 121680
   },
   "c-broken": {
-   "h": "d694eeabf9",
-   "bytes": 235152
+   "h": "06ae064977",
+   "bytes": 394992
   },
-  "c-holes": {
-   "h": "7d9a1939d6",
-   "bytes": 163584
-  },
-  "c-velarium": {
-   "h": "890a52bfe4",
-   "bytes": 164448
-  },
-  "c-constantine": {
-   "h": "a658b6b6fb",
-   "bytes": 273888
-  },
-  "c-arena": {
-   "h": "bd9065e69a",
-   "bytes": 280656
-  },
-  "c-hypogeum": {
-   "h": "cf56f84a77",
-   "bytes": 292752
-  },
-  "c-seats": {
-   "h": "0d17214d55",
-   "bytes": 223344
-  },
-  "c-games": {
-   "h": "72e0600318",
-   "bytes": 282528
-  },
-  "c-naumachia": {
-   "h": "7a35e683dd",
-   "bytes": 160992
-  },
-  "c-cross": {
-   "h": "b4477c6aa2",
-   "bytes": 168624
-  },
-  "c-museum": {
-   "h": "b8b3f4c757",
-   "bytes": 165024
-  },
-  "c-view": {
-   "h": "8287c5bce7",
-   "bytes": 207792
-  },
-  "f-intro": {
-   "h": "2a2915a1e3",
-   "bytes": 275328
-  },
-  "f-titus": {
-   "h": "573cf81652",
-   "bytes": 244512
-  },
-  "f-viasacra": {
-   "h": "7403ba876e",
-   "bytes": 186192
-  },
-  "f-venusroma": {
-   "h": "2f14fab22d",
-   "bytes": 170064
-  },
-  "f-maxentius": {
-   "h": "37d1b1ceac",
-   "bytes": 218736
-  },
-  "f-romulus": {
-   "h": "913ca9b4bf",
-   "bytes": 196272
-  },
-  "f-antoninus": {
-   "h": "9579c80e9e",
-   "bytes": 229392
-  },
-  "f-vestals": {
-   "h": "db8367019c",
-   "bytes": 257040
-  },
-  "f-castor": {
-   "h": "f007fecad0",
-   "bytes": 194112
-  },
-  "f-caesar": {
-   "h": "680579b260",
-   "bytes": 207072
-  },
-  "f-aemilia": {
-   "h": "d1ece10894",
-   "bytes": 122256
-  },
-  "f-curia": {
-   "h": "7dc70ee021",
-   "bytes": 342720
-  },
-  "f-lapis": {
-   "h": "b5eb4f623a",
+  "c-broken__more": {
+   "h": "7e0244f7aa",
    "bytes": 151488
   },
-  "f-severus": {
-   "h": "15526ea4a5",
-   "bytes": 216576
+  "c-holes": {
+   "h": "ad2664316a",
+   "bytes": 272880
   },
-  "f-rostra": {
-   "h": "e05701c389",
-   "bytes": 197712
+  "c-velarium": {
+   "h": "f08b68799d",
+   "bytes": 303120
   },
-  "f-saturn": {
-   "h": "2c0ae44f38",
-   "bytes": 255600
+  "c-constantine": {
+   "h": "c4b93c6c5d",
+   "bytes": 380448
   },
-  "f-phocas": {
-   "h": "0fa197e220",
-   "bytes": 145872
+  "c-constantine__more": {
+   "h": "28a53b05bc",
+   "bytes": 201312
   },
-  "f-julia": {
-   "h": "6b98aa8a92",
+  "c-arena": {
+   "h": "9d497ef97e",
+   "bytes": 379872
+  },
+  "c-arena__more": {
+   "h": "3e2bfa1628",
    "bytes": 124128
   },
+  "c-hypogeum": {
+   "h": "612fe833f3",
+   "bytes": 364752
+  },
+  "c-hypogeum__more": {
+   "h": "474b60d410",
+   "bytes": 162576
+  },
+  "c-seats": {
+   "h": "ef165d472d",
+   "bytes": 345888
+  },
+  "c-seats__more": {
+   "h": "141d3c6f33",
+   "bytes": 139680
+  },
+  "c-games": {
+   "h": "a0ebbe6810",
+   "bytes": 401616
+  },
+  "c-games__more": {
+   "h": "6e3f81f6c0",
+   "bytes": 173232
+  },
+  "c-naumachia": {
+   "h": "0f20081fe8",
+   "bytes": 233856
+  },
+  "c-cross": {
+   "h": "340456717f",
+   "bytes": 306864
+  },
+  "c-museum": {
+   "h": "a8a19fff86",
+   "bytes": 345600
+  },
+  "c-view": {
+   "h": "563fb36b12",
+   "bytes": 341424
+  },
+  "f-intro": {
+   "h": "fb73763d97",
+   "bytes": 386064
+  },
+  "f-intro__more": {
+   "h": "c59766f7b2",
+   "bytes": 152064
+  },
+  "f-titus": {
+   "h": "fa48362e41",
+   "bytes": 391536
+  },
+  "f-titus__more": {
+   "h": "b61e4e8fb1",
+   "bytes": 184752
+  },
+  "f-viasacra": {
+   "h": "90f779743f",
+   "bytes": 350208
+  },
+  "f-venusroma": {
+   "h": "1aaf7963fb",
+   "bytes": 307152
+  },
+  "f-maxentius": {
+   "h": "3fcc3524cb",
+   "bytes": 351648
+  },
+  "f-maxentius__more": {
+   "h": "b0e7df8a09",
+   "bytes": 185616
+  },
+  "f-romulus": {
+   "h": "f5e8ae0d45",
+   "bytes": 319824
+  },
+  "f-antoninus": {
+   "h": "e018f6b7fe",
+   "bytes": 390240
+  },
+  "f-vestals": {
+   "h": "d6c7eaa63e",
+   "bytes": 407088
+  },
+  "f-vestals__more": {
+   "h": "ace7090e81",
+   "bytes": 169056
+  },
+  "f-castor": {
+   "h": "c76e332d51",
+   "bytes": 345168
+  },
+  "f-caesar": {
+   "h": "ff7ac59ef0",
+   "bytes": 384912
+  },
+  "f-caesar__more": {
+   "h": "bfa985dd56",
+   "bytes": 152352
+  },
+  "f-aemilia": {
+   "h": "80a7d5b6fb",
+   "bytes": 302256
+  },
+  "f-curia": {
+   "h": "d5f6125d1a",
+   "bytes": 476208
+  },
+  "f-curia__more": {
+   "h": "0642c72f8f",
+   "bytes": 147456
+  },
+  "f-lapis": {
+   "h": "af6a3f7ad0",
+   "bytes": 292752
+  },
+  "f-severus": {
+   "h": "23625313e6",
+   "bytes": 342720
+  },
+  "f-severus__more": {
+   "h": "4fb70c6e6c",
+   "bytes": 128880
+  },
+  "f-rostra": {
+   "h": "53be88dd58",
+   "bytes": 315648
+  },
+  "f-rostra__more": {
+   "h": "fb504a423c",
+   "bytes": 140400
+  },
+  "f-saturn": {
+   "h": "eadbebc1f6",
+   "bytes": 412992
+  },
+  "f-saturn__more": {
+   "h": "ef2488d998",
+   "bytes": 145152
+  },
+  "f-phocas": {
+   "h": "f8eda6ac40",
+   "bytes": 295776
+  },
+  "f-julia": {
+   "h": "3462fc0ba8",
+   "bytes": 281952
+  },
   "p-intro": {
-   "h": "fb24e20b7d",
-   "bytes": 260640
+   "h": "3297a515b6",
+   "bytes": 383904
+  },
+  "p-intro__more": {
+   "h": "13b005b46a",
+   "bytes": 104976
   },
   "p-farnese": {
-   "h": "03ced930f8",
-   "bytes": 227376
+   "h": "fbd7e7ce86",
+   "bytes": 372384
+  },
+  "p-farnese__more": {
+   "h": "143d5ea205",
+   "bytes": 148608
   },
   "p-tiberiana": {
-   "h": "d1d6cfeb96",
-   "bytes": 187632
+   "h": "0910150470",
+   "bytes": 327744
   },
   "p-cryptoporticus": {
-   "h": "4b87c7c90a",
-   "bytes": 132624
+   "h": "172de8eb78",
+   "bytes": 287712
   },
   "p-huts": {
-   "h": "da2b597add",
-   "bytes": 179712
+   "h": "1a9668d734",
+   "bytes": 353952
   },
   "p-augustus": {
-   "h": "4c601c6f8c",
-   "bytes": 231408
+   "h": "a1e76a3c67",
+   "bytes": 428400
   },
   "p-flavia": {
-   "h": "72b143e8c4",
-   "bytes": 192960
+   "h": "35a5fb72bf",
+   "bytes": 295344
+  },
+  "p-flavia__more": {
+   "h": "b083638b7b",
+   "bytes": 158112
   },
   "p-augustana": {
-   "h": "362adffcf7",
-   "bytes": 155952
+   "h": "8cc6a6f6ad",
+   "bytes": 314496
   },
   "p-stadium": {
-   "h": "93af79efab",
-   "bytes": 185472
+   "h": "6bbb8a5346",
+   "bytes": 286416
+  },
+  "p-stadium__more": {
+   "h": "975d471f67",
+   "bytes": 111456
   },
   "p-circus": {
-   "h": "7e02614637",
-   "bytes": 219312
+   "h": "3125ec8489",
+   "bytes": 390672
+  },
+  "p-circus__more": {
+   "h": "3a6743cd5d",
+   "bytes": 136800
   }
  }
 }
