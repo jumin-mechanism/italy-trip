@@ -1,231 +1,343 @@
 {
  "voice": "ko-KR-SunHiNeural",
  "rate": "+0%",
- "made": "2026-12-01",
+ "made": "2026-12-07",
  "files": {
+  "__brief": {
+   "h": "57ca2c2804",
+   "bytes": 712080
+  },
   "cimabue": {
-   "h": "420be5a59d",
-   "bytes": 282096
+   "h": "715dc5b7e0",
+   "bytes": 358272
+  },
+  "cimabue__more": {
+   "h": "c0fb766463",
+   "bytes": 192672
   },
   "duccio": {
-   "h": "4bc34234bd",
-   "bytes": 236304
+   "h": "95d77cfdd7",
+   "bytes": 344304
   },
   "giotto": {
-   "h": "d090e248f4",
-   "bytes": 233280
+   "h": "3ccdacf5ed",
+   "bytes": 389376
+  },
+  "giotto__more": {
+   "h": "2478b08b50",
+   "bytes": 167328
   },
   "martini": {
-   "h": "a59da24736",
-   "bytes": 249696
+   "h": "2075111584",
+   "bytes": 338688
+  },
+  "martini__more": {
+   "h": "6ef1d069ad",
+   "bytes": 171792
   },
   "gentile": {
-   "h": "3351be84f2",
-   "bytes": 237888
+   "h": "98671219c0",
+   "bytes": 369216
+  },
+  "gentile__more": {
+   "h": "7932376e93",
+   "bytes": 146016
   },
   "masaccio": {
-   "h": "4167b55f86",
-   "bytes": 271008
+   "h": "30de91ec3f",
+   "bytes": 363456
+  },
+  "masaccio__more": {
+   "h": "31efbff216",
+   "bytes": 168480
   },
   "angelico": {
-   "h": "a769ce8471",
-   "bytes": 253728
+   "h": "7e87ddbd10",
+   "bytes": 265680
   },
   "uccello": {
-   "h": "ddffa71a71",
-   "bytes": 273456
+   "h": "3de72cabd9",
+   "bytes": 398736
+  },
+  "uccello__more": {
+   "h": "39f519c8c2",
+   "bytes": 160128
   },
   "lippi": {
-   "h": "79f423b84d",
-   "bytes": 322272
+   "h": "b88ebdd645",
+   "bytes": 421200
+  },
+  "lippi__more": {
+   "h": "74c73babb0",
+   "bytes": 157104
   },
   "fortitude": {
-   "h": "3e713ea207",
-   "bytes": 248400
+   "h": "44435dfa81",
+   "bytes": 285120
   },
   "primavera": {
-   "h": "711bf80fa3",
-   "bytes": 330336
+   "h": "3c60eb3018",
+   "bytes": 425376
+  },
+  "primavera__more": {
+   "h": "f799e003ce",
+   "bytes": 222912
   },
   "pallas": {
-   "h": "aa005ca1bf",
-   "bytes": 243792
+   "h": "6f189fc776",
+   "bytes": 342720
   },
   "lama": {
-   "h": "6946705821",
-   "bytes": 290448
+   "h": "917ae6c752",
+   "bytes": 315936
+  },
+  "lama__more": {
+   "h": "d66117a394",
+   "bytes": 167328
   },
   "venus": {
-   "h": "00adfdac2e",
-   "bytes": 295200
+   "h": "e3d566f065",
+   "bytes": 515232
+  },
+  "venus__more": {
+   "h": "06bf390481",
+   "bytes": 176112
   },
   "magnificat": {
-   "h": "05dfb6ecf0",
-   "bytes": 219312
+   "h": "202c5bad0b",
+   "bytes": 319392
   },
   "pomegranate": {
-   "h": "0030a3d548",
-   "bytes": 229392
+   "h": "7668efa807",
+   "bytes": 246240
   },
   "calumny": {
-   "h": "435d739af3",
-   "bytes": 310464
+   "h": "d899b0a6c9",
+   "bytes": 380736
+  },
+  "calumny__more": {
+   "h": "1f2801f67d",
+   "bytes": 205344
   },
   "portinari": {
-   "h": "e1b43e5f02",
-   "bytes": 292752
+   "h": "cb0fb01480",
+   "bytes": 410976
+  },
+  "portinari__more": {
+   "h": "e069965e90",
+   "bytes": 163296
   },
   "medicivenus": {
-   "h": "f1ce7461ce",
-   "bytes": 307584
+   "h": "ddc9f0018f",
+   "bytes": 426816
+  },
+  "medicivenus__more": {
+   "h": "69bcaf7c4d",
+   "bytes": 180864
   },
   "wrestlers": {
-   "h": "8df5ca07b0",
-   "bytes": 201168
+   "h": "f4fa7ef5f4",
+   "bytes": 206208
   },
   "arrotino": {
-   "h": "170b466d4d",
-   "bytes": 186624
+   "h": "e1258477f3",
+   "bytes": 210816
   },
   "cranach": {
-   "h": "1a605f2410",
-   "bytes": 272592
+   "h": "e59f1bab7e",
+   "bytes": 306576
   },
   "durer": {
-   "h": "595f1941f3",
-   "bytes": 227376
+   "h": "5c2472a71d",
+   "bytes": 267552
   },
   "laocoon": {
-   "h": "ddcd62dee6",
-   "bytes": 213840
+   "h": "ed24f1f9da",
+   "bytes": 277488
+  },
+  "laocoon__more": {
+   "h": "8af51574d1",
+   "bytes": 151776
   },
   "veneziano": {
-   "h": "a3729b59e0",
-   "bytes": 224784
+   "h": "3f106f58c0",
+   "bytes": 231120
   },
   "piero": {
-   "h": "d57ae08c66",
-   "bytes": 305856
+   "h": "49ef6c7067",
+   "bytes": 424656
+  },
+  "piero__more": {
+   "h": "d6ced6d5bd",
+   "bytes": 210096
   },
   "perugino": {
-   "h": "9503e4fe09",
-   "bytes": 230400
+   "h": "18fb612e5c",
+   "bytes": 219168
   },
   "filippino": {
-   "h": "6bf44af537",
-   "bytes": 232128
+   "h": "5e721905e4",
+   "bytes": 264816
   },
   "perseus": {
-   "h": "f4b922f409",
-   "bytes": 328896
+   "h": "ff90cbb097",
+   "bytes": 405360
   },
   "baptism": {
-   "h": "a7899ffa3e",
-   "bytes": 273744
+   "h": "4907b48108",
+   "bytes": 351216
+  },
+  "baptism__more": {
+   "h": "90b2e499a2",
+   "bytes": 130896
   },
   "annunciation": {
-   "h": "60d77b6c15",
-   "bytes": 251136
+   "h": "31c4d3f9be",
+   "bytes": 379296
+  },
+  "annunciation__more": {
+   "h": "c73fb72db0",
+   "bytes": 146016
   },
   "leoadoration": {
-   "h": "15af6a73f0",
-   "bytes": 293328
+   "h": "71c74c9599",
+   "bytes": 367920
   },
   "doni": {
-   "h": "e653e41641",
-   "bytes": 300240
+   "h": "4b430c6d51",
+   "bytes": 392112
+  },
+  "doni__more": {
+   "h": "4b9d70decb",
+   "bytes": 229248
   },
   "goldfinch": {
-   "h": "8a8766eca7",
-   "bytes": 280800
+   "h": "d2a3e08302",
+   "bytes": 363600
+  },
+  "goldfinch__more": {
+   "h": "eeb6d6659b",
+   "bytes": 193104
   },
   "niobe": {
-   "h": "dd74b49d08",
-   "bytes": 228816
+   "h": "5c2f6404b7",
+   "bytes": 254016
   },
   "harpies": {
-   "h": "0a21ddea0f",
-   "bytes": 229248
+   "h": "bebbc2c5c5",
+   "bytes": 238896
   },
   "parmigianino": {
-   "h": "41efec5094",
-   "bytes": 219312
+   "h": "3376da97ce",
+   "bytes": 329760
+  },
+  "parmigianino__more": {
+   "h": "5653eb92ea",
+   "bytes": 147312
   },
   "correggio": {
-   "h": "76b3fbf26b",
-   "bytes": 197280
+   "h": "d7ae96da50",
+   "bytes": 207216
   },
   "rosso": {
-   "h": "3e23bcb1e9",
-   "bytes": 172512
+   "h": "c54528e431",
+   "bytes": 244080
   },
   "pontormo": {
-   "h": "fd284447a0",
-   "bytes": 229248
+   "h": "2c5ebcef4b",
+   "bytes": 311040
   },
   "eleonora": {
-   "h": "dcc715216a",
-   "bytes": 245664
+   "h": "6e02ac1acb",
+   "bytes": 368496
+  },
+  "eleonora__more": {
+   "h": "9c98b01ffa",
+   "bytes": 168912
   },
   "bia": {
-   "h": "d73a64a4fc",
-   "bytes": 226656
+   "h": "aa97547aec",
+   "bytes": 296352
   },
   "bellini": {
-   "h": "0229ab6d1e",
-   "bytes": 237312
+   "h": "9f9f8ecff0",
+   "bytes": 347472
   },
   "mantegna": {
-   "h": "163c328206",
-   "bytes": 208800
+   "h": "c06aa752f8",
+   "bytes": 207936
   },
   "flora": {
-   "h": "c27444abb2",
-   "bytes": 173664
+   "h": "37a76b7c74",
+   "bytes": 211968
   },
   "urbino": {
-   "h": "ccba226f86",
-   "bytes": 320544
+   "h": "bf5f9424ff",
+   "bytes": 455760
+  },
+  "urbino__more": {
+   "h": "329c5b16f3",
+   "bytes": 216144
   },
   "veronese": {
-   "h": "7f6f7aa77c",
-   "bytes": 196272
+   "h": "d693537690",
+   "bytes": 206784
   },
   "medusa": {
-   "h": "6c33a34e2b",
-   "bytes": 252720
+   "h": "f0515897dc",
+   "bytes": 335808
+  },
+  "medusa__more": {
+   "h": "66264377b4",
+   "bytes": 219168
   },
   "isaac": {
-   "h": "73635a0531",
-   "bytes": 214560
+   "h": "3f168ae347",
+   "bytes": 352800
   },
   "judith": {
-   "h": "91f47a02c9",
-   "bytes": 265536
+   "h": "e23b1f774a",
+   "bytes": 415728
+  },
+  "judith__more": {
+   "h": "3e9733b658",
+   "bytes": 220320
   },
   "bacchus": {
-   "h": "edfdde61d0",
-   "bytes": 322560
+   "h": "527353c7b9",
+   "bytes": 410688
+  },
+  "bacchus__more": {
+   "h": "c6866c43d9",
+   "bytes": 122976
   },
   "honthorst": {
-   "h": "d212cc4f26",
-   "bytes": 240912
+   "h": "ba2dcf42d0",
+   "bytes": 278640
+  },
+  "honthorst__more": {
+   "h": "6debe37753",
+   "bytes": 145296
   },
   "rembrandt": {
-   "h": "8364e0d0b3",
-   "bytes": 235152
+   "h": "6754cacba9",
+   "bytes": 269568
   },
   "galileo": {
-   "h": "cd95e4e35a",
-   "bytes": 221904
+   "h": "04c94e9a36",
+   "bytes": 246816
   },
   "raphaelself": {
-   "h": "5ced56f07a",
-   "bytes": 190368
+   "h": "223c49b828",
+   "bytes": 202320
   },
   "bernini": {
-   "h": "cdb82ef18c",
-   "bytes": 326880
+   "h": "809cfba673",
+   "bytes": 331920
+  },
+  "bernini__more": {
+   "h": "236b5642b7",
+   "bytes": 112896
   }
  }
 }
