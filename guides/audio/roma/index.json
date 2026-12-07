@@ -1,0 +1,163 @@
+{
+ "voice": "ko-KR-SunHiNeural",
+ "rate": "+0%",
+ "made": "2026-12-07",
+ "files": {
+  "po-intro": {
+   "h": "0b98d8fd3e",
+   "bytes": 405504
+  },
+  "po-obelisk": {
+   "h": "9f0d77d08e",
+   "bytes": 386064
+  },
+  "po-porta": {
+   "h": "cd63e64c99",
+   "bytes": 315792
+  },
+  "po-smp": {
+   "h": "22a2d413c4",
+   "bytes": 509760
+  },
+  "po-pincio": {
+   "h": "f7281524b3",
+   "bytes": 290304
+  },
+  "po-twins": {
+   "h": "c00f89affc",
+   "bytes": 346464
+  },
+  "po-trident": {
+   "h": "178119577e",
+   "bytes": 333648
+  },
+  "sp-intro": {
+   "h": "2b11c65bc3",
+   "bytes": 329040
+  },
+  "sp-barcaccia": {
+   "h": "6488eef9f9",
+   "bytes": 355248
+  },
+  "sp-condotti": {
+   "h": "421a2e0603",
+   "bytes": 311760
+  },
+  "sp-keats": {
+   "h": "e27172fc41",
+   "bytes": 237024
+  },
+  "sp-steps": {
+   "h": "c7c8c39ec9",
+   "bytes": 381168
+  },
+  "sp-trinita": {
+   "h": "d419713ac1",
+   "bytes": 323856
+  },
+  "sp-colonna": {
+   "h": "88e00d7730",
+   "bytes": 313056
+  },
+  "tr-intro": {
+   "h": "b76ea075e5",
+   "bytes": 406512
+  },
+  "tr-access": {
+   "h": "e44063a1f6",
+   "bytes": 356112
+  },
+  "tr-water": {
+   "h": "4282710f04",
+   "bytes": 337824
+  },
+  "tr-oceanus": {
+   "h": "11070a0d73",
+   "bytes": 314928
+  },
+  "tr-coin": {
+   "h": "d557cfc314",
+   "bytes": 306576
+  },
+  "tr-asso": {
+   "h": "081b35a2a6",
+   "bytes": 205920
+  },
+  "tr-film": {
+   "h": "554130bad3",
+   "bytes": 236736
+  },
+  "pa-intro": {
+   "h": "1e8d75262e",
+   "bytes": 476064
+  },
+  "pa-fountain": {
+   "h": "c202027bc8",
+   "bytes": 297792
+  },
+  "pa-portico": {
+   "h": "a86e9bf2e6",
+   "bytes": 348192
+  },
+  "pa-doors": {
+   "h": "d5369600a0",
+   "bytes": 244224
+  },
+  "pa-dome": {
+   "h": "344b8e6016",
+   "bytes": 419472
+  },
+  "pa-tombs": {
+   "h": "97da0d7c98",
+   "bytes": 341280
+  },
+  "pa-side": {
+   "h": "1648bb07ea",
+   "bytes": 290304
+  },
+  "pa-elephant": {
+   "h": "d981b6cbec",
+   "bytes": 384480
+  },
+  "na-intro": {
+   "h": "4bb6681abe",
+   "bytes": 463104
+  },
+  "na-fiumi": {
+   "h": "9b9d62265b",
+   "bytes": 473040
+  },
+  "na-obelisk": {
+   "h": "d12d618ac0",
+   "bytes": 284544
+  },
+  "na-rivalry": {
+   "h": "99a7294a95",
+   "bytes": 291600
+  },
+  "na-agnese": {
+   "h": "2071c55604",
+   "bytes": 386352
+  },
+  "na-pamphilj": {
+   "h": "21a993d7bd",
+   "bytes": 259488
+  },
+  "na-moro": {
+   "h": "4ce70f6ff1",
+   "bytes": 258048
+  },
+  "na-lake": {
+   "h": "cf8669181d",
+   "bytes": 235008
+  },
+  "na-nettuno": {
+   "h": "9a826804c4",
+   "bytes": 278352
+  },
+  "na-stadium": {
+   "h": "889095e4c4",
+   "bytes": 225360
+  }
+ }
+}
