@@ -1,9 +1,10 @@
 // 이탈리아 여행 앱 서비스 워커: 앱 파일·지도 타일·글꼴을 저장해 오프라인에서도 열리게 함
-const SHELL_V = 'trip-shell-v33', TILES = 'tiles-v2', FONTS = 'fonts-v1', MAPS = 'map-v1', AUDIO = 'guide-audio-v1', IMG = 'guide-img-v1';
+const SHELL_V = 'trip-shell-v35', TILES = 'tiles-v2', FONTS = 'fonts-v1', MAPS = 'map-v1', AUDIO = 'guide-audio-v1', IMG = 'guide-img-v1';
+const FILES = 'trip-files-v1';   // 예약 파일(PDF·사진): 앱이 직접 저장하고 읽음. 앱을 고쳐도 지우지 않음
 const SHELL = ['./', 'index.html', 'data.json', 'guides/uffizi.json', 'guides/colosseo.json', 'guides/roma.json', 'manifest.webmanifest',
   'vendor/leaflet.js', 'vendor/leaflet.css', 'vendor/leaflet-geoman.min.js', 'vendor/leaflet-geoman.css', 'vendor/protomaps-leaflet.js',
   'vendor/images/marker-icon.png', 'vendor/images/marker-icon-2x.png', 'vendor/images/marker-shadow.png',
-  'vendor/images/layers.png', 'vendor/images/layers-2x.png',
+  'vendor/images/layers.png', 'vendor/images/layers-2x.png', 'vendor/pdfjs/pdf.min.js', 'vendor/pdfjs/pdf.worker.min.js', 'vendor/pdfjs/pdf-data.bin',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 const TILE_HOSTS = ['tile.openstreetmap.org', 'tile.openstreetmap.fr'];
 const MAX_TILES = 5000;
@@ -13,7 +14,7 @@ self.addEventListener('install', e => {
   e.waitUntil(caches.open(SHELL_V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => ![SHELL_V, TILES, FONTS, MAPS, AUDIO, IMG].includes(k)).map(k => caches.delete(k))))
+  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => ![SHELL_V, TILES, FONTS, MAPS, AUDIO, IMG, FILES].includes(k)).map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 

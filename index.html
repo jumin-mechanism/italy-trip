@@ -442,6 +442,30 @@ dialog::backdrop{background:rgba(10,16,22,.45)}
 .ver{font-size:12px;color:var(--ink-3)}
 #s-results{max-height:46vh;overflow-y:auto}
 .dlg .hint{font-size:12.5px;color:var(--ink-2);margin:0}
+/* 예약 파일 */
+.pill.file{background:var(--fixed-bg);color:var(--fixed);cursor:pointer}
+.frow{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:9px 2px;color:inherit;font:inherit}
+.frow:hover{background:var(--surface-2)}
+.frow .fic{flex:none;font-size:10.5px;font-weight:700;letter-spacing:.04em;border:1px solid var(--line);border-radius:6px;padding:6px 4px;min-width:40px;text-align:center;color:var(--ink-2);background:var(--surface-2)}
+.frow .fnm{min-width:0;flex:1;display:flex;flex-direction:column;gap:2px}
+.frow b{font-size:14px;font-weight:600;overflow-wrap:anywhere}
+.frow small{font-size:12px;color:var(--ink-2);font-weight:400;overflow-wrap:anywhere}
+.fgh{margin:12px 0 2px;font-size:12px;color:var(--ink-3);font-weight:600}
+.fsub{display:flex;gap:8px;align-items:center;justify-content:space-between;font-size:12.5px;color:var(--ink-2);background:var(--surface-2);border-radius:8px;padding:6px 8px}
+#files-list{max-height:58vh;overflow-y:auto}
+#f-files{display:flex;flex-direction:column}
+#f-files .btn{align-self:flex-start;margin-top:8px;font-size:13.5px;padding:6px 11px}
+#dlg-fview{width:100vw;height:100dvh;max-width:100vw;max-height:100dvh;margin:0;border-radius:0;background:var(--surface-2)}
+#dlg-fview[open]{display:flex;flex-direction:column}
+.fv-top{display:flex;gap:10px;align-items:center;padding:max(10px,env(safe-area-inset-top)) 12px 10px;border-bottom:1px solid var(--line);background:var(--surface);flex:none}
+.fv-top b{flex:1;min-width:0;font-size:14.5px;overflow-wrap:anywhere}
+.fv-body{flex:1;min-height:0;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:12px;align-items:center}
+.fv-pg{display:block;width:100%;max-width:900px;height:auto;background:#fff;box-shadow:var(--shadow);border-radius:4px;cursor:zoom-in}
+.fv-msg{margin:24px 8px 0;text-align:center;color:var(--ink-2);font-size:14px}
+.fv-hint{font-size:12px;color:var(--ink-3);margin:0;text-align:center}
+.fv-bar{display:flex;gap:8px;align-items:center;padding:10px 12px max(10px,env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--surface);flex:none}
+.fv-bar select{flex:1;min-width:0;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--surface-2);color:var(--ink);font-size:14px}
+.fv-bar .btn{flex:none;padding:8px 10px;font-size:13.5px}
 </style>
 </head>
 <body data-city="rome">
@@ -506,6 +530,7 @@ dialog::backdrop{background:rgba(10,16,22,.45)}
     </div>
     <label>장소<select id="f-place"></select></label>
     <label>메모<textarea id="f-note" placeholder="예약 번호, 집합 장소, 가격 등"></textarea></label>
+    <div id="f-files"></div>
     <div class="foot">
       <button type="button" class="btn danger" id="item-del">삭제</button>
       <div class="row"><button type="button" class="btn" id="item-cancel">취소</button><button type="submit" class="btn primary">저장</button></div>
@@ -564,6 +589,7 @@ dialog::backdrop{background:rgba(10,16,22,.45)}
     <h3>메뉴</h3>
     <div class="sect">둘이 같이 쓰기</div>
     <div class="menu-list">
+      <button type="button" id="m-files">예약 파일<small>바우처·티켓 PDF와 사진 모아 보기 · 일정에 붙이면 두 폰에서 함께 봐요</small></button>
       <button type="button" id="m-export">여행 파일 보내기<small>지금 일정·장소·그린 경로를 파일 하나로 저장하거나 카톡 등으로 공유</small></button>
       <button type="button" id="m-import">받은 여행 파일 합치기<small>상대가 보낸 파일을 내 것과 합쳐요 (더 최근에 고친 쪽이 남아요)</small></button>
       <button type="button" id="m-sync">자동 동기화<small id="m-sync-sub"></small></button>
@@ -692,6 +718,20 @@ dialog::backdrop{background:rgba(10,16,22,.45)}
     </div>
   </form>
 </dialog>
+<dialog id="dlg-files">
+  <div class="dlg">
+    <h3>예약 파일</h3>
+    <p class="hint" id="files-hint"></p>
+    <div id="files-list"></div>
+    <div class="foot"><button type="button" class="btn primary" data-fadd="">+ 파일 추가</button><div class="row"><button type="button" class="btn" id="files-close">닫기</button></div></div>
+  </div>
+</dialog>
+<dialog id="dlg-fview" aria-label="예약 파일 보기">
+  <div class="fv-top"><b id="fv-name"></b><button type="button" class="btn" id="fv-close">닫기</button></div>
+  <div class="fv-body" id="fv-body"></div>
+  <div class="fv-bar"><select id="fv-item" aria-label="연결된 일정"></select><button type="button" class="btn" id="fv-share">공유·저장</button><button type="button" class="btn danger" id="fv-del">삭제</button></div>
+</dialog>
+<input type="file" id="file-rsv" accept="application/pdf,.pdf,image/*" multiple hidden>
 <input type="file" id="file-json" accept=".json,application/json" hidden>
 <input type="file" id="file-kml" accept=".kml,.xml,application/vnd.google-earth.kml+xml" hidden>
 <div class="toast" id="toast" hidden></div>
@@ -702,7 +742,7 @@ dialog::backdrop{background:rgba(10,16,22,.45)}
 <script>
 (function(){
 'use strict';
-const APP_VER='2026.12.07b';
+const APP_VER='2026.12.14b';
 const BIN_KEY='italy-trip-bin', BIN_MAX=80, RX_KEY='italy-trip-rx';
 // 장소 id → 가이드(guides/<g>.json)와 그 안에서 먼저 보여 줄 구역
 const GUIDES={uffizi:{g:'uffizi'},colosseum:{g:'colosseo',at:'col'},forum:{g:'colosseo',at:'for'},palatine:{g:'colosseo',at:'pal'},
@@ -710,7 +750,7 @@ const GUIDES={uffizi:{g:'uffizi'},colosseum:{g:'colosseo',at:'col'},forum:{g:'co
 const GLABEL={uffizi:'작품 가이드',colosseo:'유적 가이드',roma:'산책 가이드'};
 const gBtn=(pid,tag,cls)=>{ const x=GUIDES[pid]; return x?`<${tag} ${cls} data-guide="${x.g}" data-gat="${x.at||''}"${tag==='span'?' role="button"':' type="button"'}>${GLABEL[x.g]||'가이드'}</${tag}>`:''; };
 // 기기끼리 합치는 묶음. packs=준비물, pcats=준비물 분류, pchk=체크 표시(칸마다 한 줄이라 두 사람이 동시에 눌러도 서로 덮어쓰지 않음)
-const KINDS=['items','places','drawings','notes','packs','pcats','pchk'];
+const KINDS=['items','places','drawings','notes','packs','pcats','pchk','files'];
 const NOBIN=new Set(['pchk']);      // 체크 표시는 복구함에 넣지 않음 (누가 언제 눌렀는지는 항목에 남음)
 const ME_KEY='italy-trip-me';
 const PEOPLE=[{id:'p1',name:'주민'},{id:'p2',name:'윤진'}];
@@ -827,7 +867,7 @@ async function init(){
   seedPack(); applyTheme(); buildMap(); renderAll(); fitDay();
   $('#app-ver').textContent='버전 '+APP_VER; binLabel();
   try{ if(navigator.storage&&navigator.storage.persist) navigator.storage.persist().catch(()=>{}); }catch(e){}
-  await upgradeSeed(); lodgingMemo(); syncLabel(); syncNow();
+  await upgradeSeed(); lodgingMemo(); syncLabel(); await fScan(); syncNow();
   checkVector().then(ok=>{ if(ok===vecOK) return; vecOK=ok; lsSet(VEC_KEY,ok?'1':'0'); setTiles(); });
 }
 let saveT=null;
@@ -928,9 +968,10 @@ function renderPlan(){
       const st=i.status||'plan';
       return `<li class="it ${st} ${p?'has-place':''}"><span class="t">${esc(i.time)}</span><span class="dot">${p?n:''}</span>
         <button type="button" class="body" data-item="${i.id}"><div class="ti">${esc(i.title)}</div>
-        <div class="meta"><span class="pill ${st}">${{fixed:'확정',plan:'계획',done:'완료'}[st]}</span>${p?`<span class="place">${esc(p.name)}</span>`:''}${p?gBtn(p.id,'span','class="pill guide"'):''}</div>
+        <div class="meta"><span class="pill ${st}">${{fixed:'확정',plan:'계획',done:'완료'}[st]}</span>${p?`<span class="place">${esc(p.name)}</span>`:''}${p?gBtn(p.id,'span','class="pill guide"'):''}${fBadge(i.id)}</div>
         ${i.note?`<div class="note">${esc(i.note)}</div>`:''}</button></li>`}).join('')}</ol>`:'<p class="empty">아직 일정이 없어요. 아래에서 추가하세요.</p>'}
-   <button type="button" class="btn wide" id="add-item">+ 일정 추가</button>`;
+   <button type="button" class="btn wide" id="add-item">+ 일정 추가</button>
+   <button type="button" class="btn wide" id="open-files">예약 파일 모아 보기${S.files.length?' · '+S.files.length+'개':''}</button>`;
 }
 function renderPlaces(){
   const d=day(); if(!d) return;
@@ -1152,7 +1193,7 @@ function flyTo(id){
 }
 
 /* ---------- dialogs: item ---------- */
-let editItem=null, itemStatus='plan';
+let editItem=null, itemStatus='plan', pendItem=null;
 function placeOptions(city,sel){
   const own=S.places.filter(p=>p.city===city), other=S.places.filter(p=>p.city!==city);
   const opt=p=>`<option value="${p.id}" ${p.id===sel?'selected':''}>${esc(p.name)}</option>`;
@@ -1161,13 +1202,13 @@ function placeOptions(city,sel){
 }
 function openItem(id,preset){
   const it=id?S.items.find(i=>i.id===id):Object.assign({date:day().date,time:nextTime(),title:'',status:'plan',place:'',note:''},preset||{});
-  if(!it) return; editItem=id||null;
+  if(!it) return; editItem=id||null; pendItem=id?null:uid('i');
   $('#item-h').textContent=id?'일정 수정':'일정 추가';
   $('#f-date').innerHTML=S.days.map(d=>`<option value="${d.date}" ${d.date===it.date?'selected':''}>${fmtDay(d)} (${d.dow}) ${esc(d.label)}</option>`).join('');
   $('#f-time').value=it.time; $('#f-title').value=it.title; $('#f-note').value=it.note||'';
   const dd=S.days.find(d=>d.date===it.date)||day();
   $('#f-place').innerHTML=placeOptions(dd.city,it.place||'');
-  setStatus(it.status||'plan'); $('#item-del').hidden=!id;
+  setStatus(it.status||'plan'); $('#item-del').hidden=!id; fItemBox();
   $('#dlg-item').showModal(); if(!id) setTimeout(()=>$('#f-title').focus(),50);
 }
 function nextTime(){ const its=dayItems(day().date); if(!its.length) return '09:00'; const [h,m]=its[its.length-1].time.split(':').map(Number); return String(Math.min(23,h+1)).padStart(2,'0')+':'+String(m).padStart(2,'0'); }
@@ -1178,7 +1219,7 @@ $('#item-form').addEventListener('submit',e=>{
   e.preventDefault();
   const rec={date:$('#f-date').value,time:$('#f-time').value||'09:00',title:$('#f-title').value.trim(),status:itemStatus,place:$('#f-place').value||null,note:$('#f-note').value.trim(),u:now()};
   if(!rec.title){$('#f-title').focus();return}
-  if(editItem) Object.assign(S.items.find(i=>i.id===editItem),rec); else S.items.push(Object.assign({id:uid('i')},rec));
+  if(editItem) Object.assign(S.items.find(i=>i.id===editItem),rec); else S.items.push(Object.assign({id:pendItem||uid('i')},rec));
   commit(); $('#dlg-item').close(); if(rec.date!==ui.day){ui.day=rec.date;saveUI();} renderAll(); toast('저장했어요');
 });
 $('#item-cancel').onclick=()=>$('#dlg-item').close();
@@ -1718,12 +1759,12 @@ $('#tab-pack').addEventListener('submit',e=>{
 });
 
 /* ---------- 복구함 화면 ---------- */
-const BIN_KIND={items:'일정',places:'장소',drawings:'경로',notes:'날짜 메모',packs:'준비물',pcats:'준비물 분류'};
+const BIN_KIND={items:'일정',places:'장소',drawings:'경로',notes:'날짜 메모',packs:'준비물',pcats:'준비물 분류',files:'예약 파일'};
 const BIN_WHY={changed:{sync:'동기화로 바뀌기 전 내용',import:'파일을 합치며 바뀌기 전 내용',restore:'되돌리기 전 내용'},deleted:{sync:'다른 기기에서 지움',import:'파일을 합치며 지워짐',me:'이 기기에서 지움'}};
 const BIN_FIELD={title:'내용',time:'시간',date:'날짜',status:'상태',place:'연결된 장소',note:'메모',name:'이름',cat:'분류',city:'도시',addr:'주소',rate:'평가',conf:'확인 표시',lat:'위치',lng:'위치',label:'이름',color:'색',latlngs:'경로 모양',dash:'선 모양',seg:'선 모양',text:'메모',type:'종류',cid:'지도 링크',memo:'메모',each:'챙기는 사람',o:'순서'};
 const md=k=>String(k||'').replace('-','/').replace(/^0/,'');
-function binTitle(k,r){ if(k==='packs'||k==='pcats') return r.name||'이름 없음'; return k==='items'?`${md(r.date)} ${r.time||''} ${r.title||''}`:k==='places'?(r.name||'이름 없는 장소'):k==='drawings'?`${r.label||'이름 없는 경로'} · ${md(r.date)}`:`${md(r.date)} 메모`; }
-function binDetail(k,r){ if(k==='packs') return [(S.pcats.find(c=>c.id===r.cat)||{}).name,r.each?'각자':'공용',r.memo].filter(Boolean).join(' · '); if(k==='pcats') return ''; return k==='items'?(r.note||''):k==='places'?[r.cat,RATE[r.rate],r.addr,r.note].filter(Boolean).join(' · '):k==='drawings'?(r.note||''):(r.text||''); }
+function binTitle(k,r){ if(k==='packs'||k==='pcats') return r.name||'이름 없음'; if(k==='files') return r.name||'예약 파일'; return k==='items'?`${md(r.date)} ${r.time||''} ${r.title||''}`:k==='places'?(r.name||'이름 없는 장소'):k==='drawings'?`${r.label||'이름 없는 경로'} · ${md(r.date)}`:`${md(r.date)} 메모`; }
+function binDetail(k,r){ if(k==='files'){ const it=r.item&&S.items.find(i=>i.id===r.item); return it?'연결된 일정: '+fItemLab(it):''; } if(k==='packs') return [(S.pcats.find(c=>c.id===r.cat)||{}).name,r.each?'각자':'공용',r.memo].filter(Boolean).join(' · '); if(k==='pcats') return ''; return k==='items'?(r.note||''):k==='places'?[r.cat,RATE[r.rate],r.addr,r.note].filter(Boolean).join(' · '):k==='drawings'?(r.note||''):(r.text||''); }
 function renderBin(){
   const when=t=>{ const d=new Date(t); return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`; };
   $('#bin-list').innerHTML=bin.length?bin.map(e=>{
@@ -1841,6 +1882,12 @@ $('#days').addEventListener('click',e=>{const b=e.target.closest('.day');if(!b)r
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-tab]');if(!b)return;ui.tab=b.dataset.tab;saveUI();renderTabs(); if(ui.tab==='pack'&&!me) askMe();});
 document.addEventListener('click',e=>{
   const gd=e.target.closest('[data-guide]'); if(gd){ e.preventDefault(); e.stopPropagation(); map.closePopup(); openGuide(gd.dataset.guide,gd.dataset.gat); return }
+  const fp=e.target.closest('[data-files]'); if(fp){ e.preventDefault(); e.stopPropagation(); const fs=S.files.filter(r=>r.item===fp.dataset.files); if(fs.length===1) fView(fs[0].id); else openFiles(fp.dataset.files); return }
+  const fo=e.target.closest('[data-fopen]'); if(fo){ e.preventDefault(); fView(fo.dataset.fopen); return }
+  const fa=e.target.closest('[data-fadd]'); if(fa){ fPick(fa.dataset.fadd||fFilter||''); return }
+  if(e.target.closest('[data-fall]')){ fFilter=null; fList(); return }
+  if(e.target.closest('#open-files')){ openFiles(); return }
+  const pg=e.target.closest('.fv-pg'); if(pg){ zmOpen(pg); return }
   const a=e.target.closest('[data-fly]'); if(a){e.preventDefault();flyTo(a.dataset.fly);return}
   const it=e.target.closest('[data-item]'); if(it){openItem(it.dataset.item);return}
   if(e.target.closest('#add-item')){openItem(null);return}
@@ -2052,6 +2099,7 @@ async function syncNow(){
   syncBusy=true;
   try{
     const auth={Authorization:'Bearer '+sync.code};
+    await fPush();
     for(let i=0;i<3;i++){
       const r=await fetch(sync.url,{headers:auth,cache:'no-store'});
       let rev=0;
@@ -2068,6 +2116,7 @@ async function syncNow(){
       break;
     }
     $('#save-state').textContent='동기화됨 '+hhmm(); syncLabel('켜짐 · 마지막 동기화 '+hhmm());
+    setTimeout(fPull,0);
   }catch(e){ const m=e.message==='HTTP 401'?'동기화 코드가 맞지 않아요':'동기화 대기 중'; $('#save-state').textContent=m; syncLabel('켜짐 · '+m); }
   finally{ syncBusy=false; }
 }
@@ -2089,6 +2138,153 @@ $('#sync-form').addEventListener('submit',async e=>{
   }catch(err){ msg.textContent='서버에 연결하지 못했어요. 주소와 서버의 허용 출처(origins) 설정을 확인해 주세요.'; return }
   sync={url,code,dirty:true}; lsSet(SYNC_KEY,JSON.stringify(sync)); syncLabel(); $('#dlg-sync').close(); renderPlan(); toast('자동 동기화를 켰어요'); syncNow();
 });
+
+/* ---------- 예약 파일: PDF·사진을 일정에 붙여 두 폰이 함께 봄 ----------
+   목록(이름·종류·크기·연결된 일정)은 여행 데이터에 들어가 다른 기록처럼 동기화되고,
+   파일 내용은 이 기기 저장소(trip-files-v1)와 동기화 서버(<공간>/files/<sha256>)에 따로 보관함 */
+const FCACHE='trip-files-v1', FUP_KEY='italy-trip-fup', FMAX=20*1024*1024;
+let fup={}; try{ fup=JSON.parse(lsGet(FUP_KEY)||'{}')||{}; }catch(e){ fup={}; }      // 서버에 있는 것이 확인된 파일
+const fst={};                 // 파일별 진행 상태(이 기기 화면용): down 받는 중 · miss 서버에 없음 · err 실패
+let fHave=new Set();          // 이 기기에 저장된 파일
+let fFilter=null, fTarget='';
+const fReq=h=>new Request(new URL('__files/'+h,location.href).href);
+const fSrv=h=>sync.url.replace(/\/+$/,'')+'/files/'+h;
+const fSize=n=>n>=1048576?(n/1048576).toFixed(1)+'MB':Math.max(1,Math.round(n/1024))+'KB';
+const isPdf=r=>/pdf/i.test(r.type||'')||/\.pdf$/i.test(r.name||'');
+const fItem=r=>r.item?S.items.find(i=>i.id===r.item):null;
+const fItemLab=it=>`${md(it.date)} ${it.time} ${it.title}`;
+const fBadge=id=>{ const n=S.files.filter(r=>r.item===id).length; return n?`<span class="pill file" role="button" data-files="${id}">예약 파일${n>1?' '+n:''}</span>`:''; };
+async function sha(buf){ const d=await crypto.subtle.digest('SHA-256',buf); return [...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
+async function fScan(){ try{ const c=await caches.open(FCACHE); fHave=new Set((await c.keys()).map(r=>r.url.split('/__files/')[1]).filter(Boolean)); }catch(e){} }
+async function fKeep(h,buf){ const c=await caches.open(FCACHE); await c.put(fReq(h),new Response(buf,{headers:{'Content-Type':'application/octet-stream'}})); fHave.add(h); }
+// 이 기기에서 먼저 찾고, 없으면 서버에서 받아 저장
+async function fGet(r,net){
+  try{ const hit=await (await caches.open(FCACHE)).match(fReq(r.h)); if(hit){ fHave.add(r.h); return new Blob([await hit.arrayBuffer()],{type:r.type||'application/octet-stream'}); } }catch(e){}
+  if(!net||!sync||!navigator.onLine) return null;
+  fst[r.h]='down'; fRender();
+  try{
+    const res=await fetch(fSrv(r.h),{headers:{Authorization:'Bearer '+sync.code},cache:'no-store'});
+    if(!res.ok){ fst[r.h]=res.status===404?'miss':'err'; fRender(); return null }
+    const buf=await res.arrayBuffer(); if(await sha(buf)!==r.h){ fst[r.h]='err'; fRender(); return null }
+    try{ await fKeep(r.h,buf); }catch(e){}
+    fup[r.h]=1; lsSet(FUP_KEY,JSON.stringify(fup)); delete fst[r.h]; fRender();
+    return new Blob([buf],{type:r.type||'application/octet-stream'});
+  }catch(e){ fst[r.h]='err'; fRender(); return null }
+}
+let fPushing=null;
+function fPush(){ if(!sync||!navigator.onLine) return Promise.resolve(); if(fPushing) return fPushing;
+  return fPushing=(async()=>{ try{
+    const c=await caches.open(FCACHE);
+    for(const r of S.files.slice()){ if(fup[r.h]) continue; const hit=await c.match(fReq(r.h)); if(!hit) continue;
+      const p=await fetch(fSrv(r.h),{method:'PUT',headers:{Authorization:'Bearer '+sync.code,'Content-Type':'application/octet-stream'},body:await hit.arrayBuffer()});
+      if(p.ok){ fup[r.h]=1; lsSet(FUP_KEY,JSON.stringify(fup)); } else if(p.status===401||p.status===404) break; }
+  }catch(e){} finally{ fPushing=null; fRender(); } })(); }
+let fPulling=false;
+async function fPull(){ if(fPulling||!sync||!navigator.onLine) return; fPulling=true;
+  try{ await fScan(); for(const r of S.files.slice()) if(!fHave.has(r.h)&&fst[r.h]!=='down') await fGet(r,true); }
+  finally{ fPulling=false; fRender(); } }
+// 큰 사진은 긴 쪽 2600px JPEG로 줄임 (글씨와 QR 코드가 읽히는 크기)
+async function fShrink(f){
+  if(!/^image\//.test(f.type)||/gif|svg/.test(f.type)||f.size<2.5*1048576) return f;
+  try{ const bmp=await createImageBitmap(f), k=Math.min(1,2600/Math.max(bmp.width,bmp.height)), cv=document.createElement('canvas');
+    cv.width=Math.round(bmp.width*k); cv.height=Math.round(bmp.height*k); cv.getContext('2d').drawImage(bmp,0,0,cv.width,cv.height);
+    const b=await new Promise(ok=>cv.toBlob(ok,'image/jpeg',.88)); return b&&b.size<f.size?new File([b],f.name,{type:'image/jpeg'}):f; }catch(e){ return f } }
+async function fAdd(list){
+  let n=0, big=0;
+  for(const f0 of list){
+    const f=await fShrink(f0); if(f.size>FMAX){ big++; continue }
+    const buf=await f.arrayBuffer(), h=await sha(buf);
+    try{ await fKeep(h,buf); }catch(e){ toast('이 기기에 저장하지 못했어요. 저장 공간을 확인해 주세요.'); break }
+    const type=f.type||(/\.pdf$/i.test(f0.name||'')?'application/pdf':'');
+    S.files.push({id:uid('f'),name:f0.name||'예약 파일',type,size:f.size,h,item:fTarget||'',by:me||'',at:now(),u:now()}); n++;
+  }
+  if(n){ commit(); renderPlan(); fRender(); fPush(); toast(`예약 파일 ${n}개를 붙였어요`+(sync?'':' · 자동 동기화를 켜면 다른 폰에도 보여요'),{ms:4500}); }
+  if(big) toast(`20MB가 넘는 파일 ${big}개는 붙이지 못했어요`,{ms:5000});
+}
+function fPick(item){ fTarget=item||''; $('#file-rsv').click(); }
+$('#file-rsv').addEventListener('change',async e=>{ const fs=[...e.target.files]; e.target.value=''; if(fs.length) await fAdd(fs); });
+function fState(r){
+  if(fst[r.h]==='down') return '받는 중…';
+  if(!fHave.has(r.h)) return fst[r.h]==='miss'?'서버에 아직 없어요 · 올린 폰에서 앱을 열면 올라가요':fst[r.h]==='err'?'받지 못했어요 · 인터넷 연결 뒤 다시 받아요':sync?'이 기기에 없음 · 인터넷이 되면 받아요':'이 기기에 없음';
+  if(sync&&!fup[r.h]) return '이 기기에 있음 · 서버에 올리는 중';
+  return '이 기기에 저장됨';
+}
+function fRow(r){ const it=fItem(r); return `<button type="button" class="frow" data-fopen="${r.id}"><span class="fic">${isPdf(r)?'PDF':'사진'}</span><span class="fnm"><b>${esc(r.name)}</b><small>${esc([it?fItemLab(it):(r.item?'연결된 일정이 지워졌어요':'연결된 일정 없음'),fSize(r.size||0),fState(r)].join(' · '))}</small></span></button>`; }
+function fItemBox(){ const id=editItem||pendItem, fs=S.files.filter(r=>r.item===id);
+  $('#f-files').innerHTML=`<div class="sect" style="margin:0 0 2px">예약 파일</div>`+fs.map(fRow).join('')+`<button type="button" class="btn" data-fadd="${id}">+ 예약 파일 붙이기 (PDF·사진)</button>`; }
+function fList(){
+  const fl=fFilter&&S.items.find(i=>i.id===fFilter), key=r=>{ const it=fItem(r); return it?it.date+' '+it.time:'~'; };
+  const list=S.files.filter(r=>!fl||r.item===fFilter).sort((a,b)=>{ const x=key(a), y=key(b); return x<y?-1:x>y?1:String(a.name).localeCompare(String(b.name)); });
+  let html=fl?`<div class="fsub"><span>${esc(fItemLab(fl))} 파일만 보는 중</span><button type="button" class="icon-btn" data-fall>전체 보기</button></div>`:'';
+  if(!list.length) html+='<p class="empty">아직 붙인 예약 파일이 없어요. 바우처 PDF나 티켓 캡처를 추가해 보세요.</p>';
+  let g=null; for(const r of list){ const it=fItem(r), gd=it?it.date:''; if(gd!==g){ g=gd; const d=gd&&S.days.find(x=>x.date===gd); html+=`<h4 class="fgh">${d?esc(fmtDay(d)+' ('+d.dow+') '+d.label):'일정 연결 없음'}</h4>`; } html+=fRow(r); }
+  $('#files-list').innerHTML=html;
+  const miss=S.files.filter(r=>!fHave.has(r.h)).length, up=sync?S.files.filter(r=>fHave.has(r.h)&&!fup[r.h]).length:0;
+  $('#files-hint').textContent=!sync?'자동 동기화가 꺼져 있어서 이 기기에서만 보여요. 메뉴 → 자동 동기화를 켜면 두 폰이 함께 봐요.':
+    miss?`이 기기에 아직 없는 파일이 ${miss}개 있어요. 인터넷이 되면 자동으로 받아요.`:up?`서버에 올리는 중인 파일이 ${up}개 있어요.`:'모든 파일이 이 기기에 저장돼 있어서 인터넷 없이도 열려요.';
+}
+function fRender(){ if($('#dlg-files').open) fList(); if($('#dlg-item').open) fItemBox(); }
+async function openFiles(item){ fFilter=item||null; await fScan(); fList(); if(!$('#dlg-files').open) $('#dlg-files').showModal(); fPush(); fPull(); }
+$('#m-files').onclick=()=>{ $('#dlg-menu').close(); openFiles(); };
+$('#files-close').onclick=()=>$('#dlg-files').close();
+// 보기: 사진은 그대로, PDF는 쪽마다 그림으로 그려서 보여 줌 (누르면 크게 보기)
+let fvRec=null, fvUrls=[], fvSeq=0, pdfjsP=null;
+function fvClear(){ for(const u of fvUrls) URL.revokeObjectURL(u); fvUrls=[]; }
+function loadPdfjs(){ return pdfjsP||(pdfjsP=new Promise((ok,no)=>{ const sc=document.createElement('script'); sc.src='vendor/pdfjs/pdf.min.js';
+  sc.onload=()=>{ try{ window.pdfjsLib.GlobalWorkerOptions.workerSrc='vendor/pdfjs/pdf.worker.min.js'; ok(window.pdfjsLib); }catch(e){ pdfjsP=null; no(e) } };
+  sc.onerror=()=>{ pdfjsP=null; sc.remove(); no(new Error('pdfjs')) }; document.head.appendChild(sc); })); }
+// 글꼴 표(cmaps)와 기본 글꼴은 파일 수를 줄이려고 pdf-data.bin 하나로 묶어 둠 (GitHub 웹 업로드는 한 번에 100개까지)
+let pdfPackP=null;
+function pdfPack(){ return pdfPackP||(pdfPackP=fetch('vendor/pdfjs/pdf-data.bin').then(r=>{ if(!r.ok) throw new Error('pdf-data '+r.status); return r.arrayBuffer(); }).then(buf=>{
+  const n=new DataView(buf).getUint32(0,true), idx=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,4,n)));
+  return k=>{ const e=idx[k]; if(!e) throw new Error('없음: '+k); return new Uint8Array(buf.slice(4+n+e[0],4+n+e[0]+e[1])); };
+}).catch(e=>{ pdfPackP=null; throw e; })); }
+class PackCMap{ constructor(){} async fetch({name}){ return {cMapData:(await pdfPack())('c/'+name),compressionType:1}; } }
+class PackFont{ constructor(){} async fetch({filename}){ return (await pdfPack())('f/'+filename); } }
+async function fvPdf(blob,seq){
+  const body=$('#fv-body');
+  try{
+    const lib=await loadPdfjs(), doc=await lib.getDocument({data:new Uint8Array(await blob.arrayBuffer()),CMapReaderFactory:PackCMap,StandardFontDataFactory:PackFont,useWorkerFetch:false,isEvalSupported:false}).promise;
+    if(seq!==fvSeq){ doc.destroy(); return } body.innerHTML='';
+    const W=Math.min(1600,Math.round((body.clientWidth-24||360)*Math.min(2.5,devicePixelRatio||1)));
+    for(let i=1;i<=doc.numPages;i++){
+      const pg=await doc.getPage(i), v0=pg.getViewport({scale:1}); let k=W/v0.width; if(v0.width*v0.height*k*k>12e6) k=Math.sqrt(12e6/(v0.width*v0.height));
+      const v=pg.getViewport({scale:k}), cv=document.createElement('canvas'); cv.width=Math.round(v.width); cv.height=Math.round(v.height);
+      const cx=cv.getContext('2d'); cx.fillStyle='#fff'; cx.fillRect(0,0,cv.width,cv.height);
+      await pg.render({canvasContext:cx,viewport:v}).promise; if(seq!==fvSeq){ doc.destroy(); return }
+      const b=await new Promise(ok=>cv.toBlob(ok,'image/png')); cv.width=cv.height=0; if(!b) throw new Error('canvas');
+      const u=URL.createObjectURL(b); fvUrls.push(u); body.insertAdjacentHTML('beforeend',`<img class="fv-pg" src="${u}" alt="${i}쪽">`);
+    }
+    body.insertAdjacentHTML('beforeend',`<p class="fv-hint">${doc.numPages}쪽 · 쪽을 누르면 크게 볼 수 있어요</p>`); doc.destroy();
+  }catch(e){ if(seq!==fvSeq) return; const u=URL.createObjectURL(blob); fvUrls.push(u);
+    body.innerHTML=`<p class="fv-msg">PDF를 화면에 그리지 못했어요.<br>아래 '공유·저장'으로 다른 앱에서 열어 보세요.</p>`; }
+}
+async function fView(id){
+  const r=S.files.find(x=>x.id===id); if(!r) return; fvRec=r; const seq=++fvSeq; fvClear();
+  $('#fv-name').textContent=r.name;
+  const its=S.items.slice().sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+  $('#fv-item').innerHTML=`<option value="">연결된 일정 없음</option>`+its.map(i=>`<option value="${i.id}"${i.id===r.item?' selected':''}>${esc(fItemLab(i))}</option>`).join('');
+  $('#fv-del').textContent='삭제'; $('#fv-del').dataset.armed='';
+  const body=$('#fv-body'); body.innerHTML='<p class="fv-msg">여는 중…</p>';
+  if(!$('#dlg-fview').open) $('#dlg-fview').showModal();
+  const blob=await fGet(r,true); if(seq!==fvSeq) return;
+  if(!blob){ body.innerHTML=`<p class="fv-msg">${!sync?'이 기기에 파일이 없어요.':!navigator.onLine?'이 기기에 아직 없어요. 인터넷에 연결되면 받아 와요.':fst[r.h]==='miss'?'서버에 아직 파일이 없어요. 파일을 올린 폰에서 앱을 한 번 열어 주세요.':'파일을 받지 못했어요. 잠시 뒤 다시 열어 주세요.'}</p>`; return }
+  if(isPdf(r)) await fvPdf(blob,seq);
+  else { const u=URL.createObjectURL(blob); fvUrls.push(u); body.innerHTML=`<img class="fv-pg" src="${u}" alt="${esc(r.name)}"><p class="fv-hint">사진을 누르면 크게 볼 수 있어요</p>`; }
+}
+$('#fv-close').onclick=()=>$('#dlg-fview').close();
+// 대화창을 열어 둔 동안은 동기화를 미루므로, 닫으면 밀린 내용을 바로 보냄
+for(const dl of document.querySelectorAll('dialog')) dl.addEventListener('close',()=>{ if(sync&&sync.dirty) setTimeout(syncNow,300); });
+$('#dlg-fview').addEventListener('close',()=>{ fvSeq++; fvClear(); $('#fv-body').innerHTML=''; fvRec=null; });
+$('#fv-item').onchange=()=>{ const r=fvRec; if(!r) return; r.item=$('#fv-item').value; r.u=now(); commit(); renderPlan(); fRender(); toast('연결된 일정을 바꿨어요'); };
+$('#fv-share').onclick=async()=>{ const r=fvRec; if(!r) return; const b=await fGet(r,true); if(!b){ toast('파일이 아직 이 기기에 없어요'); return }
+  const f=new File([b],r.name,{type:r.type||b.type});
+  try{ if(navigator.canShare&&navigator.canShare({files:[f]})){ await navigator.share({files:[f],title:r.name}); return } }catch(e){ if(e&&e.name==='AbortError') return }
+  const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=r.name; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },1000); };
+$('#fv-del').onclick=()=>{ const b=$('#fv-del'), r=fvRec; if(!r) return;
+  if(b.dataset.armed!=='1'){ b.dataset.armed='1'; b.textContent='한 번 더 누르면 지워요'; return }
+  const be=binPush('files','deleted',r,'me'); S.files=S.files.filter(x=>x.id!==r.id); S.deleted[r.id]=now(); commit(); $('#dlg-fview').close(); renderPlan(); fRender();
+  toast('예약 파일을 지웠어요',{undo:()=>{ binDrop(be); delete S.deleted[r.id]; r.u=now(); S.files.push(r); commit(); renderPlan(); fRender(); }}); };
 
 /* ---------- toast ---------- */
 let toastT=null;
